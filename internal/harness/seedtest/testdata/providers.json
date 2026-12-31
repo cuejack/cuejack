@@ -1,0 +1,339 @@
+{
+ "about": "The adapters' own lists of modes, models and efforts, recorded by a discovery run and reduced to the ids that the seed test reads.",
+ "adapters": [
+  {
+   "adapter": "claude",
+   "bare": false,
+   "session": {
+    "options": {
+     "mode": {
+      "values": [
+       {
+        "value": "default"
+       },
+       {
+        "value": "acceptEdits"
+       },
+       {
+        "value": "plan"
+       },
+       {
+        "value": "auto"
+       },
+       {
+        "value": "bypassPermissions"
+       }
+      ]
+     }
+    }
+   },
+   "perModel": {
+    "default": {
+     "effort": {
+      "values": [
+       {
+        "value": "default"
+       },
+       {
+        "value": "low"
+       },
+       {
+        "value": "medium"
+       },
+       {
+        "value": "high"
+       },
+       {
+        "value": "xhigh"
+       },
+       {
+        "value": "max"
+       }
+      ]
+     }
+    },
+    "opus": {
+     "effort": {
+      "values": [
+       {
+        "value": "default"
+       },
+       {
+        "value": "low"
+       },
+       {
+        "value": "medium"
+       },
+       {
+        "value": "high"
+       },
+       {
+        "value": "xhigh"
+       },
+       {
+        "value": "max"
+       }
+      ]
+     }
+    },
+    "fable": {
+     "effort": {
+      "values": [
+       {
+        "value": "default"
+       },
+       {
+        "value": "low"
+       },
+       {
+        "value": "medium"
+       },
+       {
+        "value": "high"
+       },
+       {
+        "value": "xhigh"
+       },
+       {
+        "value": "max"
+       }
+      ]
+     }
+    },
+    "sonnet": {
+     "effort": {
+      "values": [
+       {
+        "value": "default"
+       },
+       {
+        "value": "low"
+       },
+       {
+        "value": "medium"
+       },
+       {
+        "value": "high"
+       },
+       {
+        "value": "xhigh"
+       },
+       {
+        "value": "max"
+       }
+      ]
+     }
+    },
+    "haiku": {
+     "effort": null
+    }
+   }
+  },
+  {
+   "adapter": "codex",
+   "bare": false,
+   "session": {
+    "options": {
+     "mode": {
+      "values": [
+       {
+        "value": "read-only"
+       },
+       {
+        "value": "workspace-write"
+       },
+       {
+        "value": "agent"
+       },
+       {
+        "value": "agent-full-access"
+       }
+      ]
+     }
+    }
+   },
+   "perModel": {
+    "gpt-6.1-sol": {
+     "effort": {
+      "values": [
+       {
+        "value": "low"
+       },
+       {
+        "value": "medium"
+       },
+       {
+        "value": "high"
+       },
+       {
+        "value": "xhigh"
+       },
+       {
+        "value": "max"
+       },
+       {
+        "value": "ultra"
+       }
+      ]
+     }
+    },
+    "gpt-6-astra": {
+     "effort": {
+      "values": [
+       {
+        "value": "low"
+       },
+       {
+        "value": "medium"
+       },
+       {
+        "value": "high"
+       },
+       {
+        "value": "xhigh"
+       },
+       {
+        "value": "max"
+       },
+       {
+        "value": "ultra"
+       }
+      ]
+     }
+    },
+    "gpt-6-sol": {
+     "effort": {
+      "values": [
+       {
+        "value": "low"
+       },
+       {
+        "value": "medium"
+       },
+       {
+        "value": "high"
+       },
+       {
+        "value": "xhigh"
+       },
+       {
+        "value": "max"
+       },
+       {
+        "value": "ultra"
+       }
+      ]
+     }
+    },
+    "gpt-6-luna": {
+     "effort": {
+      "values": [
+       {
+        "value": "low"
+       },
+       {
+        "value": "medium"
+       },
+       {
+        "value": "high"
+       },
+       {
+        "value": "xhigh"
+       },
+       {
+        "value": "max"
+       }
+      ]
+     }
+    },
+    "gpt-5.6-sol": {
+     "effort": {
+      "values": [
+       {
+        "value": "low"
+       },
+       {
+        "value": "medium"
+       },
+       {
+        "value": "high"
+       },
+       {
+        "value": "xhigh"
+       },
+       {
+        "value": "max"
+       },
+       {
+        "value": "ultra"
+       }
+      ]
+     }
+    },
+    "gpt-5.6-terra": {
+     "effort": {
+      "values": [
+       {
+        "value": "low"
+       },
+       {
+        "value": "medium"
+       },
+       {
+        "value": "high"
+       },
+       {
+        "value": "xhigh"
+       },
+       {
+        "value": "max"
+       },
+       {
+        "value": "ultra"
+       }
+      ]
+     }
+    },
+    "gpt-5.6-luna": {
+     "effort": {
+      "values": [
+       {
+        "value": "low"
+       },
+       {
+        "value": "medium"
+       },
+       {
+        "value": "high"
+       },
+       {
+        "value": "xhigh"
+       },
+       {
+        "value": "max"
+       }
+      ]
+     }
+    },
+    "gpt-5.5": {
+     "effort": {
+      "values": [
+       {
+        "value": "low"
+       },
+       {
+        "value": "medium"
+       },
+       {
+        "value": "high"
+       },
+       {
+        "value": "xhigh"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

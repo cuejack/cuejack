@@ -1,0 +1,12 @@
+{
+  "comment": "The limits of table rooms (relay.R61 to relay.R66) that devrelay (Go) and the Cloudflare relay (relay/src/protocol.ts) must both use. Both test suites read this file.",
+  "maxPlayers": 48,
+  "maxFrame": 65536,
+  "hostRate": 200,
+  "hostBurst": 2000,
+  "playerRate": 20,
+  "playerBurst": 200,
+  "maxSocketAgeSeconds": 86400,
+  "roomsPerAddress": 64,
+  "opensPerMinute": 60
+}

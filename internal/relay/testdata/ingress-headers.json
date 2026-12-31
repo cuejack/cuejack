@@ -1,0 +1,15 @@
+{
+  "comment": "Header fields at the ingress (relay.R74): what the Mac gets of a request's fields, and what the client gets of the Mac's answer. Names are in lower case and in name order, as the Workers runtime gives them. devrelay and the Cloudflare relay both read this file.",
+  "request": [
+    {
+      "in": [["accept", "application/json, text/event-stream"], ["authorization", "Bearer t"], ["cdn-loop", "cloudflare"], ["cf-connecting-ip", "192.0.2.1"], ["cf-ray", "x"], ["connection", "keep-alive, x-private"], ["content-length", "12"], ["content-type", "application/json"], ["cookie", "a=b"], ["cuejack-room-lease", "x"], ["forwarded", "for=192.0.2.1"], ["host", "relay.test"], ["keep-alive", "timeout=5"], ["mcp-method", "tools/list"], ["mcp-protocol-version", "2026-07-28"], ["proxy-authorization", "x"], ["te", "trailers"], ["transfer-encoding", "chunked"], ["upgrade", "h2c"], ["x-forwarded-for", "192.0.2.1"], ["x-forwarded-proto", "https"], ["x-private", "1"], ["x-real-ip", "192.0.2.1"]],
+      "out": [["accept", "application/json, text/event-stream"], ["authorization", "Bearer t"], ["content-type", "application/json"], ["mcp-method", "tools/list"], ["mcp-protocol-version", "2026-07-28"]]
+    }
+  ],
+  "response": [
+    {
+      "in": [["cache-control", "no-store"], ["connection", "x-hop"], ["content-length", "5"], ["content-type", "text/event-stream"], ["set-cookie", "a=b; Path=/"], ["transfer-encoding", "chunked"], ["www-authenticate", "Bearer resource_metadata=\"x\""], ["x-hop", "1"]],
+      "out": [["cache-control", "no-store"], ["content-type", "text/event-stream"], ["www-authenticate", "Bearer resource_metadata=\"x\""], ["content-security-policy", "sandbox allow-forms allow-scripts"]]
+    }
+  ]
+}

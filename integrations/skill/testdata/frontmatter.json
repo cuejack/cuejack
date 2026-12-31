@@ -1,0 +1,4 @@
+{
+  "name": "cuejack",
+  "description": "How to delegate work to Cuejack's background executor agents and handle the results. Use when you give any kind of work (research, writing, analysis, coding, review) to Cuejack executors, run a worker and a reviewer on one branch, follow up on a finished task, handle Cuejack notices, approvals, executor questions or messages from other agents, close finished work, or wait for something or repeat a check on a timer."
+}

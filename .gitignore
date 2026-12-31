@@ -1,0 +1,22 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+*.log
+
+/bin/
+# A stray `go build ./scripts/heavyslot` at the root (the Makefile builds bin/heavyslot).
+/heavyslot
+
+
+# Claude Code writes type declarations into a plugin folder it loads.
+/integrations/claude-code/plugin/.claude-plugin/types/
+
+# Python bytecode from the scripts
+__pycache__/
+
+
+# The Cloudflare relay's development tools (relay/README.md)
+/relay/node_modules/
+/relay/.wrangler/
+

@@ -1,0 +1,68 @@
+{
+  "connectedHidden": 2,
+  "repositories": [
+    {"repository":"/tmp/cuejack/.git","workspaces":[
+      {"kind":"worktree","workspaceId":"ws_stale","title":"Harbor lights: keep the lamp on while a boat is near","path":"/tmp/cuejack/harbor-lights","branch":"cuejack/harbor-lights","name":"harbor-lights","agents":[
+        {"handle":"exec-worker","name":"Harbor lights: keep the lamp on while a boat is near","kind":"executor","harness":"codex","profile":"codex-impl","model":"gpt-6.1-sol","status":"working","tasks":[{"taskId":"task_ui","title":"Clean up the menu bar","state":"working","activity":{"at":"2026-10-11T15:23:00Z","text":"tool: cat internal/menubar/web_test.go"}}]},
+        {"handle":"exec-review","originator":"openai-mcp-generic-000006","name":"Harbor lights: keep the lamp on while a boat is near","kind":"executor","harness":"codex","profile":"codex-review","model":"gpt-6.1-sol","status":"idle","tasks":[{"taskId":"task_review","title":"Review the menu bar","state":"submitted","waiting":"workspace-idle","createdAt":"2026-10-11T15:22:00Z","updatedAt":"2026-10-11T15:22:00Z"}]}
+      ]},
+      {"kind":"directory","title":"main","path":"/tmp/cuejack","branch":"main","inMain":".","agents":[
+        {"handle":"claude-main","name":"cuejack-orchestrator","kind":"session","harness":"claude","model":"claude-opus-5-5","status":"idle"},
+        {"handle":"main-old","name":"Old main session","kind":"session","status":"unverifiable","why":"No current observation."}
+      ]},
+      {"kind":"worktree","workspaceId":"ws_tree","name":"amber-fields","title":"Amber fields: sort the harvest by day","path":"/tmp/cuejack/amber-fields","branch":"cuejack/amber-fields","agents":[
+        {"handle":"tree-worker","name":"Tree worker","kind":"executor","harness":"claude","status":"idle","asleep":true,"lastActive":"2026-10-11T15:00:00Z"}
+      ]}
+    ]},
+    {"repository":"/tmp/robin-services/.git","workspaces":[
+      {"kind":"directory","title":"robin-services","path":"/tmp/robin-services","branch":"main","inMain":".","agents":[
+        {"handle":"claude-services","name":"services-maintenance","kind":"session","harness":"claude","model":"claude-opus-5-5","status":"idle","lastActive":"2026-10-09T09:00:00Z"}
+      ]}
+    ]},
+    {"repository":"/tmp/relay-accept/.git","workspaces":[
+      {"kind":"directory","title":"relay-accept","path":"/tmp/relay-accept","branch":"main","inMain":".","agents":[
+        {"handle":"codex-cli-old-a","name":"Acceptance A","kind":"session","harness":"codex","status":"unverifiable","why":"Codex has not loaded this thread. Cuejack cannot tell whether the session still runs."},
+        {"handle":"codex-cli-old-b","name":"Acceptance B","kind":"session","harness":"codex","status":"unverifiable","why":"Codex has not loaded this thread. Cuejack cannot tell whether the session still runs."}
+      ]}
+    ]},
+    {"repository":"","workspaces":[{"kind":"local","path":"","agents":[
+      {"handle":"openai-mcp-generic-000006","name":"ChatGPT","nameSource":"user","kind":"joined","status":"connected","lastSeen":"2026-10-11T15:23:30Z","tasks":[]},
+      {"handle":"grok-mcp-generic-1b2c3d","name":"Grok Bot","nameSource":"user","kind":"joined","status":"connected","lastSeen":"2026-10-10T10:00:00Z","tasks":[]}]}]}
+  ],
+  "machines": [
+    {"name":"mbp","machineId":"m_mbp","reachable":true,"updatedSecondsAgo":3,"view":{"repositories":[
+      {"repository":"/Users/robin/cuejack/.git","kind":"git","workspaces":[
+        {"kind":"worktree","workspaceId":"ws_mbp","name":"login-fix","path":"/Users/robin/cuejack/login-fix","branch":"cuejack/login-fix","agents":[
+          {"handle":"mbp-worker","name":"Fix the login","nameSource":"user","kind":"executor","harness":"claude","model":"claude-opus-5-5","status":"waiting-on-user","why":"Approve a command"}
+        ]},
+        {"kind":"worktree","workspaceId":"ws_mbp_tree","name":"harbor-lights","path":"/Users/robin/cuejack/harbor-lights","agents":[
+          {"handle":"mbp-tree","name":"Tree check","nameSource":"user","kind":"session","harness":"claude","status":"working","step":"Read the tree"}
+        ]},
+        {"kind":"local","path":"/Users/robin/cuejack","branch":"main","inMain":".","agents":[
+          {"handle":"mbp-lead","name":"Orchestrator","nameSource":"owner","kind":"session","harness":"claude","status":"idle","lastActive":"2026-10-11T15:20:00Z"}
+        ]}
+      ]},
+      {"repository":"/Users/robin/app/.git","kind":"git","workspaces":[
+        {"kind":"worktree","workspaceId":"ws_mbp_docs","name":"docs","path":"/Users/robin/app/docs","agents":[
+          {"handle":"mbp-docs","name":"Docs pass","nameSource":"user","kind":"session","harness":"codex","status":"working","step":"Edit README.md"}
+        ]}
+      ]}
+    ],
+    "approvals":[{"approvalId":"apr_mbp","taskId":"task_mbp","summary":"Fix the login wants to run make test.","options":[{"optionId":"always","name":"Always allow","kind":"allow_always"}],"createdAt":"2026-10-11T15:22:00Z"}],
+    "questions":[{"questionId":"q_mbp","taskId":"task_mbp_q","mode":"url","summary":"Docs pass asks you to sign in to the docs host.","url":"https://example.com/login","createdAt":"2026-10-11T15:22:30Z"}]}},
+    {"name":"studio","machineId":"m_studio","reachable":false,"observedAt":"2026-10-11T14:17:08Z","updatedSecondsAgo":4000,"unreachableSince":"2026-10-11T14:20:00Z","view":{"repositories":[
+      {"repository":"/Users/robin/site/.git","kind":"git","workspaces":[
+        {"kind":"worktree","workspaceId":"ws_studio","name":"render","path":"/Users/robin/site/render","agents":[
+          {"handle":"studio-a","name":"Render pass","nameSource":"user","kind":"session","harness":"codex","status":"waiting-on-user"}
+        ]}
+      ]}
+    ]}},
+    {"name":"air","machineId":"m_air","reachable":true,"updatedSecondsAgo":2}
+  ],
+  "approvals": [{"approvalId":"apr_fixture","taskId":"task_other","summary":"Review menubar wants to run make race in its worktree.","detail":"command: make race","options":[{"optionId":"once","name":"Allow once","kind":"allow_once"},{"optionId":"always","name":"Always allow","kind":"allow_always"},{"optionId":"reject","name":"Reject","kind":"reject_once"}],"createdAt":"2026-10-11T15:21:00Z"}],
+  "usage": [
+    {"provider":"claude","account":"personal","plan":"Max","supported":true,"source":"mod","observedAt":"2026-10-11T15:20:48Z","windows":[{"id":"five-hour","label":"5 h","windowMinutes":300,"usedPercent":2,"resetsAt":"2026-10-11T20:13:48Z"},{"id":"week","label":"week","windowMinutes":10080,"usedPercent":91,"resetsAt":"2026-10-13T22:00:00Z"}]},
+    {"provider":"codex","account":"personal","plan":"Pro","supported":true,"source":"app-server","observedAt":"2026-10-11T15:22:48Z","windows":[{"id":"week","label":"week","windowMinutes":10080,"usedPercent":17,"resetsAt":"2026-10-16T22:00:00Z"}]}
+  ],
+"tables":{"fingerprint":"3f9a21c0b7e45d11","tables":[{"id":"tbl_a","name":"像素工坊","role":"host","expiresAt":"2026-10-18T15:30:00Z","host":{"name":"Robin","key":"","fingerprint":"3f9a21c0b7e45d11","connected":true,"you":true},"players":[{"name":"Alex","key":"","fingerprint":"aa","connected":true},{"name":"Mei","key":"","fingerprint":"bb","connected":false}],"link":{"connected":true},"seats":[{"handle":"claude-main","name":"orchestrator","presence":"working","person":"Robin","you":true},{"handle":"alex-coder@tbl_a","name":"alex-coder","presence":"working","person":"Alex"},{"handle":"alex-review@tbl_a","name":"alex-review","presence":"idle","person":"Alex"},{"handle":"mei-agent@tbl_a","name":"mei-agent","presence":"offline","person":"Mei"}],"messages":[{"id":"m1","at":"2026-10-11T15:20:00Z","direction":"from","from":"alex-coder","to":"orchestrator","person":"Alex","state":"delivered","thread":"t","text":"PR #12 ready for review"}]},{"id":"tbl_b","name":"jun-review","role":"player","expiresAt":"2026-10-11T16:30:00Z","host":{"name":"Jun","key":"","fingerprint":"cc","connected":false},"players":[{"name":"Robin","key":"","fingerprint":"3f9a21c0b7e45d11","connected":false,"you":true}],"link":{"connected":false,"error":"the host is away"},"seats":[{"handle":"jun-a@tbl_b","name":"jun-a","presence":"offline","person":"Jun"},{"handle":"claude-services","name":"services","presence":"offline","person":"Robin","you":true}]}]}
+}

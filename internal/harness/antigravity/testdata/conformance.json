@@ -1,0 +1,27 @@
+{
+  "about": "The plugin's conformance oracle (harness.R86): what TestCapabilityConformance (internal/cli) expects of this plugin's fixtures. catalog: the modes that skip approvals, checked against the plugin's own probe record (probe, relative to this directory: agy has no discovery run); turnUsage: the rows of testdata/usage/normal.json.",
+  "catalog": {
+    "probe": "probe-p1.json",
+    "highPermission": [
+      "auto",
+      "skip-permissions"
+    ]
+  },
+  "turnUsage": {
+    "dir": "usage",
+    "normal": [
+      {
+        "model": "envelope-model",
+        "from": "turn_end",
+        "use": "turn",
+        "counts": {
+          "input": 3204,
+          "output": 1,
+          "cache_read": 6821,
+          "cache_write": 0,
+          "reasoning": 0
+        }
+      }
+    ]
+  }
+}

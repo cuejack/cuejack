@@ -1,0 +1,228 @@
+{
+ "comment": "Direct addresses (federation.R70, rc.R229). The Go parser (federation.ParseAddress) and the Swift parser (DirectAddress) are both checked against this file. good: in, the normalized url, the host. bad: refused.",
+ "good": [
+  {
+   "in": "wss://mini.tail1234.ts.net",
+   "url": "wss://mini.tail1234.ts.net",
+   "host": "mini.tail1234.ts.net"
+  },
+  {
+   "in": "WSS://Mini.Example:443",
+   "url": "wss://mini.example",
+   "host": "mini.example"
+  },
+  {
+   "in": "wSs://A.B",
+   "url": "wss://a.b",
+   "host": "a.b"
+  },
+  {
+   "in": "wss://mini.example:8443",
+   "url": "wss://mini.example:8443",
+   "host": "mini.example:8443"
+  },
+  {
+   "in": "wss://x:65535",
+   "url": "wss://x:65535",
+   "host": "x:65535"
+  },
+  {
+   "in": "wss://192.168.1.20:8443",
+   "url": "wss://192.168.1.20:8443",
+   "host": "192.168.1.20:8443"
+  },
+  {
+   "in": "wss://[fd7a:115c:a1e0::1]:8443",
+   "url": "wss://[fd7a:115c:a1e0::1]:8443",
+   "host": "[fd7a:115c:a1e0::1]:8443"
+  },
+  {
+   "in": "wss://[FD7A::1]:8443",
+   "url": "wss://[fd7a::1]:8443",
+   "host": "[fd7a::1]:8443"
+  },
+  {
+   "in": "wss://[2001:DB8::1]:443",
+   "url": "wss://[2001:db8::1]",
+   "host": "[2001:db8::1]"
+  },
+  {
+   "in": "wss://[::1]",
+   "url": "wss://[::1]",
+   "host": "[::1]"
+  },
+  {
+   "in": "wss://[::FFFF:1.2.3.4]:80",
+   "url": "wss://[::ffff:1.2.3.4]:80",
+   "host": "[::ffff:1.2.3.4]:80"
+  },
+  {
+   "in": "wss://[1:2:3:4:5:6:7:8]",
+   "url": "wss://[1:2:3:4:5:6:7:8]",
+   "host": "[1:2:3:4:5:6:7:8]"
+  },
+  {
+   "in": "wss://[1:2:3:4:5:6:1.2.3.4]",
+   "url": "wss://[1:2:3:4:5:6:1.2.3.4]",
+   "host": "[1:2:3:4:5:6:1.2.3.4]"
+  },
+  {
+   "in": "wss://[::]",
+   "url": "wss://[::]",
+   "host": "[::]"
+  },
+  {
+   "in": "ws://127.0.0.1:7777",
+   "url": "ws://127.0.0.1:7777",
+   "host": "127.0.0.1:7777"
+  },
+  {
+   "in": "ws://127.0.0.1",
+   "url": "ws://127.0.0.1",
+   "host": "127.0.0.1"
+  },
+  {
+   "in": "ws://127.0.0.2:80",
+   "url": "ws://127.0.0.2:80",
+   "host": "127.0.0.2:80"
+  },
+  {
+   "in": "ws://localhost:7777",
+   "url": "ws://localhost:7777",
+   "host": "localhost:7777"
+  },
+  {
+   "in": "ws://LOCALHOST:80",
+   "url": "ws://localhost:80",
+   "host": "localhost:80"
+  },
+  {
+   "in": "ws://[::1]:7777",
+   "url": "ws://[::1]:7777",
+   "host": "[::1]:7777"
+  },
+  {
+   "in": "WS://[::1]:443",
+   "url": "ws://[::1]:443",
+   "host": "[::1]:443"
+  },
+  {
+   "in": "ws://[0:0:0:0:0:0:0:1]:80",
+   "url": "ws://[0:0:0:0:0:0:0:1]:80",
+   "host": "[0:0:0:0:0:0:0:1]:80"
+  },
+  {
+   "in": "ws://[::ffff:127.0.0.1]:7777",
+   "url": "ws://[::ffff:127.0.0.1]:7777",
+   "host": "[::ffff:127.0.0.1]:7777"
+  },
+  {
+   "in": "ws://[::ffff:7f00:1]:80",
+   "url": "ws://[::ffff:7f00:1]:80",
+   "host": "[::ffff:7f00:1]:80"
+  },
+  {
+   "in": "wss://xn--mnchen-3ya.de",
+   "url": "wss://xn--mnchen-3ya.de",
+   "host": "xn--mnchen-3ya.de"
+  },
+  {
+   "in": "wss://a.b.",
+   "url": "wss://a.b.",
+   "host": "a.b."
+  },
+  {
+   "in": "wss://1.2.3",
+   "url": "wss://1.2.3",
+   "host": "1.2.3"
+  },
+  {
+   "in": "wss://999.1.1.1",
+   "url": "wss://999.1.1.1",
+   "host": "999.1.1.1"
+  },
+  {
+   "in": "wss://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "url": "wss://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "host": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+ ],
+ "bad": [
+  "",
+  "wss://",
+  "mini.example",
+  "https://mini.example",
+  "http://127.0.0.1:7777",
+  "ws://mini.example",
+  "ws://192.168.1.20:80",
+  "ws://127.1:80",
+  "ws://127.000.0.1:80",
+  "ws://0x7f.0.0.1:80",
+  "ws://localhost.:80",
+  "ws://[::2]:80",
+  "ws://[::1.2.3.4]:80",
+  "ws://[::ffff:128.0.0.1]:80",
+  "wss://user@mini.example",
+  "wss://user:pw@mini.example",
+  "wss://mini.example/",
+  "wss://mini.example/v1/federation",
+  "wss://a.b:443/",
+  "wss://mini.example?x=1",
+  "wss://mini.example#f",
+  "wss://mini.example:",
+  "wss://mini.example:0",
+  "wss://mini.example:65536",
+  "wss://mini.example:080",
+  "wss://a.b:00443",
+  "wss://mini.example:http",
+  "wss://a.b:+80",
+  "wss://a.b:8 0",
+  "wss://a.b: 80",
+  "wss://a.b:\uff11\uff12",
+  "wss://a.b:443:443",
+  "wss://:80",
+  "wss://mini example",
+  "wss://mini.example\n",
+  "wss://a\tb",
+  "wss://a\u0000b",
+  "wss://mini_example",
+  "wss://mini.example%2f",
+  "wss://%41.b",
+  "wss://mini.ex\u00e4mple",
+  "wss://\u00e9.example",
+  "wss://[::1",
+  "wss:///mini.example",
+  "wss:mini.example",
+  "wss://a\\b",
+  "wss://::1:7777",
+  "wss://1::2:80",
+  "wss://a:1:2",
+  "wss://[127.0.0.1]:80",
+  "wss://[1.2.3.4]",
+  "wss://[abc]:80",
+  "wss://[]:80",
+  "wss://[::1]x:80",
+  "wss://[::1]:",
+  "wss://[::1]:080",
+  "wss://[::1]:80:80",
+  "wss://[::g]:80",
+  "wss://[1:2:3:4:5:6:7:8:9]",
+  "wss://[1:2:3:4:5:6:7::8]",
+  "wss://[1::2::3]",
+  "wss://[12345::1]",
+  "wss://[:1:2:3:4:5:6:7]",
+  "wss://[1:2:3:4:5:6:7:]",
+  "wss://[1:2:3]",
+  "wss://[::ffff:01.2.3.4]",
+  "wss://[::1.2.3]",
+  "wss://[1.2.3.4::]",
+  "wss://[fe80::1%25en0]:80",
+  "wss://[fe80::1%en0]:80",
+  "wss://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "wss://\u212a.example",
+  "wss://\u0130.example",
+  "WSS://\u212a.example:443",
+  "ws://\u212a:80",
+  "w\u017fs://a.example"
+ ]
+}

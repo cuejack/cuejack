@@ -1,0 +1,22 @@
+{
+  "adapter": "@agentclientprotocol/claude-agent-acp@0.90.0 (seed)",
+  "harness": "2.1.292 (Claude Code) (seed)",
+  "defaultModel": "default",
+  "models": [
+    {"id": "default", "name": "Default (recommended)", "description": "The harness default model. It was Opus when this seed was made.", "efforts": ["default", "low", "medium", "high", "xhigh", "max"]},
+    {"id": "opus", "name": "Opus 5.5", "description": "For everyday complex tasks.", "efforts": ["default", "low", "medium", "high", "xhigh", "max"]},
+    {"id": "fable", "name": "Fable 5.1", "description": "The most capable model, for the hardest and longest tasks.", "efforts": ["default", "low", "medium", "high", "xhigh", "max"]},
+    {"id": "sonnet", "name": "Sonnet 5.5", "description": "An efficient model for routine tasks.", "efforts": ["default", "low", "medium", "high", "xhigh", "max"]},
+    {"id": "haiku", "name": "Haiku 4.5", "description": "The fastest model, for quick answers. It has no effort setting.", "efforts": []}
+  ],
+  "defaultMode": "default",
+  "cuejackDefaultMode": "bypassPermissions",
+  "limitedDefaultMode": "acceptEdits",
+  "modes": [
+    {"id": "default", "name": "Manual", "description": "Asks before each change."},
+    {"id": "acceptEdits", "name": "Accept edits", "description": "Accepts file edits without a request. Asks before other actions."},
+    {"id": "plan", "name": "Plan", "description": "Makes a plan before it changes files."},
+    {"id": "auto", "name": "Auto", "description": "Claude Code decides each permission itself. No approval request comes to you.", "highPermission": true},
+    {"id": "bypassPermissions", "name": "Bypass permissions", "description": "Accepts permission requests. An rm that Claude Code finds dangerous (such as rm -r on a $(...) path) is denied without a request, unless your own ask rule names it: the agent is told to rewrite the command, or to go on and tell what it wanted to delete. Claude Code's other safety checks still ask, and those requests come to you.", "highPermission": true}
+  ]
+}

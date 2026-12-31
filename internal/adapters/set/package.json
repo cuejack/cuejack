@@ -1,0 +1,9 @@
+{
+  "name": "cuejack-acp-adapters",
+  "private": true,
+  "description": "The ACP adapter set a Cuejack build installs with cuejack setup",
+  "dependencies": {
+    "@agentclientprotocol/claude-agent-acp": "0.120.1",
+    "@agentclientprotocol/codex-acp": "2.18.0"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "cuejack",
+  "version": "0.2.0",
+  "description": "Cuejack originator: delegate tasks to executor agents and receive their results in this session",
+  "author": {
+    "name": "Cuejack"
+  },
+  "types": "./types/index.d.ts"
+}

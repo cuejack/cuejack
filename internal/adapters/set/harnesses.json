@@ -1,0 +1,6 @@
+{
+  "harnesses": [
+    {"provider": "claude", "command": "claude", "adapter": "claude-agent-acp", "checkedWith": "2.1.358"},
+    {"provider": "codex", "command": "codex", "adapter": "codex-acp", "checkedWith": "0.180.0"}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "ends": ["closedInTheBackground", "phoneChangedNetworks", "noAnswerToAPing", "connectionBroke", "macClosedIt", "messageNotValid", "routeChanged", "machineForgotten", "startedAgain", "notConnected", "appStoppedFirst"],
+  "kinds": ["direct", "relay"],
+  "networks": ["wifi", "cellular", "other", "none"],
+  "outcomes": ["won", "slower", "cancelled", "notTried", "noAnswerInTime", "macNotOnTheRelay", "macBusy", "macNeedsAnUpdate", "refused", "connectionFailed", "answerNotValid"],
+  "reasons": ["appStart", "returnToTheApp", "networkChange", "connectionLost", "callInTheBackground", "retry", "routeChange"],
+  "sample": {
+    "start": 1798070400123456, "reason": "appStart", "network": "wifi", "vpn": true,
+    "routes": [{"kind": "relay", "outcome": "won", "wait": 1, "connect": 15, "steps": {"proxied": false, "dns": 2, "tcp": 3, "tls": 4, "upgrade": 5}, "noise": 6}],
+    "open": 7, "view": {"ask": 8, "answer": 9, "apply": 10, "bytes": 11}, "firstView": 56, "life": 12, "pingP50": 13, "pingP95": 14, "end": "macClosedIt"
+  }
+}

@@ -1,0 +1,174 @@
+version 14
+root acceptArgs
+acceptArgs id: string
+acceptArgs attemptId: *string
+acceptArgs generation: *int64
+root answerArgs
+answerArgs id: string
+answerArgs content: jsontext.Value omitempty
+answerArgs inputs: []acp.Input omitzero
+answerArgs.inputs at: int
+answerArgs.inputs text: *string omitempty
+answerArgs.inputs picks: []int omitzero
+answerArgs decline: bool omitempty
+root cancelArgs
+cancelArgs id: string
+cancelArgs attemptId: string
+cancelArgs generation: *int64
+root connectionArgs
+connectionArgs code: string
+connectionArgs approve: bool
+connectionArgs allMacs: *bool omitempty
+connectionArgs risky: string omitempty
+root conversationArgs
+conversationArgs handle: string
+conversationArgs before: string omitempty
+root decideArgs
+decideArgs id: string
+decideArgs option: string
+root federation.FilesHave
+federation.FilesHave files: []federation.FileRef
+federation.FilesHave.files name: string
+federation.FilesHave.files sha256: string
+federation.FilesHave.files size: int64
+root filePart
+filePart sha256: string
+filePart size: int64
+filePart offset: int64
+filePart data: []uint8
+root grantScopeArgs
+grantScopeArgs id: string
+grantScopeArgs allMacs: bool
+grantScopeArgs risky: string
+root handleArgs
+handleArgs handle: string
+root idArgs
+idArgs id: string
+root imageArgs
+imageArgs handle: string
+imageArgs ref: string
+imageArgs size: string
+root inputArgs
+inputArgs handle: string
+inputArgs timing: string omitempty
+inputArgs turnId: string omitempty
+inputArgs text: string
+inputArgs key: string
+inputArgs files: []federation.FileRef omitempty
+root inputsArgs
+inputsArgs handle: string
+inputsArgs keys: []string omitempty
+root itemArgs
+itemArgs handle: string
+itemArgs id: string
+root limitsViewArgs
+limitsViewArgs seq: int64
+root pairArgs
+pairArgs code: string
+pairArgs name: string omitempty
+root promptArgs
+promptArgs handle: string
+promptArgs promptId: string
+promptArgs choice: *harness.PromptChoice
+promptArgs.choice option: string omitempty
+promptArgs.choice action: string omitempty
+promptArgs.choice answers: []harness.PromptAnswer omitempty
+promptArgs.choice.answers labels: []string omitempty
+promptArgs.choice.answers text: string omitempty
+root relayKeyArgs
+relayKeyArgs key: string
+root service.PhoneConnections
+service.PhoneConnections connections: []service.PhoneConnection
+service.PhoneConnections.connections start: int64
+service.PhoneConnections.connections reason: string
+service.PhoneConnections.connections network: string omitempty
+service.PhoneConnections.connections vpn: *bool omitempty
+service.PhoneConnections.connections routes: []service.PhoneConnectionRoute
+service.PhoneConnections.connections.routes kind: string
+service.PhoneConnections.connections.routes outcome: string
+service.PhoneConnections.connections.routes wait: *int64 omitempty
+service.PhoneConnections.connections.routes connect: *int64 omitempty
+service.PhoneConnections.connections.routes steps: service.PhoneConnectionSteps
+service.PhoneConnections.connections.routes.steps proxied: bool
+service.PhoneConnections.connections.routes.steps dns: *int64 omitempty
+service.PhoneConnections.connections.routes.steps tcp: *int64 omitempty
+service.PhoneConnections.connections.routes.steps tls: *int64 omitempty
+service.PhoneConnections.connections.routes.steps upgrade: *int64 omitempty
+service.PhoneConnections.connections.routes noise: *int64 omitempty
+service.PhoneConnections.connections open: *int64 omitempty
+service.PhoneConnections.connections view: *service.PhoneConnectionView omitempty
+service.PhoneConnections.connections.view ask: int64
+service.PhoneConnections.connections.view answer: int64
+service.PhoneConnections.connections.view apply: int64
+service.PhoneConnections.connections.view bytes: int64
+service.PhoneConnections.connections firstView: *int64 omitempty
+service.PhoneConnections.connections life: *int64 omitempty
+service.PhoneConnections.connections pingP50: *int64 omitempty
+service.PhoneConnections.connections pingP95: *int64 omitempty
+service.PhoneConnections.connections end: string
+root service.PushActivityEnd
+service.PushActivityEnd activity: string
+service.PushActivityEnd seq: *int64
+root service.PushActivityRegistration
+service.PushActivityRegistration activity: string
+service.PushActivityRegistration token: redact.Secret
+service.PushActivityRegistration environment: string
+service.PushActivityRegistration seq: *int64
+root service.PushRegistration
+service.PushRegistration token: redact.Secret
+service.PushRegistration environment: string
+service.PushRegistration seq: *int64
+root service.PushUnregistration
+service.PushUnregistration seq: *int64
+root service.SettingsPatch
+service.SettingsPatch priceRefresh: *bool omitempty
+service.SettingsPatch revision: *int64
+service.SettingsPatch profiles: map[string]bool omitempty
+service.SettingsPatch originators: map[string]bool omitempty
+service.SettingsPatch nestedDelegation: *bool omitempty
+service.SettingsPatch keepExecutorSessions: *bool omitempty
+service.SettingsPatch executorSleepAfter: *int omitempty
+service.SettingsPatch activityRetentionDays: *int omitempty
+service.SettingsPatch keepAwake: *string omitempty
+service.SettingsPatch orbit: *bool omitempty
+service.SettingsPatch menuBarMotion: *string omitempty
+service.SettingsPatch defaultModes: map[string]string omitempty
+service.SettingsPatch hostedLeaveOut: map[string]harness.LeaveOut omitempty
+service.SettingsPatch.hostedLeaveOut plugins: []string omitempty
+service.SettingsPatch.hostedLeaveOut mcpServers: []string omitempty
+service.SettingsPatch remoteMCPPort: *int omitempty
+service.SettingsPatch ownerWebPort: *int omitempty
+service.SettingsPatch ownerWebHosts: *[]string omitempty
+service.SettingsPatch relayURL: *string omitempty
+service.SettingsPatch cloudIngress: *bool omitempty
+root stopArgs
+stopArgs handle: string
+stopArgs turnId: string
+stopArgs key: string
+root tableCodeArgs
+tableCodeArgs code: string
+root tableCreateArgs
+tableCreateArgs name: string
+tableCreateArgs as: string
+tableCreateArgs expiresSeconds: int64 omitempty
+root tableInviteArgs
+tableInviteArgs id: string
+tableInviteArgs reusable: bool omitempty
+tableInviteArgs expiresSeconds: int64 omitempty
+root tableJoinArgs
+tableJoinArgs code: string
+tableJoinArgs as: string
+root tableKickArgs
+tableKickArgs id: string
+tableKickArgs player: string
+root tableSeatArgs
+tableSeatArgs id: string
+tableSeatArgs agent: string
+root usageViewArgs
+usageViewArgs period: string
+usageViewArgs from: string omitempty
+usageViewArgs to: string omitempty
+usageViewArgs by: string
+usageViewArgs machine: string omitempty
+usageViewArgs zone: string
+usageViewArgs seq: int64

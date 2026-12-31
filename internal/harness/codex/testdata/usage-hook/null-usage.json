@@ -1,0 +1,1 @@
+{"session_id":"00000000-0000-7000-8000-000000000010","turn_id":"00000000-0000-7000-8000-000000000017","cwd":"/tmp/probe/work","transcript_path":null,"model":"gpt-6-luna","hook_event_name":"PostModelRequest","status":"failed","error":"stream disconnected","token_usage":null}

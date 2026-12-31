@@ -1,0 +1,9 @@
+{
+  "name": "cuejack-notices",
+  "version": "0.1.0",
+  "description": "Cuejack notice rows: draws the transcript row of a Cuejack digest as compact notice rows",
+  "author": {
+    "name": "Cuejack"
+  },
+  "types": "./types/index.d.ts"
+}

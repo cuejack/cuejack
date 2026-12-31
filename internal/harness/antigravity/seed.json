@@ -1,0 +1,26 @@
+{
+  "adapter": "Antigravity ACP Server 1.5.12 (seed)",
+  "harness": "agy 1.5.12 (seed)",
+  "defaultModel": "gemini-4-neon",
+  "models": [
+    {"id": "gemini-4-neon", "name": "Gemini 4 Neon", "description": "The account's default model.", "efforts": ["low", "medium", "high", "xhigh"], "defaultEffort": "high"},
+    {"id": "gemini-4-argon", "name": "Gemini 4 Argon", "description": "A Gemini 4 model.", "efforts": ["low", "medium", "high"], "defaultEffort": "high"},
+    {"id": "gemini-4-hydrogen", "name": "Gemini 4 Hydrogen", "description": "A Gemini 4 model.", "efforts": ["low", "medium", "high", "xhigh"], "defaultEffort": "high"},
+    {"id": "gemini-pro-orchestrator-neon", "name": "Gemini Pro Orchestrator Neon", "description": "An orchestrator model, without efforts.", "efforts": []},
+    {"id": "gemini-pro-orchestrator-g1-pro", "name": "Gemini Pro Orchestrator G1 Pro", "description": "An orchestrator model, without efforts.", "efforts": []},
+    {"id": "gemini-3.8-flash", "name": "Gemini 3.8 Flash", "description": "A fast Gemini model.", "efforts": ["low", "medium", "high"], "defaultEffort": "medium"},
+    {"id": "claude-opus-5-5", "name": "Claude Opus 5.5", "description": "Anthropic's model, through agy.", "efforts": ["low", "medium", "high"], "defaultEffort": "medium"},
+    {"id": "claude-sonnet-5-5", "name": "Claude Sonnet 5.5", "description": "Anthropic's model, through agy.", "efforts": ["low", "medium", "high"], "defaultEffort": "medium"},
+    {"id": "gpt-oss-120b-medium", "name": "GPT-OSS 120B", "description": "An open-weight model, without efforts.", "efforts": []}
+  ],
+  "defaultMode": "default",
+  "cuejackDefaultMode": "skip-permissions",
+  "limitedDefaultMode": "accept-edits",
+  "modes": [
+    {"id": "default", "name": "Default", "description": "Asks before each tool that changes something."},
+    {"id": "accept-edits", "name": "Accept edits", "description": "Edits files without asking. Asks before other tools."},
+    {"id": "auto", "name": "Auto", "description": "Decides itself which tools need an approval.", "highPermission": true},
+    {"id": "plan", "name": "Plan", "description": "Plans only. Changes nothing."},
+    {"id": "skip-permissions", "name": "Skip permissions", "description": "agy approves every tool permission request itself. No approval request comes to you.", "highPermission": true, "acpMode": "default"}
+  ]
+}

@@ -1,0 +1,1 @@
+{"event":"turn.complete","turnId":"turn-7f3a","at":"2026-11-11T14:02:11.250Z","usage":{"input_tokens":4,"output_tokens":71,"cache_read_input_tokens":46939,"cache_creation_input_tokens":3221,"model":"claude-haiku-5-5"}}

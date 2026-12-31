@@ -1,0 +1,5314 @@
+# Explicit paths; checked by scripts/check-docs.py (a restricted YAML subset).
+# A page split from a module page names the module's rule-ID prefix with `prefix:`.
+modules:
+  task:
+    doc: docs/modules/task.md
+    files:
+      - internal/task/types.go
+      - internal/ledgerdb/dsn.go
+      - internal/task/store.go
+      - internal/task/read.go
+      - internal/task/lifecycle.go
+      - internal/task/messages.go
+      - internal/task/sessions.go
+    tests:
+      - internal/cli/titles_test.go
+      - internal/task/arrival_test.go
+      - internal/service/titlecopies_test.go
+      - internal/task/read_test.go
+      - internal/task/store_test.go
+      - internal/service/executor_task_test.go
+      - internal/task/agents_forget_test.go
+      - internal/task/routing_test.go
+      - internal/service/status_test.go
+      - internal/task/delivery_test.go
+      - internal/service/agents_test.go
+      - internal/task/modes_test.go
+      - internal/task/schema_test.go
+      - internal/task/fixture_test.go
+      - internal/task/workspace_test.go
+      - internal/service/service_test.go
+      - internal/service/watch_test.go
+      - internal/executor/workspace_test.go
+      - internal/executor/adjust_test.go
+      - internal/executor/start_test.go
+      - internal/executor/settings_internal_test.go
+      - internal/task/start_test.go
+      - internal/mcp/originator_test.go
+      - internal/task/owner_test.go
+      - internal/task/owner_settings_test.go
+      - internal/service/options_test.go
+      - internal/executor/driver_test.go
+      - internal/task/schedules_test.go
+      - internal/task/passplans_test.go
+      - internal/service/followup_test.go
+      - internal/task/steer_test.go
+  task-store:
+    prefix: task
+    doc: docs/modules/task-store.md
+    tests:
+      - internal/service/executor_task_test.go
+      - internal/task/passplans_test.go
+      - internal/task/read_test.go
+      - internal/task/schema_test.go
+      - internal/task/store_test.go
+  task-notifications:
+    prefix: task
+    doc: docs/modules/task-notifications.md
+    files:
+      - internal/task/asks.go
+      - internal/executor/question_summary.go
+    tests:
+      - internal/task/hooks_test.go
+      - internal/mcp/originator_test.go
+      - internal/task/deliver_now_test.go
+      - internal/task/asks_test.go
+      - internal/service/deliver_now_test.go
+      - internal/federation/federation_test.go
+      - internal/task/questions_test.go
+      - internal/executor/question_summary_test.go
+      - internal/service/asks_test.go
+      - internal/delivery/channels_test.go
+      - internal/task/owner_settings_test.go
+      - internal/rc/settings_test.go
+      - internal/menubar/web/my-macs.test.cjs
+      - internal/task/schema_test.go
+      - internal/task/modes_test.go
+      - internal/task/swarm_test.go
+      - internal/service/hooks_test.go
+      - internal/service/swarm_test.go
+  task-notices:
+    prefix: task
+    doc: docs/modules/task-notices.md
+    files:
+      - internal/task/notices.go
+    tests:
+      - internal/task/schema_test.go
+      - internal/task/role_digests_test.go
+      - internal/service/sessionview_test.go
+      - internal/service/digestview_test.go
+      - internal/task/peer_test.go
+      - internal/task/toolfail_test.go
+      - internal/task/idlefacts_test.go
+      - internal/executor/question_test.go
+      - internal/task/poll_wakes_test.go
+      - internal/task/delivery_test.go
+      - internal/executor/driver_test.go
+      - internal/task/schedules_test.go
+      - internal/service/branches_test.go
+      - internal/mcp/originator_test.go
+      - internal/task/imports_test.go
+      - internal/delivery/dispatch_test.go
+      - internal/executor/opencalls_test.go
+  task-notice-reads:
+    prefix: task
+    doc: docs/modules/task-notice-reads.md
+    files:
+      - internal/task/role_digests.go
+    tests:
+      - internal/task/role_digests_test.go
+      - internal/service/sessionview_test.go
+      - internal/service/sessionview_settings_test.go
+  task-controls:
+    prefix: task
+    doc: docs/modules/task-controls.md
+    files:
+      - internal/task/approvals.go
+    tests:
+      - internal/task/delivery_test.go
+      - internal/executor/background_test.go
+      - internal/task/quiet_cancel_test.go
+      - internal/delivery/digest_test.go
+      - internal/service/cancel_close_test.go
+      - internal/service/cancel_replay_test.go
+      - internal/mcp/cancel_replay_test.go
+      - internal/mcp/cancel_replay_owner_test.go
+  task-questions:
+    prefix: task
+    doc: docs/modules/task-questions.md
+    files:
+      - internal/task/questions.go
+    tests:
+      - internal/task/questions_test.go
+      - internal/task/pending_identity_test.go
+      - internal/task/schema_test.go
+      - internal/executor/question_test.go
+      - internal/rc/writes_test.go
+      - internal/task/followup_accept_test.go
+  task-wakes:
+    prefix: task
+    doc: docs/modules/task-wakes.md
+    files:
+      - internal/task/wakes.go
+    tests:
+      - internal/task/commit_wakes_test.go
+      - internal/task/idle_test.go
+      - internal/task/passplans_test.go
+      - internal/service/status_test.go
+      - internal/harness/codex/address_test.go
+      - internal/task/wakes_test.go
+      - internal/task/schema_test.go
+      - internal/executor/idle_test.go
+      - internal/task/poll_wakes_test.go
+      - internal/service/devices_test.go
+      - internal/service/poll_wakes_test.go
+      - internal/task/import_shared_test.go
+      - internal/task/limits_test.go
+  task-background:
+    prefix: task
+    doc: docs/modules/task-background.md
+    files:
+      - internal/task/background.go
+    tests:
+      - internal/task/background_test.go
+      - internal/task/routines_test.go
+      - internal/executor/background_test.go
+      - internal/delivery/digest_test.go
+      - internal/executor/opencalls_test.go
+      - internal/executor/watch_test.go
+      - internal/service/refused_test.go
+      - internal/task/refused_test.go
+      - internal/task/idlefacts_test.go
+      - internal/executor/driver_test.go
+  task-delivery:
+    prefix: task
+    doc: docs/modules/task-delivery.md
+    files:
+      - internal/task/routing.go
+      - internal/task/digests.go
+      - internal/task/waiters.go
+      - internal/task/settings.go
+    tests:
+      - internal/task/poll_wakes_test.go
+      - internal/service/hooks_test.go
+      - internal/service/loads_test.go
+      - internal/task/hooks_test.go
+      - internal/service/status_test.go
+      - internal/harness/codex/address_test.go
+      - internal/task/agents_forget_test.go
+      - internal/delivery/dispatch_test.go
+      - internal/task/routing_test.go
+      - internal/task/delivery_test.go
+      - internal/task/schema_test.go
+      - internal/task/fixture_test.go
+      - internal/task/workspace_test.go
+      - internal/service/service_test.go
+      - internal/service/watch_test.go
+      - internal/executor/workspace_test.go
+      - internal/executor/adjust_test.go
+      - internal/mcp/hook_test.go
+      - internal/service/peers_test.go
+  task-digests:
+    prefix: task
+    doc: docs/modules/task-digests.md
+    files:
+    tests:
+      - internal/task/handed_test.go
+      - internal/task/recorded_gate_test.go
+      - internal/service/handoff_test.go
+      - internal/delivery/footer_routes_test.go
+      - internal/service/digestview_test.go
+      - internal/delivery/digest_test.go
+      - internal/task/delivered_test.go
+      - internal/task/outputs_test.go
+      - internal/executor/driver_test.go
+      - internal/service/sessionview_test.go
+      - internal/task/role_digests_test.go
+  task-workspaces:
+    prefix: task
+    doc: docs/modules/task-workspaces.md
+    files:
+      - internal/task/workspaces.go
+      - internal/task/workspace_objects.go
+      - internal/task/repobases.go
+      - internal/task/leftovers.go
+    tests:
+      - internal/service/leftovers_test.go
+      - internal/task/repobases_test.go
+      - internal/task/workspace_test.go
+      - internal/task/setup_test.go
+      - internal/executor/setup_test.go
+      - internal/task/workspace_objects_test.go
+      - internal/task/schema_test.go
+      - internal/task/fixture_test.go
+      - internal/service/status_test.go
+      - internal/executor/workspace_test.go
+      - internal/executor/workspace_objects_test.go
+      - internal/task/branch_look_test.go
+      - internal/executor/branch_look_test.go
+      - internal/executor/start_test.go
+  task-refusals:
+    prefix: task
+    doc: docs/modules/task-refusals.md
+    files:
+      - internal/task/invalid.go
+    tests:
+      - internal/task/delivery_test.go
+      - internal/task/swarm_test.go
+      - internal/task/swarm_end_test.go
+      - internal/service/invalid_test.go
+  task-contexts:
+    prefix: task
+    doc: docs/modules/task-contexts.md
+    files:
+      - internal/task/adjust.go
+      - internal/task/activity.go
+    tests:
+      - internal/task/messages_test.go
+      - internal/service/conversation_test.go
+      - internal/task/background_test.go
+      - internal/service/feedback_test.go
+      - internal/service/status_test.go
+      - internal/task/routing_test.go
+      - internal/task/delivery_test.go
+      - internal/task/schema_test.go
+      - internal/task/fixture_test.go
+      - internal/task/accept_test.go
+      - internal/task/followup_accept_test.go
+      - internal/service/followup_test.go
+      - internal/service/close_offer_test.go
+      - internal/menubar/owner_waits_test.go
+      - internal/task/workspace_test.go
+      - internal/service/service_test.go
+      - internal/service/watch_test.go
+      - internal/executor/workspace_test.go
+      - internal/executor/adjust_test.go
+      - internal/executor/start_test.go
+      - internal/executor/settings_internal_test.go
+      - internal/task/start_test.go
+      - internal/executor/speed_internal_test.go
+      - internal/executor/speed_test.go
+      - internal/service/options_test.go
+      - internal/mcp/originator_test.go
+      - internal/discovery/discovery_test.go
+      - internal/host/speed_test.go
+      - internal/service/ledgerio_test.go
+      - internal/task/wakes_test.go
+  task-contexts-followups:
+    prefix: task
+    doc: docs/modules/task-contexts-followups.md
+    tests:
+      - internal/menubar/owner_waits_test.go
+      - internal/service/followup_test.go
+      - internal/task/followup_accept_test.go
+      - internal/task/accept_test.go
+  local:
+    doc: docs/modules/local.md
+    files:
+      - internal/local/server.go
+      - internal/local/start.go
+      - internal/local/api.go
+      - internal/local/entry.go
+      - internal/local/client.go
+      - internal/local/calls.go
+      - internal/local/relay.go
+      - internal/local/peer.go
+    tests:
+      - internal/local/entry_test.go
+      - internal/local/peer_test.go
+      - internal/local/federation_test.go
+      - internal/local/remote_test.go
+      - internal/local/ownerweb_test.go
+      - internal/task/devices_test.go
+      - internal/cli/cli_test.go
+      - internal/mcp/relay_stop_test.go
+      - internal/local/relay_test.go
+      - internal/mcp/relay_accept_test.go
+      - internal/local/server_test.go
+      - internal/local/statelock_test.go
+      - internal/local/notices_test.go
+      - internal/local/watch_test.go
+      - internal/executor/driver_test.go
+      - internal/mcp/originator_test.go
+      - internal/mcp/joined_test.go
+      - internal/harness/codex/client_test.go
+      - internal/service/schedules_test.go
+      - internal/cli/schedules_test.go
+      - internal/cli/service_test.go
+      - internal/cli/usage_test.go
+      - internal/menubar/controller_test.go
+  local-lifetime:
+    prefix: local
+    doc: docs/modules/local-lifetime.md
+    files:
+      - internal/local/loops.go
+      - internal/local/port.go
+      - internal/local/errorlog.go
+    tests:
+      - internal/cli/service_test.go
+      - internal/local/errorlog_test.go
+      - internal/executor/driver_test.go
+      - internal/mcp/originator_test.go
+      - internal/harness/codex/client_test.go
+      - internal/local/remote_test.go
+      - internal/local/ownerweb_test.go
+      - internal/local/federation_test.go
+      - internal/service/schedules_test.go
+  local-settings:
+    prefix: local
+    doc: docs/modules/local-settings.md
+    files:
+      - internal/service/machinenames.go
+      - internal/awake/awake.go
+      - internal/local/compact.go
+    tests:
+      - internal/local/phone_room_test.go
+      - internal/local/compact_internal_test.go
+      - internal/service/machinenames_test.go
+      - internal/task/relaykeys_test.go
+      - internal/table/table_test.go
+      - internal/local/tables_test.go
+      - internal/cli/table_test.go
+      - internal/cli/machine_test.go
+      - internal/menubar/machines_test.go
+      - internal/task/devices_test.go
+      - internal/local/server_test.go
+      - internal/cli/service_test.go
+      - internal/local/keepawake_test.go
+      - internal/awake/awake_test.go
+      - internal/cli/cli_test.go
+      - internal/service/retention_test.go
+      - internal/local/owner_settings_test.go
+      - internal/service/deliver_now_test.go
+      - internal/rc/settings_test.go
+      - internal/task/deliver_now_test.go
+      - internal/rc/tables_test.go
+  service:
+    doc: docs/modules/service.md
+    files:
+      - internal/service/service.go
+      - internal/service/errors.go
+      - internal/service/wire.go
+      - internal/service/tasks.go
+      - internal/service/approvals.go
+      - internal/service/profiles.go
+    tests:
+      - internal/service/hooks_test.go
+      - internal/service/handoff_test.go
+      - internal/service/sources_internal_test.go
+      - internal/executor/origins_test.go
+      - internal/service/swarm_waits_test.go
+      - internal/menubar/model_test.go
+      - internal/push/worker_test.go
+      - internal/service/followup_test.go
+      - internal/menubar/owner_waits_test.go
+      - internal/ownerview/home_test.go
+      - internal/executor/background_test.go
+      - internal/mcp/question_test.go
+      - internal/executor/speed_test.go
+      - internal/service/agents_test.go
+      - internal/service/service_test.go
+      - internal/service/watch_test.go
+      - internal/local/server_test.go
+      - internal/local/notices_test.go
+      - internal/executor/driver_test.go
+      - internal/executor/workspace_test.go
+      - internal/executor/adjust_test.go
+      - internal/executor/start_test.go
+      - internal/task/start_test.go
+      - internal/service/options_test.go
+      - internal/executor/steer_test.go
+      - internal/task/steer_test.go
+      - internal/mcp/originator_test.go
+      - internal/mcp/steer_test.go
+      - internal/service/status_test.go
+      - internal/service/plans_test.go
+      - internal/menubar/web_test.go
+      - internal/harness/codex/acceptance_test.go
+  service-delegate:
+    prefix: service
+    doc: docs/modules/service-delegate.md
+    files:
+      - internal/service/invalid.go
+    tests:
+      - internal/service/invalid_test.go
+      - internal/mcp/refusal_cause_test.go
+      - internal/cli/cli_test.go
+      - internal/service/peers_test.go
+      - internal/service/peer_test.go
+      - internal/local/refusal_wire_test.go
+      - internal/service/service_test.go
+      - internal/service/options_test.go
+      - internal/executor/origins_test.go
+      - internal/service/followup_test.go
+      - internal/local/server_test.go
+      - internal/executor/speed_test.go
+      - internal/executor/adjust_test.go
+      - internal/service/hooks_test.go
+      - internal/mcp/originator_test.go
+      - internal/executor/driver_test.go
+      - internal/service/agents_test.go
+      - internal/service/sources_internal_test.go
+      - internal/service/branches_test.go
+
+  service-views:
+    prefix: service
+    doc: docs/modules/service-views.md
+    files:
+    tests:
+      - internal/service/usage_reads_test.go
+      - internal/service/executor_name_test.go
+      - internal/service/asks_test.go
+      - internal/service/home_test.go
+      - internal/rc/channel_test.go
+      - internal/menubar/controller_poll_test.go
+      - internal/service/executor_task_test.go
+      - internal/service/plans_test.go
+      - internal/cli/plans_test.go
+      - internal/mcp/plans_test.go
+      - internal/service/exports_test.go
+      - internal/executor/watch_test.go
+      - internal/mcp/question_test.go
+      - internal/service/service_test.go
+      - internal/executor/driver_test.go
+      - internal/executor/workspace_test.go
+      - internal/executor/adjust_test.go
+      - internal/service/options_test.go
+      - internal/executor/usage_test.go
+      - internal/mcp/executor_name_test.go
+      - internal/mcp/executor_task_test.go
+      - internal/service/usage_joined_test.go
+  service-profiles:
+    prefix: service
+    doc: docs/modules/service-profiles.md
+    files:
+      - internal/service/profilewrites.go
+    tests:
+      - internal/service/profilewrites_test.go
+      - internal/cli/profiles_test.go
+  service-workspaces:
+    prefix: service
+    doc: docs/modules/service-workspaces.md
+    files:
+      - internal/service/workspaces.go
+      - internal/service/leftovers.go
+    tests:
+      - internal/service/leftovers_test.go
+      - internal/service/repobases_test.go
+      - internal/service/service_test.go
+      - internal/service/status_test.go
+      - internal/executor/workspace_test.go
+      - internal/executor/workspace_objects_test.go
+      - internal/executor/start_test.go
+      - internal/cli/cli_test.go
+      - internal/service/agents_test.go
+      - internal/task/workspace_test.go
+      - internal/service/accept_named_test.go
+      - internal/local/server_test.go
+  service-workspaces-cleanup:
+    prefix: service
+    doc: docs/modules/service-workspaces-cleanup.md
+    tests:
+      - internal/executor/workspace_objects_test.go
+      - internal/executor/workspace_test.go
+      - internal/service/accept_named_test.go
+      - internal/service/service_test.go
+      - internal/executor/driver_test.go
+      - internal/mcp/originator_test.go
+  service-messages:
+    prefix: service
+    doc: docs/modules/service-messages.md
+    tests:
+      - internal/service/service_test.go
+      - internal/mcp/originator_test.go
+      - internal/executor/adjust_test.go
+      - internal/executor/steer_test.go
+      - internal/task/steer_test.go
+  service-questions:
+    prefix: service
+    doc: docs/modules/service-questions.md
+    files:
+      - internal/service/questions.go
+    tests:
+      - internal/service/questions_shown_test.go
+      - internal/service/invalid_test.go
+      - internal/rc/writes_test.go
+      - internal/rc/question_fit_test.go
+      - internal/mcp/question_test.go
+      - internal/mcp/question_ended_test.go
+      - internal/executor/question_test.go
+  service-prompts:
+    prefix: service
+    doc: docs/modules/service-prompts.md
+    files:
+      - internal/service/prompts.go
+      - internal/service/promptfit.go
+    tests:
+      - internal/service/promptfit_test.go
+      - internal/service/prompts_test.go
+      - internal/service/prompts_hook_test.go
+      - internal/service/conversation_inputs_test.go
+      - internal/rc/prompts_test.go
+      - internal/rc/promptbound_test.go
+      - internal/service/statusfit_test.go
+      - internal/rc/statusfit_test.go
+  service-branches:
+    prefix: service
+    doc: docs/modules/service-branches.md
+    files:
+      - internal/service/branches.go
+      - internal/task/branches.go
+      - internal/service/feedback.go
+      - internal/task/feedback.go
+      - internal/cli/feedback.go
+    tests:
+      - internal/service/branches_test.go
+      - internal/mcp/closable_test.go
+      - internal/service/close_offer_test.go
+      - internal/service/headmark_test.go
+      - internal/service/repobases_test.go
+      - internal/service/feedback_test.go
+      - internal/local/server_test.go
+      - internal/cli/cli_test.go
+  service-closable:
+    prefix: service
+    doc: docs/modules/service-closable.md
+    files:
+      - internal/service/closable.go
+      - internal/service/opensessions.go
+    tests:
+      - internal/executor/workspace_objects_test.go
+      - internal/task/idle_plan_test.go
+      - internal/service/closable_test.go
+      - internal/service/branches_test.go
+      - internal/mcp/closable_test.go
+      - internal/local/server_test.go
+  service-originators:
+    prefix: service
+    doc: docs/modules/service-originators.md
+    files:
+      - internal/service/notices.go
+      - internal/service/originators.go
+      - internal/service/calls.go
+      - internal/service/digestview.go
+    tests:
+      - internal/service/sessionview_test.go
+      - internal/task/swarm_end_test.go
+      - internal/service/swarm_status_test.go
+      - internal/service/calls_test.go
+      - internal/service/digestview_test.go
+      - internal/service/roles_test.go
+      - internal/service/poll_wakes_test.go
+      - internal/service/service_test.go
+      - internal/service/watch_test.go
+      - internal/local/server_test.go
+      - internal/local/notices_test.go
+      - internal/executor/driver_test.go
+      - internal/executor/workspace_test.go
+      - internal/executor/adjust_test.go
+      - internal/mcp/originator_test.go
+      - internal/task/deliver_now_test.go
+      - internal/service/deliver_now_test.go
+      - internal/service/peers_test.go
+  service-session-view:
+    prefix: service
+    doc: docs/modules/service-session-view.md
+    files:
+      - internal/service/sessionview.go
+    tests:
+      - internal/service/handoff_test.go
+      - internal/service/sessionview_test.go
+      - internal/task/role_digests_test.go
+      - internal/service/sessionview_settings_test.go
+      - internal/service/sessionview_acked_test.go
+      - internal/local/notices_test.go
+      - internal/cli/cli_test.go
+      - internal/service/digestview_test.go
+  service-watch:
+    prefix: service
+    doc: docs/modules/service-watch.md
+    files:
+      - internal/service/watch.go
+    tests:
+      - internal/service/service_test.go
+      - internal/service/watch_test.go
+      - internal/local/server_test.go
+      - internal/local/notices_test.go
+      - internal/executor/driver_test.go
+      - internal/executor/workspace_test.go
+      - internal/executor/adjust_test.go
+      - internal/mcp/originator_test.go
+      - internal/executor/watch_test.go
+  service-conversation:
+    prefix: service
+    doc: docs/modules/service-conversation.md
+    files:
+      - internal/service/conversation.go
+      - internal/service/conversation_images.go
+    tests:
+      - internal/host/unit_test.go
+      - internal/service/inputs_test.go
+      - internal/service/conversation_test.go
+      - internal/service/conversation_changes_test.go
+      - internal/harness/claude/conversation_test.go
+      - internal/harness/codex/conversation_latency_test.go
+      - internal/service/conversation_steps_test.go
+      - internal/service/conversation_images_test.go
+      - internal/service/conversation_sources_test.go
+      - internal/local/watch_test.go
+      - internal/rc/conversation_test.go
+  cli:
+    doc: docs/modules/cli.md
+    files:
+      - internal/cli/cli.go
+      - internal/cli/tasks.go
+      - internal/cli/approvals.go
+      - internal/cli/questions.go
+      - internal/cli/sessions.go
+      - internal/cli/workspaces.go
+      - internal/cli/admin.go
+      - internal/cli/term.go
+      - cmd/cuejack/main.go
+    tests:
+      - internal/cli/cli_test.go
+      - internal/cli/workspaces_untracked_test.go
+      - internal/cli/watch_test.go
+      - internal/cli/service_test.go
+      - internal/cli/menubar_test.go
+      - internal/cli/questions_test.go
+      - cmd/cuejack/main_test.go
+  cli-delegate:
+    prefix: cli
+    doc: docs/modules/cli-delegate.md
+    tests:
+      - internal/cli/cli_test.go
+  cli-watch:
+    prefix: cli
+    doc: docs/modules/cli-watch.md
+    files:
+      - internal/cli/watch.go
+      - internal/cli/transcript.go
+    tests:
+      - internal/cli/cli_test.go
+      - internal/cli/watch_test.go
+      - internal/cli/service_test.go
+      - internal/cli/menubar_test.go
+      - cmd/cuejack/main_test.go
+      - internal/service/watch_test.go
+  cli-parts:
+    prefix: cli
+    doc: docs/modules/cli-parts.md
+    files:
+      - internal/cli/parts.go
+    tests:
+      - internal/service/setup_test.go
+      - internal/cli/parts_test.go
+  cli-setup:
+    prefix: cli
+    doc: docs/modules/cli-setup.md
+    files:
+      - internal/cli/host.go
+      - internal/cli/service.go
+      - internal/cli/menubar.go
+      - internal/cli/profiles.go
+      - internal/cli/plugins.go
+      - internal/cli/adapter.go
+      - internal/cli/firstrun.go
+      - internal/cli/remove.go
+    tests:
+      - internal/cli/hooktrust_test.go
+      - internal/cli/firstrun_test.go
+      - internal/cli/remove_test.go
+      - internal/cli/firststart_test.go
+      - internal/cli/cli_test.go
+      - internal/cli/service_test.go
+      - internal/cli/table_test.go
+      - internal/cli/profiles_test.go
+      - internal/cli/integrate_mcp_test.go
+      - internal/cli/skill_layout_test.go
+      - internal/cli/integrate_conformance_test.go
+      - internal/cli/cli_test.go
+      - internal/cli/watch_test.go
+      - internal/cli/menubar_test.go
+      - internal/cli/machine_test.go
+      - internal/harness/codex/config_test.go
+      - cmd/cuejack/main_test.go
+  cli-machine:
+    prefix: cli
+    doc: docs/modules/cli-machine.md
+    files:
+      - internal/cli/relay.go
+    tests:
+      - internal/cli/machine_test.go
+      - internal/cli/cli_test.go
+      - internal/cli/table_test.go
+  cli-integrate:
+    prefix: cli
+    doc: docs/modules/cli-integrate.md
+    files:
+      - internal/cli/integrate.go
+    tests:
+      - internal/cli/capability_conformance_test.go
+      - internal/cli/service_test.go
+      - internal/cli/cli_test.go
+      - internal/harness/codex/config_test.go
+      - internal/cli/integrate_mcp_test.go
+      - internal/cli/skill_layout_test.go
+      - internal/cli/integrate_conformance_test.go
+  executor:
+    doc: docs/modules/executor.md
+    files:
+      - internal/executor/driver.go
+      - internal/executor/followup.go
+      - internal/executor/processrule.go
+    tests:
+      - internal/executor/sleep_test.go
+      - internal/executor/background_test.go
+      - internal/executor/driver_test.go
+      - internal/executor/env_test.go
+      - internal/executor/workspace_test.go
+      - internal/executor/workspace_objects_test.go
+      - internal/executor/adjust_test.go
+      - internal/executor/start_test.go
+      - internal/executor/settings_internal_test.go
+      - internal/executor/steer_test.go
+      - internal/executor/question_test.go
+      - internal/executor/idle_test.go
+      - internal/executor/timers_internal_test.go
+      - internal/executor/lockheld_internal_test.go
+      - internal/executor/retire_internal_test.go
+      - internal/executor/title_test.go
+      - internal/task/routing_test.go
+      - internal/task/wakes_test.go
+      - internal/host/host_test.go
+      - internal/mcp/executor_task_test.go
+  executor-settings:
+    prefix: executor
+    doc: docs/modules/executor-settings.md
+    tests:
+      - internal/executor/adjust_test.go
+      - internal/executor/driver_test.go
+      - internal/executor/title_test.go
+      - internal/cli/cli_test.go
+      - internal/host/settings_test.go
+  executor-workspaces:
+    prefix: executor
+    doc: docs/modules/executor-workspaces.md
+    files:
+      - internal/executor/workspaces.go
+    tests:
+      - internal/executor/workspace_test.go
+      - internal/executor/workspace_objects_test.go
+      - internal/local/notices_fed_test.go
+      - internal/executor/setup_test.go
+      - internal/executor/logsafe_test.go
+      - internal/executor/branch_look_test.go
+  executor-sleep:
+    prefix: executor
+    doc: docs/modules/executor-sleep.md
+    files:
+      - internal/executor/sleep.go
+      - internal/executor/leaveout.go
+    tests:
+      - internal/executor/sleep_test.go
+      - internal/executor/leaveout_test.go
+      - internal/mcp/agents_line_test.go
+      - internal/executor/prewake_test.go
+      - internal/service/routines_test.go
+      - internal/mcp/originator_test.go
+      - internal/cli/watch_test.go
+      - internal/host/prewake_test.go
+      - internal/ownerview/presentation_test.go
+  harness-capabilities:
+    prefix: harness
+    doc: docs/modules/harness-capabilities.md
+    files:
+      - internal/harness/surfaces.go
+      - internal/harness/capability/capability.go
+      - internal/harness/capability/integrations.go
+      - internal/harness/capability/doc.go
+      - internal/harness/capability/records.go
+      - internal/harness/claude/surfaces.go
+      - internal/harness/codex/surfaces.go
+    tests:
+      - internal/service/madein_test.go
+      - internal/harness/codex/load_test.go
+      - internal/harness/codex/prompts_test.go
+      - internal/cli/capability_conformance_test.go
+      - internal/harness/capability/integrations_test.go
+      - internal/cli/integrate_conformance_test.go
+      - internal/service/inputs_test.go
+      - internal/adapters/adapters_test.go
+      - internal/executor/opencalls_test.go
+      - internal/harness/claude/usage_hook_test.go
+  harness-own-adapter:
+    prefix: harness
+    doc: docs/modules/harness-own-adapter.md
+    files:
+      - internal/harness/own_adapter.go
+      - internal/harness/owntest/owntest.go
+    tests:
+      - internal/harness/own_adapter_test.go
+      - internal/harness/capability/integrations_test.go
+      - internal/discovery/own_test.go
+      - internal/service/launchmode_test.go
+      - internal/executor/ownadapter_test.go
+      - internal/host/launchmode_test.go
+      - internal/host/harnesslog_test.go
+  host-launch:
+    prefix: host
+    doc: docs/modules/host-launch.md
+    files:
+      - internal/host/launchmode.go
+    tests:
+      - internal/cli/ownadapter_test.go
+      - internal/host/launchmode_test.go
+      - internal/service/launchmode_test.go
+      - internal/executor/ownadapter_test.go
+  harness-leave-out:
+    prefix: harness
+    doc: docs/modules/harness-leave-out.md
+    files:
+      - internal/harness/leaveout.go
+      - internal/host/leaveout.go
+    tests:
+      - internal/harness/leaveout_test.go
+      - internal/host/leaveout_test.go
+      - internal/executor/leaveout_test.go
+      - internal/harness/codex/leaveout_test.go
+      - internal/harness/claude/leaveout_test.go
+  claude-code-bridge:
+    prefix: claude
+    doc: docs/modules/claude-code-bridge.md
+    files:
+      - internal/harness/claude/bridge.go
+    tests:
+      - internal/harness/claude/bridge_test.go
+      - internal/harness/claude/hosted_test.go
+      - internal/executor/bridge_claude_test.go
+  claude-code-leave-out:
+    prefix: claude
+    doc: docs/modules/claude-code-leave-out.md
+    files:
+      - internal/harness/claude/leaveout.go
+    tests:
+      - internal/harness/claude/leaveout_test.go
+      - internal/host/leaveout_test.go
+      - internal/executor/leaveout_test.go
+  codex-leave-out:
+    prefix: codex
+    doc: docs/modules/codex-leave-out.md
+    files:
+      - internal/harness/codex/leaveout.go
+    tests:
+      - internal/harness/codex/leaveout_test.go
+      - internal/host/leaveout_test.go
+      - internal/executor/leaveout_test.go
+  cli-leave-out:
+    prefix: cli
+    doc: docs/modules/cli-leave-out.md
+    files:
+      - internal/cli/leaveout.go
+    tests:
+      - internal/cli/cli_test.go
+      - internal/cli/leaveout_test.go
+  executor-hosts:
+    prefix: executor
+    doc: docs/modules/executor-hosts.md
+    files:
+      - internal/executor/hosts.go
+    tests:
+      - internal/executor/hosts_test.go
+  executor-cleanup:
+    prefix: executor
+    doc: docs/modules/executor-cleanup.md
+    files:
+      - internal/executor/cleanup.go
+    tests:
+      - internal/executor/cleanup_test.go
+      - internal/executor/cleanup_codex_test.go
+      - internal/executor/retire_internal_test.go
+      - internal/executor/cleanup_state_test.go
+      - internal/executor/cleanup_upgrade_test.go
+      - internal/executor/cleanup_evidence_test.go
+      - internal/service/cleanup_wire_test.go
+  task-retention:
+    prefix: task
+    doc: docs/modules/task-retention.md
+    files:
+      - internal/task/retention.go
+      - internal/task/import_shared.go
+    tests:
+      - internal/task/import_shared_test.go
+      - internal/task/retention_test.go
+      - internal/task/retention_measure_test.go
+      - internal/service/retention_test.go
+      - internal/service/watch_test.go
+      - internal/service/conversation_test.go
+      - internal/local/compact_internal_test.go
+      - internal/service/ledgerio_test.go
+      - internal/task/schema_test.go
+      - internal/local/owner_settings_test.go
+  service-retention:
+    prefix: service
+    doc: docs/modules/service-retention.md
+    files:
+      - internal/service/retention.go
+    tests:
+      - internal/service/retention_test.go
+      - internal/local/owner_settings_test.go
+      - internal/cli/watch_test.go
+      - internal/menubar/web_test.go
+      - internal/mcp/originator_test.go
+      - internal/rc/conversation_test.go
+  service-runtime:
+    prefix: service
+    doc: docs/modules/service-runtime.md
+    files:
+      - internal/service/runtime.go
+    tests:
+      - internal/local/remote_test.go
+      - internal/local/ownerweb_test.go
+      - internal/cli/service_test.go
+      - internal/service/runtime_test.go
+      - internal/executor/hosts_test.go
+  task-cleanup:
+    prefix: task
+    doc: docs/modules/task-cleanup.md
+    tests:
+      - internal/task/schema_test.go
+      - internal/task/cleanup_test.go
+      - internal/executor/cleanup_state_test.go
+      - internal/task/cleanup_model_test.go
+      - internal/executor/cleanup_upgrade_test.go
+      - internal/task/cleanup_reconcile_test.go
+      - internal/executor/cleanup_evidence_test.go
+      - internal/service/keepsession_test.go
+      - internal/executor/retire_internal_test.go
+      - internal/mcp/harness_session_test.go
+      - internal/cli/cli_test.go
+      - internal/executor/cleanup_codex_test.go
+      - internal/executor/cleanup_test.go
+  task-floor:
+    prefix: task
+    doc: docs/modules/task-floor.md
+    files:
+      - internal/task/schema.go
+      - internal/task/baseline.go
+    tests:
+      - internal/task/schema_test.go
+      - internal/task/inputs_test.go
+      - internal/task/machines_test.go
+      - internal/task/typed_test.go
+      - internal/task/outbox_test.go
+      - internal/service/outbox_test.go
+      - internal/cli/machine_test.go
+      - internal/local/federation_test.go
+  task-times:
+    prefix: task
+    doc: docs/modules/task-times.md
+    files:
+      - internal/task/times.go
+    tests:
+      - internal/task/schema_test.go
+      - internal/task/imports_test.go
+      - internal/task/background_test.go
+      - integrations/claude-code/plugin/tests/view.test.ts
+  service-purge:
+    prefix: service
+    doc: docs/modules/service-purge.md
+    files:
+      - internal/service/purge.go
+    tests:
+      - internal/service/cleanup_wire_test.go
+      - internal/executor/cleanup_state_test.go
+      - internal/service/keepsession_test.go
+      - internal/executor/cleanup_test.go
+      - internal/executor/cleanup_codex_test.go
+      - internal/mcp/harness_session_test.go
+      - internal/cli/cli_test.go
+      - internal/mcp/originator_test.go
+  cli-session-cleanup:
+    prefix: cli
+    doc: docs/modules/cli-session-cleanup.md
+    tests:
+      - internal/cli/cli_test.go
+  cli-profiles:
+    prefix: cli
+    doc: docs/modules/cli-profiles.md
+    files:
+      - internal/cli/help.go
+    tests:
+      - internal/cli/profiles_test.go
+      - internal/cli/help_test.go
+  executor-import:
+    prefix: executor
+    doc: docs/modules/executor-import.md
+    files:
+      - internal/executor/journal.go
+      - internal/executor/usage.go
+      - internal/executor/shared.go
+    tests:
+      - internal/executor/files_internal_test.go
+      - internal/executor/shared_test.go
+      - internal/executor/shared_internal_test.go
+      - internal/executor/usage_internal_test.go
+      - internal/executor/usage_test.go
+      - internal/executor/plans_test.go
+      - internal/task/plans_test.go
+      - internal/executor/plans_integration_test.go
+      - internal/executor/background_test.go
+      - internal/executor/driver_test.go
+      - internal/executor/steer_test.go
+      - internal/service/ledgerio_test.go
+      - internal/task/steer_test.go
+  harness:
+    doc: docs/modules/harness.md
+    files:
+      - internal/harness/harness.go
+      - internal/harness/hosted.go
+      - internal/harness/attached.go
+      - internal/harness/bind.go
+      - internal/harness/env.go
+      - internal/harness/catalog.go
+    tests:
+      - internal/host/host_test.go
+      - internal/host/question_test.go
+      - internal/harness/roles_gate_test.go
+      - internal/host/limit_test.go
+      - internal/host/unit_test.go
+      - internal/mcp/relay_test.go
+      - internal/harness/codex/roster_test.go
+      - internal/service/loads_codex_test.go
+      - internal/harness/claude/cuejack_test.go
+      - internal/harness/claude/notice_test.go
+      - internal/harness/claude/questions_test.go
+      - internal/harness/codex/cuejack_test.go
+      - internal/harness/codex/conversation_test.go
+      - internal/delivery/digest_test.go
+      - internal/service/conversation_events_test.go
+      - internal/executor/cleanup_codex_test.go
+      - internal/service/loads_test.go
+      - internal/mcp/load_test.go
+      - internal/harness/codex/load_test.go
+      - internal/service/hooks_test.go
+      - internal/harness/codex/doorbell_test.go
+      - internal/harness/codex/steps_budget_test.go
+      - internal/service/conversation_sources_test.go
+      - internal/service/stops_test.go
+      - internal/harness/claude/images_test.go
+      - internal/harness/codex/images_test.go
+      - internal/harness/codex/client_test.go
+      - internal/harness/codex/address_test.go
+      - internal/mcp/relay_accept_test.go
+      - internal/harness/harness_test.go
+      - internal/harness/claude/hosted_test.go
+      - internal/harness/codex/hosted_test.go
+      - internal/host/unit_test.go
+      - internal/host/discover_test.go
+      - internal/mcp/originator_test.go
+      - internal/mcp/joined_test.go
+      - internal/cli/plugins_test.go
+      - internal/service/inputs_test.go
+      - internal/service/status_test.go
+      - internal/ownerview/presentation_test.go
+      - internal/harness/codex/plugin_test.go
+      - internal/delivery/reply_test.go
+      - internal/service/steps_test.go
+
+  harness-owner-input:
+    prefix: harness
+    doc: docs/modules/harness-owner-input.md
+    tests:
+      - internal/service/inputs_test.go
+      - internal/service/inputfiles_test.go
+      - internal/harness/codex/client_test.go
+      - internal/service/stops_test.go
+  harness-names:
+    prefix: harness
+    doc: docs/modules/harness-names.md
+    files:
+      - internal/harness/display.go
+      - internal/harness/antigravity/logo.go
+      - internal/harness/claude/logo.go
+      - internal/harness/codex/logo.go
+    tests:
+      - internal/harness/display_test.go
+      - internal/cli/logos_test.go
+      - internal/cli/new_harness_test.go
+      - internal/menubar/appkit/new_harness_darwin_test.go
+      - internal/menubar/web/harness.test.cjs
+      - internal/cli/capability_conformance_test.go
+      - internal/menubar/tokens_test.go
+      - internal/service/status_test.go
+      - internal/harness/codex/plugin_test.go
+      - internal/menubar/limits_test.go
+      - internal/menubar/web_test.go
+      - internal/delivery/reply_test.go
+  harness-limits:
+    prefix: harness
+    doc: docs/modules/harness-limits.md
+    files:
+      - internal/harness/limits.go
+      - internal/harness/claude/lost.go
+      - internal/harness/helpers.go
+    tests:
+      - internal/harness/claude/lost_test.go
+      - internal/harness/claude/helpers_test.go
+      - internal/host/sleep_test.go
+      - internal/host/lost_test.go
+      - internal/host/limit_test.go
+      - internal/host/unit_test.go
+      - internal/host/host_test.go
+      - internal/harness/codex/limits_test.go
+  harness-sessions:
+    prefix: harness
+    doc: docs/modules/harness-sessions.md
+    files:
+      - internal/harness/load.go
+      - internal/harness/peer.go
+      - internal/harness/peer_darwin.go
+      - internal/harness/peer_linux.go
+      - internal/harness/peer_other.go
+      - internal/harness/process.go
+      - internal/harness/process_darwin.go
+      - internal/harness/process_ps.go
+      - internal/harness/session_files.go
+    tests:
+      - internal/harness/process_darwin_test.go
+      - internal/harness/session_files_test.go
+      - internal/service/inputs_test.go
+      - internal/harness/codex/private_test.go
+      - internal/executor/cleanup_codex_test.go
+      - internal/service/loads_test.go
+      - internal/mcp/load_test.go
+      - internal/harness/codex/load_test.go
+      - internal/harness/antigravity/plugin_test.go
+      - internal/harness/antigravity/sessions_test.go
+      - internal/harness/claude/records_end_test.go
+      - internal/host/cleanup_antigravity_test.go
+      - internal/service/conversation_sources_test.go
+  harness-integration:
+    prefix: harness
+    doc: docs/modules/harness-integration.md
+    files:
+      - internal/harness/integration/integration.go
+      - internal/harness/bind_home.go
+      - internal/harness/integration/setup.go
+      - internal/harness/integration/self.go
+      - internal/harness/registration.go
+    tests:
+      - internal/host/sleep_test.go
+      - internal/harness/integration/self_test.go
+      - internal/cli/capability_conformance_test.go
+      - internal/cli/integrate_conformance_test.go
+      - internal/cli/integrate_apps_test.go
+      - internal/cli/firstrun_test.go
+      - internal/cli/firststart_test.go
+      - internal/cli/cli_test.go
+  harness-prompts:
+    prefix: harness
+    doc: docs/modules/harness-prompts.md
+    files:
+      - internal/harness/prompts.go
+      - internal/cli/prompthook.go
+      - internal/cli/turnhook.go
+    tests:
+      - internal/cli/turnhook_test.go
+      - internal/harness/prompts_test.go
+      - internal/harness/claude/prompthook_test.go
+      - internal/service/prompts_test.go
+  delivery:
+    prefix: originator
+    doc: docs/modules/delivery.md
+    files:
+      - internal/delivery/dispatch.go
+    tests:
+      - internal/service/asks_test.go
+      - internal/harness/codex/doorbell_test.go
+      - internal/delivery/digest_test.go
+      - internal/harness/codex/address_test.go
+      - internal/delivery/dispatch_test.go
+      - internal/delivery/peer_test.go
+      - internal/delivery/peers_test.go
+      - internal/delivery/modes_test.go
+      - internal/harness/codex/client_test.go
+      - internal/harness/codex/roster_test.go
+      - internal/service/agents_test.go
+      - internal/mcp/originator_test.go
+      - internal/task/deliver_now_test.go
+      - internal/service/deliver_now_test.go
+      - internal/delivery/channels_test.go
+      - internal/harness/codex/logsafe_test.go
+      - internal/delivery/reply_test.go
+      - internal/service/replies_test.go
+      - internal/service/peers_test.go
+  delivery-entries:
+    prefix: originator
+    doc: docs/modules/delivery-entries.md
+    files:
+      - internal/delivery/digest.go
+    tests:
+      - internal/task/outputs_test.go
+      - internal/delivery/digest_test.go
+      - internal/delivery/dispatch_test.go
+      - internal/delivery/peers_test.go
+      - internal/delivery/reply_test.go
+      - internal/mcp/originator_test.go
+      - internal/service/asks_test.go
+      - internal/service/peers_test.go
+      - internal/service/replies_test.go
+      - internal/cli/cli_test.go
+      - internal/local/controls_fed_test.go
+  harness-conversation:
+    prefix: harness
+    doc: docs/modules/harness-conversation.md
+    files:
+      - internal/harness/conversation.go
+      - internal/harness/edit.go
+      - internal/harness/images.go
+      - internal/harness/stepkind.go
+      - internal/harness/jsonl/jsonl.go
+      - internal/harness/claude/cuejack.go
+      - internal/harness/claude/steps.go
+      - internal/harness/codex/cuejack.go
+      - internal/harness/codex/steps.go
+    tests:
+      - internal/harness/claude/conversation_test.go
+      - internal/harness/antigravity/transcript_test.go
+      - internal/host/host_test.go
+      - internal/harness/edit_test.go
+      - internal/host/unit_test.go
+      - internal/harness/claude/cuejack_test.go
+      - internal/harness/codex/cuejack_test.go
+      - internal/harness/claude/notice_test.go
+      - internal/harness/claude/questions_test.go
+      - internal/harness/claude/images_test.go
+      - internal/harness/codex/conversation_test.go
+      - internal/harness/codex/images_test.go
+      - internal/harness/claude/steps_test.go
+      - internal/harness/codex/steps_test.go
+      - internal/cli/capability_conformance_test.go
+      - internal/service/conversation_steps_test.go
+      - internal/delivery/digest_test.go
+      - internal/service/conversation_inputs_test.go
+      - internal/service/conversation_events_test.go
+      - internal/service/conversation_sources_test.go
+      - internal/service/conversation_images_test.go
+  harness-conversation-changes:
+    prefix: harness
+    doc: docs/modules/harness-conversation-changes.md
+    files:
+      - internal/harness/conversation_changes.go
+    tests:
+      - internal/harness/conversation_changes_test.go
+      - internal/service/conversation_changes_test.go
+  harness-roles:
+    prefix: harness
+    doc: docs/modules/harness-roles.md
+    tests:
+      - internal/harness/roles_gate_test.go
+      - internal/harness/harness_test.go
+      - internal/delivery/dispatch_test.go
+      - internal/service/roles_test.go
+      - internal/harness/claude/continuation_test.go
+      - internal/harness/claude/hosted_test.go
+      - internal/harness/claude/prompthook_test.go
+      - internal/cli/schedules_test.go
+      - internal/cli/plugins_test.go
+  claude-code-roles:
+    prefix: claude
+    doc: docs/modules/claude-code-roles.md
+    files:
+      - internal/harness/claude/continuation.go
+    tests:
+      - internal/harness/claude/continuation_test.go
+      - internal/harness/claude/hosted_test.go
+      - internal/harness/claude/prompthook_test.go
+      - internal/service/roles_test.go
+      - internal/harness/claude/sessions_test.go
+      - internal/service/end_evidence_test.go
+  task-roles:
+    prefix: task
+    doc: docs/modules/task-roles.md
+    files:
+      - internal/task/roles.go
+      - internal/task/handoff.go
+    tests:
+      - internal/task/roles_test.go
+      - internal/task/handoff_test.go
+      - internal/service/service_test.go
+      - internal/service/handoff_test.go
+      - internal/mcp/resolve_test.go
+      - internal/service/roles_test.go
+  service-roles:
+    prefix: service
+    doc: docs/modules/service-roles.md
+    files:
+      - internal/service/roles.go
+      - internal/service/handoff.go
+    tests:
+      - internal/service/roles_test.go
+      - internal/service/handoff_test.go
+      - internal/mcp/resolve_test.go
+      - internal/local/entry_test.go
+      - internal/cli/schedules_test.go
+      - internal/service/schedules_test.go
+  codex:
+    doc: docs/modules/codex.md
+    files:
+      - internal/harness/codex/client.go
+      - internal/harness/codex/plugin.go
+      - internal/harness/codex/roster.go
+      - internal/harness/codex/bind.go
+      - internal/harness/codex/private.go
+    tests:
+      - internal/harness/codex/private_test.go
+      - internal/harness/codex/stdio_cancel_test.go
+      - internal/harness/codex/doorbell_test.go
+      - internal/harness/codex/steps_budget_test.go
+      - internal/harness/codex/address_test.go
+      - internal/harness/codex/usage_test.go
+      - internal/harness/codex/oauth_test.go
+      - internal/delivery/peer_test.go
+      - internal/harness/codex/client_test.go
+      - internal/harness/codex/roster_test.go
+      - internal/harness/codex/config_test.go
+      - internal/cli/cli_test.go
+      - internal/harness/codex/load_test.go
+  codex-owner-input:
+    prefix: codex
+    doc: docs/modules/codex-owner-input.md
+    tests:
+      - internal/harness/codex/client_test.go
+      - internal/harness/codex/roster_test.go
+  codex-config:
+    prefix: codex
+    doc: docs/modules/codex-config.md
+    files:
+      - internal/harness/codex/config.go
+      - internal/harness/codex/apps.go
+      - internal/harness/codex/toml.go
+      - internal/harness/codex/skill.go
+    tests:
+      - internal/harness/codex/hooks_config_test.go
+      - internal/harness/codex/apps_test.go
+      - internal/harness/codex/stdio_cancel_test.go
+      - internal/cli/integrate_apps_test.go
+      - internal/harness/codex/skill_test.go
+      - internal/cli/skill_layout_test.go
+      - integrations/skill/embed_test.go
+      - internal/harness/claude/install_test.go
+      - internal/delivery/peer_test.go
+      - internal/harness/codex/client_test.go
+      - internal/harness/codex/roster_test.go
+      - internal/harness/codex/config_test.go
+      - internal/cli/cli_test.go
+  codex-apps:
+    prefix: codex
+    doc: docs/modules/codex-apps.md
+    tests:
+      - internal/harness/codex/apps_test.go
+      - internal/cli/integrate_apps_test.go
+      - internal/harness/codex/stdio_cancel_test.go
+  codex-integrate:
+    prefix: codex
+    doc: docs/modules/codex-integrate.md
+    files:
+      - internal/harness/codex/integrate.go
+      - internal/harness/codex/integrate_status.go
+    tests:
+      - internal/cli/capability_conformance_test.go
+      - internal/cli/cli_test.go
+      - internal/cli/integrate_apps_test.go
+      - internal/cli/usagehook_test.go
+      - internal/cli/firstrun_test.go
+      - internal/cli/integrate_conformance_test.go
+  codex-shell-env:
+    prefix: codex
+    doc: docs/modules/codex-shell-env.md
+    files:
+      - internal/harness/codex/shellenv.go
+    tests:
+      - internal/harness/codex/shellenv_test.go
+      - internal/harness/codex/launch_env_test.go
+      - internal/cli/cli_test.go
+  harness-credentials:
+    prefix: harness
+    doc: docs/modules/harness-credentials.md
+    files:
+      - internal/harness/credentials.go
+    tests:
+      - internal/harness/credentials_test.go
+      - internal/harness/launch_guard_test.go
+      - internal/host/unit_test.go
+      - internal/cli/cli_test.go
+      - internal/cli/plugins_test.go
+      - internal/harness/codex/launch_env_test.go
+  harness-signin:
+    prefix: harness
+    doc: docs/modules/harness-signin.md
+    files:
+      - internal/harness/signin.go
+      - internal/host/signin.go
+    tests:
+      - internal/cli/cli_test.go
+      - internal/harness/signin_test.go
+      - internal/host/signin_test.go
+      - internal/executor/signin_test.go
+      - internal/cli/capability_conformance_test.go
+  codex-conversation:
+    prefix: codex
+    doc: docs/modules/codex-conversation.md
+    files:
+      - internal/harness/codex/conversation.go
+      - internal/harness/codex/conversation_changes.go
+      - internal/harness/codex/edits.go
+      - internal/harness/codex/images.go
+    tests:
+      - internal/harness/codex/conversation_changes_test.go
+      - internal/harness/codex/conversation_latency_test.go
+      - internal/harness/codex/private_test.go
+      - internal/harness/codex/edits_test.go
+      - internal/harness/codex/images_test.go
+      - internal/harness/codex/conversation_test.go
+      - internal/harness/codex/cuejack_test.go
+      - internal/harness/codex/client_test.go
+  codex-diagnostics:
+    prefix: codex
+    doc: docs/modules/codex-diagnostics.md
+    tests:
+      - internal/harness/codex/logsafe_test.go
+      - internal/executor/cleanup_codex_test.go
+  codex-hooks:
+    prefix: codex
+    doc: docs/modules/codex-hooks.md
+    files:
+      - internal/harness/codex/hooktrust.go
+    tests:
+      - internal/cli/firststart_test.go
+      - internal/harness/codex/hooktrust_test.go
+      - internal/cli/hooktrust_test.go
+      - internal/harness/codex/load_test.go
+      - internal/mcp/originator_test.go
+      - internal/harness/codex/acceptance_test.go
+      - internal/local/controls_fed_test.go
+      - internal/service/deliver_now_test.go
+      - internal/harness/codex/stdio_cancel_test.go
+      - internal/service/hooks_test.go
+      - internal/harness/codex/doorbell_test.go
+      - internal/harness/codex/hooks_config_test.go
+      - internal/harness/codex/client_test.go
+      - internal/mcp/hook_test.go
+      - internal/task/hooks_test.go
+      - internal/cli/cli_test.go
+      - internal/task/deliver_now_test.go
+      - internal/harness/codex/roster_test.go
+  codex-doorbell:
+    prefix: codex
+    doc: docs/modules/codex-doorbell.md
+    files:
+      - internal/harness/codex/doorbell.go
+    tests:
+      - internal/harness/codex/doorbell_test.go
+      - internal/harness/codex/stdio_cancel_test.go
+      - internal/harness/codex/acceptance_test.go
+      - internal/service/hooks_test.go
+      - internal/local/controls_fed_test.go
+      - internal/task/deliver_now_test.go
+  mcp-hooks:
+    prefix: mcp
+    doc: docs/modules/mcp-hooks.md
+    files:
+      - internal/mcp/hook.go
+      - internal/service/hooks.go
+    tests:
+      - internal/task/hooks_test.go
+      - internal/mcp/load_test.go
+      - internal/mcp/hook_test.go
+      - internal/service/hooks_test.go
+      - internal/cli/load_test.go
+  codex-prompts:
+    prefix: codex
+    doc: docs/modules/codex-prompts.md
+    files:
+      - internal/harness/codex/prompts.go
+      - internal/harness/codex/requests.go
+    tests:
+      - internal/harness/codex/prompts_test.go
+      - internal/service/prompts_test.go
+  codex-roster:
+    prefix: codex
+    doc: docs/modules/codex-roster.md
+    files:
+      - internal/harness/codex/load.go
+    tests:
+      - internal/harness/codex/load_test.go
+      - internal/harness/codex/address_test.go
+      - internal/harness/codex/conversation_changes_test.go
+      - internal/harness/codex/roster_test.go
+      - internal/service/loads_codex_test.go
+      - internal/mcp/load_test.go
+  codex-roster-names:
+    prefix: codex
+    doc: docs/modules/codex-roster-names.md
+    files:
+      - internal/harness/codex/names.go
+      - internal/harness/codex/current.go
+    tests:
+      - internal/harness/codex/private_test.go
+      - internal/harness/codex/prompts_test.go
+      - internal/cli/roster_entry_test.go
+      - internal/harness/codex/load_test.go
+      - internal/harness/codex/roster_test.go
+      - internal/service/loads_codex_test.go
+      - internal/service/loads_test.go
+  roster-loads:
+    prefix: roster
+    doc: docs/modules/roster-loads.md
+    files:
+      - internal/service/loads.go
+    tests:
+      - internal/harness/codex/address_test.go
+      - internal/task/routing_test.go
+      - internal/service/loads_test.go
+      - internal/service/loads_codex_test.go
+      - internal/ownerview/presentation_test.go
+      - internal/mcp/load_test.go
+  codex-usage:
+    prefix: codex
+    doc: docs/modules/codex-usage.md
+    files:
+      - internal/harness/codex/usage.go
+      - internal/harness/codex/oauth.go
+    tests:
+      - internal/harness/codex/usage_test.go
+      - internal/harness/codex/oauth_test.go
+      - internal/service/usage_codex_overlay_test.go
+  claude:
+    doc: docs/modules/claude-code.md
+    files:
+      - internal/harness/claude/plugin.go
+      - internal/harness/claude/bind.go
+      - internal/harness/claude/usage.go
+    tests:
+      - internal/harness/claude/bind_test.go
+      - integrations/claude-code/plugin/tests/registration.test.ts
+      - internal/harness/claude/install_test.go
+      - internal/harness/claude/plugin_test.go
+      - internal/harness/claude/sessions_test.go
+      - internal/mcp/originator_test.go
+      - internal/cli/cli_test.go
+      - internal/service/service_test.go
+      - internal/service/deliver_now_test.go
+      - internal/task/deliver_now_test.go
+  claude-code-registration:
+    prefix: claude
+    doc: docs/modules/claude-code-registration.md
+    tests:
+      - integrations/claude-code/plugin/tests/registration.test.ts
+  claude-code-roster:
+    prefix: claude
+    doc: docs/modules/claude-code-roster.md
+    tests:
+      - internal/harness/claude/plugin_test.go
+      - internal/harness/claude/usage_test.go
+      - internal/service/agents_named_test.go
+      - internal/service/agents_test.go
+  claude-code-prompts:
+    prefix: claude
+    doc: docs/modules/claude-code-prompts.md
+    files:
+      - internal/harness/claude/prompthook.go
+    tests:
+      - internal/harness/claude/prompthook_test.go
+      - internal/harness/claude/conversation_test.go
+      - internal/harness/claude/install_test.go
+      - internal/service/prompts_hook_test.go
+  claude-code-sessions:
+    prefix: claude
+    doc: docs/modules/claude-code-sessions.md
+    files:
+      - internal/harness/claude/records.go
+      - internal/harness/claude/sessions.go
+    tests:
+      - internal/service/gone_sessions_test.go
+      - internal/harness/claude/sessions_test.go
+      - internal/harness/claude/plugin_test.go
+      - internal/service/agents_native_test.go
+      - internal/task/agents_test.go
+      - internal/harness/claude/records_end_test.go
+      - internal/harness/claude/records_identity_test.go
+      - internal/harness/claude/process_gone_test.go
+      - internal/service/live_replacement_test.go
+      - internal/harness/claude/records_unknowns_test.go
+      - internal/service/reload_sighting_test.go
+      - internal/service/reload_name_test.go
+      - internal/service/end_evidence_test.go
+  claude-code-conversation:
+    prefix: claude
+    doc: docs/modules/claude-code-conversation.md
+    files:
+      - internal/harness/claude/conversation.go
+      - internal/harness/claude/conversation_changes.go
+      - internal/harness/claude/edits.go
+      - internal/harness/claude/transcript.go
+      - internal/harness/claude/notice.go
+      - internal/harness/claude/questions.go
+      - internal/harness/claude/images.go
+    tests:
+      - internal/host/host_test.go
+      - internal/harness/claude/conversation_changes_test.go
+      - internal/rc/conversation_changes_test.go
+      - internal/harness/claude/edits_test.go
+      - internal/harness/claude/images_test.go
+      - internal/harness/claude/conversation_test.go
+      - internal/harness/claude/cuejack_test.go
+      - internal/harness/claude/compaction_test.go
+      - internal/harness/claude/questions_test.go
+      - internal/harness/claude/notice_test.go
+      - integrations/claude-code/plugin/tests/mod.test.ts
+  claude-code-controls:
+    prefix: claude
+    doc: docs/modules/claude-code-controls.md
+    tests:
+      - internal/harness/claude/plugin_test.go
+      - internal/service/inputfiles_test.go
+      - integrations/claude-code/plugin/tests/mod.test.ts
+  claude-code-stop:
+    prefix: claude
+    doc: docs/modules/claude-code-stop.md
+    tests:
+      - integrations/claude-code/plugin/tests/stop.test.ts
+      - internal/harness/claude/plugin_test.go
+  claude-code-view:
+    prefix: claude
+    doc: docs/modules/claude-code-view.md
+    tests:
+      - integrations/claude-code/plugin/tests/view.test.ts
+      - integrations/claude-code/marks_test.go
+      - internal/harness/claude/install_test.go
+  claude-code-notice-rows:
+    prefix: claude
+    doc: docs/modules/claude-code-notice-rows.md
+    tests:
+      - integrations/claude-code/notices/tests/notices.test.ts
+      - internal/menubar/appkit/terminal_cards_darwin_test.go
+      - internal/local/notices_test.go
+      - internal/service/inputfiles_test.go
+      - internal/service/roles_test.go
+      - internal/harness/claude/install_test.go
+  claude-code-quiet-turns:
+    prefix: claude
+    doc: docs/modules/claude-code-quiet-turns.md
+    tests:
+      - integrations/claude-code/notices/tests/notices.test.ts
+  claude-code-install:
+    prefix: claude
+    doc: docs/modules/claude-code-install.md
+    files:
+      - internal/harness/claude/install.go
+      - internal/harness/claude/publish.go
+      - internal/harness/claude/swap_darwin.go
+      - internal/harness/claude/swap_linux.go
+      - internal/harness/claude/integrate.go
+      - integrations/claude-code/embed.go
+    tests:
+      - internal/cli/parts_test.go
+      - internal/harness/claude/install_test.go
+      - internal/harness/claude/integrate_test.go
+      - internal/harness/claude/plugin_test.go
+      - internal/mcp/originator_test.go
+      - internal/cli/cli_test.go
+  acp:
+    doc: docs/modules/acp.md
+    files:
+      - internal/acp/peer.go
+      - internal/acp/plan.go
+      - internal/acp/types.go
+      - internal/acp/client.go
+      - internal/acp/acptest/agent.go
+      - internal/acp/acptest/ask.go
+      - internal/acp/acptest/wakes.go
+      - internal/acp/form.go
+      - internal/acp/controls.go
+    tests:
+      - internal/acp/controls_test.go
+      - internal/host/question_test.go
+      - internal/delivery/digest_test.go
+      - internal/acp/plan_test.go
+      - internal/acp/types_test.go
+      - internal/acp/client_test.go
+      - internal/acp/question_test.go
+      - internal/acp/acptest/agent_test.go
+      - internal/acp/errors_test.go
+      - internal/host/unit_test.go
+  journal:
+    doc: docs/modules/journal.md
+    files:
+      - internal/host/journal.go
+      - internal/host/activity.go
+      - internal/host/timeline.go
+      - internal/host/transcript.go
+    tests:
+      - internal/host/usage_internal_test.go
+      - internal/host/plan_test.go
+      - internal/executor/plans_test.go
+      - internal/host/unit_test.go
+      - internal/host/host_test.go
+      - internal/host/timelinesync_test.go
+      - internal/host/stoppedjournal_internal_test.go
+      - internal/executor/powercut_test.go
+      - internal/executor/retire_internal_test.go
+      - internal/executor/driver_test.go
+      - internal/acp/client_test.go
+      - internal/executor/shared_test.go
+      - internal/host/usage_test.go
+      - internal/service/conversation_test.go
+      - internal/service/ledgerio_test.go
+  host:
+    doc: docs/modules/host.md
+    files:
+      - internal/host/spec.go
+      - internal/host/state.go
+      - internal/host/host.go
+      - internal/host/link.go
+      - internal/host/turn.go
+    tests:
+      - internal/host/host_test.go
+      - internal/host/unit_test.go
+      - internal/host/lock_internal_test.go
+      - internal/executor/driver_test.go
+      - internal/host/settings_test.go
+      - internal/host/provider_test.go
+      - internal/host/steer_test.go
+      - internal/host/title_test.go
+      - internal/host/title_internal_test.go
+      - internal/acp/acptest/agent_test.go
+      - internal/host/logsafe_test.go
+      - internal/executor/logsafe_test.go
+      - internal/harness/antigravity/plugin_test.go
+      - internal/host/cycle_cancel_test.go
+  host-lifetime:
+    prefix: host
+    doc: docs/modules/host-lifetime.md
+    files:
+      - internal/host/procs_darwin.go
+      - internal/host/procs_linux.go
+    tests:
+      - internal/host/procs_darwin_test.go
+      - internal/host/host_test.go
+      - internal/host/unit_test.go
+      - internal/host/lock_internal_test.go
+      - internal/host/cycle_cancel_test.go
+      - internal/executor/driver_test.go
+  host-steer:
+    prefix: host
+    doc: docs/modules/host-steer.md
+    tests:
+      - internal/host/steer_test.go
+      - internal/host/host_test.go
+  host-approvals:
+    prefix: host
+    doc: docs/modules/host-approvals.md
+    tests:
+      - internal/host/host_test.go
+      - internal/host/unit_test.go
+      - internal/cli/cli_test.go
+      - internal/delivery/digest_test.go
+      - internal/executor/driver_test.go
+      - internal/ownerview/home_test.go
+      - internal/menubar/web_test.go
+      - internal/service/push_test.go
+  atomicfile:
+    doc: docs/modules/atomicfile.md
+    files:
+      - internal/atomicfile/atomicfile.go
+      - internal/atomicfile/read.go
+    tests:
+      - internal/cli/parts_test.go
+      - internal/atomicfile/atomicfile_test.go
+      - internal/host/profilesfile_test.go
+      - internal/supervisor/supervisor_test.go
+  zone:
+    doc: docs/modules/zone.md
+    files:
+      - internal/zone/zone.go
+    tests:
+      - internal/zone/zone_test.go
+      - internal/harness/roles_gate_test.go
+      - internal/service/usage_zone_test.go
+  redact:
+    doc: docs/modules/redact.md
+    files:
+      - internal/redact/redact.go
+      - internal/redact/cause.go
+    tests:
+      - internal/redact/redact_test.go
+      - internal/redact/cause_test.go
+  host-questions:
+    prefix: host
+    doc: docs/modules/host-questions.md
+    files:
+      - internal/host/question.go
+    tests:
+      - internal/host/question_test.go
+      - internal/host/host_test.go
+      - internal/host/unit_test.go
+      - internal/mcp/question_test.go
+  host-followups:
+    prefix: host
+    doc: docs/modules/host-followups.md
+    files:
+      - internal/host/followup.go
+    tests:
+      - internal/host/spool_test.go
+      - internal/host/followup_test.go
+      - internal/host/host_test.go
+      - internal/executor/followup_test.go
+  host-profiles:
+    prefix: host
+    doc: docs/modules/host-profiles.md
+    files:
+      - internal/host/profile.go
+      - internal/host/provider.go
+      - internal/host/profilesfile.go
+      - internal/host/launch.go
+      - internal/harness/codex/hosted.go
+      - internal/harness/claude/hosted.go
+      - internal/host/settings.go
+    tests:
+      - internal/host/profilesfile_test.go
+      - internal/host/host_test.go
+      - internal/host/unit_test.go
+      - internal/host/settings_test.go
+      - internal/host/provider_test.go
+      - internal/cli/service_test.go
+      - internal/cli/menubar_test.go
+      - internal/host/speed_test.go
+      - internal/executor/speed_test.go
+      - internal/harness/codex/hosted_test.go
+      - internal/harness/claude/hosted_test.go
+      - internal/service/service_test.go
+      - internal/mcp/providers_test.go
+      - internal/cli/cli_test.go
+  host-speed:
+    prefix: host
+    doc: docs/modules/host-speed.md
+    files:
+      - internal/host/speed.go
+    tests:
+      - internal/host/speed_test.go
+      - internal/host/settings_test.go
+      - internal/executor/speed_test.go
+      - internal/harness/claude/hosted_test.go
+      - internal/harness/codex/hosted_test.go
+  host-profile-edits:
+    prefix: host
+    doc: docs/modules/host-profile-edits.md
+    files:
+      - internal/host/profileedit.go
+    tests:
+      - internal/executor/generic_test.go
+      - internal/host/profilesfile_test.go
+      - internal/service/profilewrites_test.go
+      - internal/cli/profiles_test.go
+      - internal/cli/antigravity_switch_test.go
+      - internal/cli/firstrun_test.go
+      - internal/discovery/discovery_test.go
+  host-wakes:
+    prefix: host
+    doc: docs/modules/host-wakes.md
+    files:
+      - internal/host/wakes.go
+      - internal/harness/wakes.go
+      - internal/harness/codex/wakes.go
+      - internal/acp/background.go
+    tests:
+      - internal/executor/background_test.go
+      - internal/executor/opencalls_test.go
+      - internal/host/opencalls_test.go
+      - internal/acp/background_test.go
+      - internal/host/wakes_test.go
+      - internal/host/wakes_unit_test.go
+      - internal/host/cycle_cancel_test.go
+      - internal/harness/codex/wakes_test.go
+      - internal/host/host_test.go
+      - internal/cli/capability_conformance_test.go
+      - internal/executor/sleep_test.go
+      - internal/task/background_test.go
+  claude-code-quiet-end:
+    prefix: claude
+    doc: docs/modules/claude-code-quiet-end.md
+    tests:
+      - integrations/claude-code/plugin/tests/quiet.test.ts
+      - integrations/claude-code/notices/tests/notices.test.ts
+  claude-code-wakes:
+    prefix: claude
+    doc: docs/modules/claude-code-wakes.md
+    files:
+      - internal/harness/claude/wakes.go
+      - internal/harness/claude/helpers.go
+    tests:
+      - internal/harness/claude/helpers_test.go
+      - internal/host/sleep_test.go
+      - internal/harness/claude/wakes_test.go
+  host-cleanup:
+    prefix: host
+    doc: docs/modules/host-cleanup.md
+    files:
+      - internal/host/cleanup.go
+      - internal/harness/sizes.go
+      - internal/harness/claude/sizes.go
+      - internal/harness/codex/sizes.go
+      - internal/harness/codex/delete.go
+      - internal/harness/codex/codextest/appserver.go
+      - internal/harness/codex/codextest/hooks.go
+    tests:
+      - internal/host/cleanup_test.go
+      - internal/executor/cleanup_test.go
+      - internal/executor/cleanup_upgrade_test.go
+      - internal/executor/retire_internal_test.go
+      - internal/executor/cleanup_evidence_test.go
+      - internal/executor/cleanup_codex_test.go
+      - internal/service/keepsession_test.go
+      - internal/harness/claude/sizes_test.go
+      - internal/harness/codex/sizes_test.go
+      - internal/host/logsafe_test.go
+      - internal/host/cleanup_antigravity_test.go
+  host-sleep:
+    prefix: host
+    doc: docs/modules/host-sleep.md
+    files:
+      - internal/host/sleep.go
+    tests:
+      - internal/host/replay_internal_test.go
+      - internal/host/sleep_test.go
+      - internal/host/prewake_test.go
+      - internal/host/host_test.go
+      - internal/host/unit_test.go
+      - internal/host/timelinesync_test.go
+  host-stop:
+    prefix: host
+    doc: docs/modules/host-stop.md
+    files:
+      - internal/host/procs.go
+      - internal/host/lost.go
+      - internal/procrun/doc.go
+      - internal/procrun/drain.go
+      - internal/procrun/group.go
+      - internal/host/toolfail.go
+    tests:
+      - internal/host/lost_test.go
+      - internal/procrun/group_test.go
+      - internal/host/toolfail_test.go
+      - internal/executor/driver_test.go
+      - internal/host/wakes_test.go
+      - internal/host/host_test.go
+      - internal/host/unit_test.go
+      - internal/host/legacy_test.go
+      - internal/host/nonce_internal_test.go
+      - internal/executor/cleanup_test.go
+      - internal/host/sleep_test.go
+  host-logs:
+    prefix: host
+    doc: docs/modules/host-logs.md
+    files:
+      - internal/host/logcut.go
+    tests:
+      - internal/host/logcut_test.go
+      - internal/host/logcut_internal_test.go
+      - internal/host/harnesslog_test.go
+      - internal/harness/antigravity/plugin_test.go
+  mcp:
+    doc: docs/modules/mcp.md
+    files:
+      - internal/mcp/server.go
+      - internal/mcp/modern.go
+      - internal/mcp/executor.go
+    tests:
+      - internal/mcp/events_test.go
+      - cmd/cuejack/mcp_exit_test.go
+      - internal/mcp/executor_stop_test.go
+      - internal/service/asks_test.go
+      - internal/mcp/executor_task_test.go
+      - internal/mcp/channels_test.go
+      - internal/host/host_test.go
+      - internal/executor/driver_test.go
+      - internal/mcp/relay_stop_test.go
+      - internal/mcp/relay_accept_test.go
+      - internal/mcp/executor_test.go
+      - internal/mcp/originator_test.go
+      - internal/mcp/joined_test.go
+      - internal/mcp/server_test.go
+      - internal/mcp/modern_test.go
+      - internal/mcp/era_test.go
+      - internal/mcp/question_test.go
+      - internal/task/asks_test.go
+      - internal/service/deliver_now_test.go
+      - internal/task/deliver_now_test.go
+  mcp-results:
+    prefix: mcp
+    doc: docs/modules/mcp-results.md
+    tests:
+      - internal/mcp/originator_test.go
+      - internal/service/accept_named_test.go
+  mcp-asks:
+    prefix: mcp
+    doc: docs/modules/mcp-asks.md
+    tests:
+      - internal/mcp/originator_test.go
+      - internal/mcp/executor_test.go
+      - internal/mcp/question_test.go
+      - internal/service/asks_test.go
+      - internal/host/unit_test.go
+      - internal/service/setup_test.go
+  mcp-task-view:
+    prefix: mcp
+    doc: docs/modules/mcp-task-view.md
+    files:
+      - internal/mcp/taskreport.go
+      - internal/mcp/originator.go
+    tests:
+      - internal/mcp/report_cut_test.go
+      - internal/mcp/approval_input_test.go
+      - internal/mcp/approval_probe_test.go
+      - internal/mcp/usage_test.go
+      - internal/mcp/executor_name_test.go
+      - internal/mcp/originator_test.go
+      - internal/mcp/turns_test.go
+      - internal/service/branches_test.go
+      - internal/local/server_test.go
+  mcp-outputs:
+    prefix: mcp
+    doc: docs/modules/mcp-outputs.md
+    files:
+      - internal/outputs/outputs.go
+    tests:
+      - internal/outputs/outputs_test.go
+      - internal/host/host_test.go
+      - internal/executor/driver_test.go
+      - internal/service/feedback_test.go
+      - internal/delivery/digest_test.go
+      - internal/host/headmark_test.go
+      - internal/executor/headmark_test.go
+      - internal/service/headmark_test.go
+      - internal/mcp/executor_test.go
+      - internal/service/replies_test.go
+      - internal/mcp/originator_test.go
+  mcp-originator:
+    prefix: mcp
+    doc: docs/modules/mcp-originator.md
+    files:
+      - internal/mcp/binder.go
+      - internal/mcp/joined.go
+      - internal/mcp/service.go
+    tests:
+      - internal/service/peers_test.go
+      - internal/service/liveness_test.go
+      - internal/harness/claude/hosted_test.go
+      - internal/mcp/relay_accept_test.go
+      - internal/mcp/executor_test.go
+      - internal/mcp/originator_test.go
+      - internal/mcp/tasks_page_test.go
+      - internal/service/service_test.go
+      - internal/mcp/joined_test.go
+      - internal/mcp/server_test.go
+      - internal/mcp/modern_test.go
+      - internal/mcp/era_test.go
+      - internal/cli/cli_test.go
+      - internal/mcp/steer_test.go
+      - internal/mcp/question_test.go
+      - internal/executor/driver_test.go
+      - internal/mcp/harness_session_test.go
+      - internal/local/tables_test.go
+  mcp-originator-tools:
+    prefix: mcp
+    doc: docs/modules/mcp-originator-tools.md
+    tests:
+      - internal/mcp/argnames_test.go
+      - internal/service/outbox_test.go
+      - internal/mcp/executor_test.go
+      - internal/executor/driver_test.go
+      - internal/local/tables_test.go
+      - internal/mcp/harness_session_test.go
+      - internal/mcp/originator_test.go
+      - internal/mcp/tasks_page_test.go
+      - internal/service/service_test.go
+      - internal/mcp/cancel_replay_test.go
+      - internal/mcp/cancel_replay_owner_test.go
+  mcp-providers:
+    prefix: mcp
+    doc: docs/modules/mcp-providers.md
+    files:
+      - internal/mcp/providers.go
+    tests:
+      - internal/mcp/providers_test.go
+      - internal/mcp/originator_test.go
+      - internal/mcp/machine_test.go
+      - integrations/skill/embed_test.go
+      - internal/cli/ownertext_test.go
+  mcp-skills:
+    prefix: mcp
+    doc: docs/modules/mcp-skills.md
+    files:
+      - internal/mcp/skills.go
+      - integrations/skill/frontmatter.go
+    tests:
+      - internal/mcp/skills_test.go
+      - integrations/skill/embed_test.go
+  mcp-era:
+    prefix: mcp
+    doc: docs/modules/mcp-era.md
+    tests:
+      - internal/mcp/era_test.go
+      - internal/cli/cli_test.go
+  mcp-clients:
+    prefix: mcp
+    doc: docs/modules/mcp-clients.md
+    files:
+      - internal/mcp/clients.go
+      - internal/harness/mcpadd.go
+      - internal/harness/antigravity/mcpadd.go
+    tests:
+      - internal/cli/integrate_mcp_test.go
+      - internal/menubar/web_test.go
+  mcp-delegate:
+    prefix: mcp
+    doc: docs/modules/mcp-delegate.md
+    tests:
+      - internal/mcp/closable_test.go
+      - internal/mcp/harness_session_test.go
+      - internal/service/keepsession_test.go
+      - internal/mcp/originator_test.go
+      - integrations/skill/embed_test.go
+      - internal/mcp/steer_test.go
+      - internal/executor/workspace_test.go
+  remote:
+    doc: docs/modules/remote.md
+    files:
+      - internal/mcp/remote.go
+      - internal/service/grants.go
+      - internal/task/grants.go
+      - internal/cli/remote.go
+      - internal/local/ingress.go
+    tests:
+      - internal/mcp/stream_bounds_test.go
+      - internal/mcp/stream_test.go
+      - internal/mcp/remote_test.go
+      - internal/mcp/events_test.go
+      - internal/mcp/remote_release_test.go
+      - internal/mcp/ingress_test.go
+      - internal/oauth/ingress_test.go
+      - internal/mcp/relay_test.go
+      - internal/local/remote_test.go
+      - internal/service/grants_test.go
+      - internal/service/service_test.go
+      - internal/local/server_test.go
+      - internal/task/grants_test.go
+      - internal/cli/cli_test.go
+      - internal/mcp/challenge_test.go
+  remote-channels:
+    prefix: remote
+    doc: docs/modules/remote-channels.md
+    files:
+      - internal/harness/channels.go
+      - internal/mcp/channels.go
+      - internal/service/channels.go
+      - internal/task/channels.go
+      - internal/delivery/channels.go
+      - internal/safehttp/safehttp.go
+    tests:
+      - internal/mcp/channels_test.go
+      - internal/mcp/channel_refusal_test.go
+      - internal/service/subscribe_refusal_test.go
+      - internal/service/hidden_test.go
+      - internal/delivery/channels_test.go
+      - internal/events/webhook_test.go
+      - internal/oauth/oauth_test.go
+      - internal/task/deliver_now_test.go
+  antigravity:
+    doc: docs/modules/antigravity.md
+    files:
+      - internal/harness/antigravity/plugin.go
+      - internal/harness/antigravity/sessions.go
+      - internal/harness/antigravity/turn_usage.go
+    tests:
+      - internal/harness/antigravity/plugin_test.go
+      - internal/harness/antigravity/sessions_test.go
+      - internal/host/cleanup_antigravity_test.go
+      - internal/host/harnesslog_test.go
+      - internal/cli/capability_conformance_test.go
+      - internal/cli/antigravity_switch_test.go
+  antigravity-attached:
+    prefix: antigravity
+    doc: docs/modules/antigravity-attached.md
+    files:
+      - internal/harness/antigravity/attached.go
+      - internal/harness/antigravity/windows.go
+      - internal/harness/antigravity/windows_darwin.go
+      - internal/harness/antigravity/windows_linux.go
+      - internal/harness/antigravity/transcript.go
+      - internal/harness/antigravity/integrate.go
+    tests:
+      - internal/harness/antigravity/attached_test.go
+      - internal/harness/antigravity/transcript_test.go
+      - internal/harness/antigravity/integrate_test.go
+      - internal/cli/turnhook_test.go
+      - internal/cli/cli_test.go
+      - internal/cli/capability_conformance_test.go
+      - internal/service/status_test.go
+  antigravity-limits:
+    prefix: antigravity
+    doc: docs/modules/antigravity-limits.md
+    files:
+      - internal/harness/antigravity/usage.go
+    tests:
+      - internal/harness/antigravity/usage_test.go
+      - internal/harness/antigravity/usage_fails_test.go
+      - internal/harness/antigravity/usage_bound_test.go
+      - internal/harness/antigravity/usage_error_test.go
+      - internal/service/usage_agy_test.go
+      - internal/service/usage_agy_backoff_test.go
+  openai:
+    doc: docs/modules/openai.md
+    files:
+      - internal/harness/openai/plugin.go
+    tests:
+      - internal/mcp/channels_test.go
+      - internal/mcp/events_test.go
+  events:
+    doc: docs/modules/events.md
+    files:
+      - internal/events/events.go
+      - internal/events/cursor.go
+      - internal/events/sign.go
+      - internal/events/webhook.go
+      - internal/events/strict.go
+      - internal/mcp/events.go
+      - internal/service/events.go
+      - internal/task/events.go
+    tests:
+      - internal/events/events_test.go
+      - internal/events/webhook_test.go
+      - internal/mcp/events_test.go
+      - internal/mcp/channels_test.go
+      - internal/mcp/channel_refusal_test.go
+      - internal/task/events_test.go
+      - internal/delivery/channels_test.go
+      - internal/delivery/terminations_test.go
+  remote-oauth:
+    prefix: remote
+    doc: docs/modules/remote-oauth.md
+    files:
+      - internal/oauth/oauth.go
+      - internal/oauth/clients.go
+      - internal/oauth/authorize.go
+      - internal/oauth/token.go
+      - internal/service/connections.go
+    tests:
+      - internal/oauth/approve_test.go
+      - internal/oauth/oauth_test.go
+      - internal/oauth/ingress_test.go
+      - internal/service/grantscope_test.go
+      - internal/mcp/remote_test.go
+      - internal/mcp/challenge_test.go
+      - internal/cli/cli_test.go
+      - internal/local/server_test.go
+      - internal/rc/connections_test.go
+  service-grants:
+    prefix: service
+    doc: docs/modules/service-grants.md
+    files:
+      - internal/service/grantscope.go
+    tests:
+      - internal/mcp/channels_test.go
+      - internal/menubar/connections_test.go
+      - internal/service/grantscope_test.go
+      - internal/service/sessions_test.go
+      - internal/local/grant_tables_test.go
+      - internal/local/origin_fed_test.go
+      - internal/mcp/origin_test.go
+      - internal/task/carried_test.go
+      - internal/mcp/remote_test.go
+  files:
+    doc: docs/modules/files.md
+    files:
+      - internal/files/files.go
+      - internal/files/budget.go
+      - internal/files/read.go
+      - internal/task/files.go
+      - internal/service/files.go
+      - internal/local/files.go
+      - internal/local/relayfiles.go
+    tests:
+      - internal/files/files_test.go
+      - internal/files/budget_test.go
+      - internal/task/files_test.go
+      - internal/service/files_test.go
+      - internal/service/remotefiles_test.go
+      - internal/host/spool_test.go
+      - internal/host/spool_internal_test.go
+      - internal/executor/files_test.go
+      - internal/executor/files_internal_test.go
+      - internal/mcp/relay_files_test.go
+      - internal/local/files_internal_test.go
+      - internal/local/files_fed_test.go
+  files-handover:
+    prefix: files
+    doc: docs/modules/files-handover.md
+    files:
+      - internal/task/handover.go
+    tests:
+      - internal/files/files_test.go
+      - internal/task/files_test.go
+      - internal/service/files_test.go
+      - internal/service/remotefiles_test.go
+      - internal/delivery/channels_test.go
+      - internal/host/spool_internal_test.go
+      - internal/executor/files_test.go
+      - internal/executor/files_internal_test.go
+      - internal/mcp/relay_files_test.go
+      - internal/local/files_internal_test.go
+      - internal/local/files_fed_test.go
+  files-spool:
+    prefix: files
+    doc: docs/modules/files-spool.md
+    files:
+      - internal/files/spool.go
+      - internal/host/spool.go
+      - internal/executor/files.go
+    tests:
+      - internal/files/files_test.go
+      - internal/files/budget_test.go
+      - internal/task/files_test.go
+      - internal/host/spool_test.go
+      - internal/host/spool_internal_test.go
+      - internal/executor/files_test.go
+      - internal/executor/files_internal_test.go
+  federation-files:
+    prefix: federation
+    doc: docs/modules/federation-files.md
+    files:
+      - internal/files/part.go
+      - internal/service/remotefiles.go
+    tests:
+      - internal/files/part_test.go
+      - internal/local/files_fed_test.go
+      - internal/task/outbox_files_test.go
+      - internal/service/remotefiles_test.go
+      - internal/service/outbox_test.go
+      - internal/federation/refusal_test.go
+  federation:
+    doc: docs/modules/federation.md
+    files:
+      - internal/federation/wire.go
+      - internal/federation/client.go
+      - internal/local/federation.go
+      - internal/service/machines.go
+      - internal/task/federation.go
+      - internal/task/machines.go
+      - internal/cli/machine.go
+    tests:
+      - internal/local/phone_room_test.go
+      - internal/service/credential_cleanup_test.go
+      - internal/federation/federation_test.go
+      - internal/federation/carrier_test.go
+      - internal/local/federation_test.go
+      - internal/local/pairback_test.go
+      - internal/local/federation_release_test.go
+      - internal/local/notices_fed_test.go
+      - internal/local/server_test.go
+      - internal/task/machines_test.go
+      - internal/cli/machine_test.go
+      - internal/local/owner_fed_test.go
+      - internal/service/viewworker_test.go
+      - internal/federation/dialer_test.go
+      - internal/local/direct_fed_test.go
+  federation-restore:
+    prefix: federation
+    doc: docs/modules/federation-restore.md
+    tests:
+      - internal/cli/machine_test.go
+      - internal/local/federation_test.go
+      - internal/task/machines_test.go
+      - internal/local/notices_fed_test.go
+      - internal/local/pairback_test.go
+      - internal/service/outbox_test.go
+      - internal/task/pairback_test.go
+  federation-direct:
+    prefix: federation
+    doc: docs/modules/federation-direct.md
+    files:
+    tests:
+      - internal/rc/acceptor_test.go
+      - internal/rc/upgrade_release_test.go
+      - internal/rc/channel_upgrade_test.go
+      - internal/local/direct_fed_test.go
+      - internal/federation/dialer_test.go
+      - internal/federation/churn_test.go
+      - internal/federation/carrier_test.go
+      - internal/federation/diagnose_test.go
+      - internal/relay/connector/liveness_test.go
+      - internal/relay/route/memory_test.go
+      - internal/federation/address_test.go
+      - internal/federation/hints_test.go
+      - internal/federation/hints_reach_test.go
+      - internal/local/route_fed_test.go
+      - internal/local/typed_fed_test.go
+      - internal/service/channelhealth_test.go
+      - internal/cli/service_test.go
+      - internal/local/federation_test.go
+      - internal/federation/retire_test.go
+      - internal/federation/upgrade_race_test.go
+      - internal/relay/route/backoff_test.go
+      - internal/local/route_restart_test.go
+      - internal/rc/rc_test.go
+  federation-dialer:
+    prefix: federation
+    doc: docs/modules/federation-dialer.md
+    files:
+      - internal/federation/dialer.go
+    tests:
+      - internal/federation/dialer_test.go
+      - internal/local/federation_test.go
+      - internal/local/route_fed_test.go
+      - internal/service/channelhealth_test.go
+  federation-channel-end:
+    prefix: federation
+    doc: docs/modules/federation-channel-end.md
+    tests:
+      - internal/federation/churn_test.go
+      - internal/federation/carrier_test.go
+      - internal/federation/diagnose_test.go
+      - internal/federation/dialer_test.go
+      - internal/relay/route/memory_test.go
+      - internal/relay/connector/liveness_test.go
+      - internal/local/messages_fed_test.go
+  federation-addresses:
+    prefix: federation
+    doc: docs/modules/federation-addresses.md
+    files:
+      - internal/federation/address.go
+    tests:
+      - internal/federation/address_test.go
+      - internal/federation/hints_test.go
+      - internal/federation/hints_reach_test.go
+      - internal/local/hints_fed_test.go
+      - internal/federation/pin_test.go
+      - internal/federation/dialer_test.go
+      - internal/rc/acceptor_test.go
+      - internal/local/route_fed_test.go
+      - internal/local/typed_fed_test.go
+      - internal/task/typed_test.go
+      - internal/service/machineaddress_test.go
+      - internal/cli/machine_test.go
+      - internal/federation/upgrade_race_test.go
+      - internal/relay/route/race_test.go
+  federation-hints:
+    prefix: federation
+    doc: docs/modules/federation-hints.md
+    files:
+      - internal/federation/hints.go
+    tests:
+      - internal/federation/hints_reach_test.go
+      - internal/federation/hints_test.go
+      - internal/local/hints_fed_test.go
+  federation-transport:
+    prefix: federation
+    doc: docs/modules/federation-transport.md
+    files:
+      - internal/service/linkretry.go
+    tests:
+      - internal/task/machines_test.go
+      - internal/federation/dialer_test.go
+      - internal/local/route_fed_test.go
+      - internal/relay/connector/liveness_test.go
+      - internal/relay/connector/live_diagnose_test.go
+      - internal/federation/diagnose_test.go
+      - internal/federation/latency_test.go
+      - internal/service/channelhealth_test.go
+      - internal/cli/service_test.go
+      - internal/relay/connector/roomlog_test.go
+      - internal/service/forward_log_test.go
+      - internal/service/linkretry_test.go
+      - internal/local/reconnect_measure_test.go
+      - internal/service/viewworker_test.go
+      - internal/local/drops_fed_test.go
+      - internal/local/federation_test.go
+      - internal/local/pairback_test.go
+      - internal/federation/federation_test.go
+      - internal/federation/carrier_test.go
+      - internal/cli/machine_test.go
+      - internal/local/forwards_test.go
+      - internal/local/messages_fed_test.go
+      - internal/local/route_restart_test.go
+      - internal/rc/acceptor_test.go
+      - internal/relay/connector/federation_cloudflare_test.go
+      - internal/relay/route/memory_test.go
+  federation-diagnostics:
+    prefix: federation
+    doc: docs/modules/federation-diagnostics.md
+    files:
+      - internal/federation/diagnose.go
+      - internal/federation/latency.go
+      - internal/service/channelhealth.go
+    tests:
+      - internal/federation/diagnose_test.go
+      - internal/local/drops_fed_test.go
+      - internal/local/messages_fed_test.go
+      - internal/relay/connector/roomlog_test.go
+      - internal/federation/latency_test.go
+      - internal/service/forward_log_test.go
+      - internal/cli/service_test.go
+      - internal/local/refusal_codes_test.go
+      - internal/relay/connector/live_diagnose_test.go
+      - internal/service/channelhealth_test.go
+      - internal/service/forward_reason_test.go
+  owner-sync:
+    prefix: owner
+    doc: docs/modules/owner-sync.md
+    files:
+      - internal/task/owner.go
+      - internal/service/owner.go
+    tests:
+      - internal/task/schema_test.go
+      - internal/task/delivery_test.go
+      - internal/task/owner_test.go
+      - internal/task/owner_settings_test.go
+      - internal/service/owner_test.go
+      - internal/federation/federation_test.go
+      - internal/service/machinenames_test.go
+      - internal/service/viewworker_test.go
+      - internal/service/settings_test.go
+      - internal/local/owner_fed_test.go
+      - internal/local/owner_settings_test.go
+      - internal/service/deliver_now_test.go
+      - internal/task/deliver_now_test.go
+  owner-sync-settings:
+    prefix: owner
+    doc: docs/modules/owner-sync-settings.md
+    files:
+      - internal/task/owner_settings.go
+    tests:
+      - internal/task/owner_settings_test.go
+      - internal/task/delivery_test.go
+      - internal/service/settings_test.go
+      - internal/local/owner_settings_test.go
+  federation-requests:
+    prefix: federation
+    doc: docs/modules/federation-requests.md
+    files:
+      - internal/task/receipts.go
+      - internal/task/forwards.go
+      - internal/service/receipts.go
+      - internal/service/forwards.go
+      - internal/service/outcomes.go
+    tests:
+      - internal/task/forwards_test.go
+      - internal/service/receipts_test.go
+      - internal/local/forwards_test.go
+      - internal/mcp/machine_test.go
+      - internal/local/notices_fed_test.go
+      - internal/service/controls_test.go
+      - internal/local/messages_fed_test.go
+      - internal/service/forward_reason_test.go
+      - internal/cli/watch_test.go
+      - internal/local/tasks_fed_test.go
+      - internal/local/wire_fed_test.go
+      - internal/service/pairing_end_test.go
+      - internal/service/retention_test.go
+      - internal/task/controls_test.go
+  federation-notices:
+    prefix: federation
+    doc: docs/modules/federation-notices.md
+    files:
+      - internal/task/exports.go
+      - internal/task/imports.go
+      - internal/service/exports.go
+      - internal/service/imports.go
+    tests:
+      - internal/task/imports_test.go
+      - internal/service/exports_test.go
+      - internal/local/notices_fed_test.go
+      - internal/local/controls_fed_test.go
+      - internal/local/roles_test.go
+      - internal/delivery/digest_test.go
+  federation-pairing:
+    prefix: federation
+    doc: docs/modules/federation-pairing.md
+    tests:
+      - internal/service/credential_cleanup_test.go
+      - internal/task/pairback_test.go
+      - internal/task/pairing_end_test.go
+      - internal/service/peers_test.go
+      - internal/delivery/peers_test.go
+      - internal/service/pairing_end_test.go
+      - internal/local/pairback_test.go
+      - internal/federation/federation_test.go
+      - internal/local/controls_fed_test.go
+  federation-agents:
+    prefix: federation
+    doc: docs/modules/federation-agents.md
+    files:
+      - internal/service/sessions.go
+    tests:
+      - internal/service/sessions_test.go
+      - internal/local/agents_fed_test.go
+      - internal/service/agents_test.go
+      - internal/service/peers_test.go
+  federation-messages:
+    prefix: federation
+    doc: docs/modules/federation-messages.md
+    files:
+      - internal/task/remotesends.go
+      - internal/service/remotesends.go
+    tests:
+      - internal/task/remotesends_test.go
+      - internal/local/messages_fed_test.go
+      - internal/service/sessions_test.go
+      - internal/federation/federation_test.go
+  federation-outbox:
+    prefix: federation
+    doc: docs/modules/federation-outbox.md
+    files:
+      - internal/task/outbox.go
+      - internal/service/outbox.go
+    tests:
+      - internal/service/outbox_test.go
+      - internal/task/outbox_test.go
+      - internal/local/messages_fed_test.go
+      - internal/delivery/peers_test.go
+      - internal/local/controls_fed_test.go
+      - internal/local/origin_fed_test.go
+      - internal/service/forward_reason_test.go
+      - internal/service/pairing_end_test.go
+      - internal/service/sessions_test.go
+  federation-tasks:
+    prefix: federation
+    doc: docs/modules/federation-tasks.md
+    files:
+      - internal/service/remotetasks.go
+    tests:
+      - internal/task/remotetasks_test.go
+      - internal/local/tasks_fed_test.go
+      - internal/service/sessions_test.go
+  federation-controls:
+    prefix: federation
+    doc: docs/modules/federation-controls.md
+    files:
+      - internal/service/controls.go
+      - internal/service/views.go
+    tests:
+      - internal/service/viewworker_test.go
+      - internal/rc/promptbound_test.go
+      - internal/task/controls_test.go
+      - internal/service/controls_test.go
+      - internal/local/controls_fed_test.go
+      - internal/local/notices_fed_test.go
+      - internal/local/owner_fed_test.go
+      - internal/local/owner_settings_test.go
+      - internal/service/owner_test.go
+      - internal/menubar/machines_test.go
+      - internal/service/pairing_end_test.go
+  rc:
+    doc: docs/modules/rc.md
+    files:
+      - internal/rc/rc.go
+      - internal/rc/owner.go
+    tests:
+      - internal/rc/plans_test.go
+      - internal/service/plans_test.go
+      - internal/rc/rc_test.go
+      - internal/rc/settings_test.go
+      - internal/rc/prompts_test.go
+      - internal/service/prompts_test.go
+      - internal/rc/writes_test.go
+      - internal/rc/view_test.go
+      - internal/task/delivery_test.go
+      - internal/service/devices_test.go
+      - internal/task/devices_test.go
+      - internal/local/ownerweb_test.go
+      - internal/local/server_test.go
+      - internal/menubar/model_test.go
+      - internal/cli/cli_test.go
+      - internal/service/status_test.go
+      - internal/service/deliver_now_test.go
+      - internal/task/deliver_now_test.go
+      - internal/rc/channel_test.go
+      - internal/rc/conversation_test.go
+      - internal/service/inputs_test.go
+  rc-rows:
+    prefix: rc
+    doc: docs/modules/rc-rows.md
+    tests:
+      - internal/service/status_test.go
+      - internal/ownerview/presentation_test.go
+  rc-cards:
+    prefix: rc
+    doc: docs/modules/rc-cards.md
+    tests:
+      - internal/menubar/appkit/card_swift_test.go
+      - internal/menubar/home_fixture_test.go
+      - internal/rc/channel_test.go
+  rc-swarm:
+    prefix: rc
+    doc: docs/modules/rc-swarm.md
+    tests:
+      - internal/rc/writes_test.go
+      - internal/rc/swarm_fit_test.go
+      - internal/rc/swarm_views_test.go
+      - internal/rc/wire_args_test.go
+  rc-tables:
+    prefix: rc
+    doc: docs/modules/rc-tables.md
+    files:
+      - internal/rc/tables.go
+    tests:
+      - internal/rc/motion_views_test.go
+      - internal/rc/swarm_views_test.go
+      - internal/rc/tables_test.go
+      - internal/table/messages_test.go
+      - internal/table/table_test.go
+  rc-connections:
+    prefix: rc
+    doc: docs/modules/rc-connections.md
+    files:
+      - internal/rc/connections.go
+    tests:
+      - internal/rc/connections_test.go
+  rc-channel:
+    prefix: rc
+    doc: docs/modules/rc-channel.md
+    files:
+      - internal/rc/channel.go
+    tests:
+      - internal/rc/channel_replace_test.go
+      - internal/local/phone_room_test.go
+      - internal/rc/wire_args_test.go
+      - internal/rc/prompts_test.go
+      - internal/rc/channel_test.go
+      - internal/rc/relay_identity_test.go
+      - internal/rc/channel_upgrade_test.go
+      - internal/rc/release_test.go
+      - internal/rc/channel_pair_test.go
+      - internal/rc/relayloop_test.go
+      - internal/relay/channel_test.go
+      - internal/rc/rc_test.go
+      - internal/rc/settings_test.go
+      - internal/rc/promptbound_test.go
+      - internal/rc/statusfit_test.go
+      - internal/local/direct_fed_test.go
+      - internal/rc/routes_test.go
+      - internal/rc/usage_test.go
+  rc-channel-app:
+    prefix: rc
+    doc: docs/modules/rc-channel-app.md
+    tests:
+  rc-direct:
+    prefix: rc
+    doc: docs/modules/rc-direct.md
+    files:
+      - internal/rc/direct.go
+    tests:
+      - internal/rc/acceptor_test.go
+      - internal/rc/upgrade_release_test.go
+      - internal/rc/channel_upgrade_test.go
+      - internal/rc/channel_test.go
+      - internal/rc/rc_test.go
+      - internal/local/direct_fed_test.go
+  rc-routes:
+    prefix: rc
+    doc: docs/modules/rc-routes.md
+    files:
+    tests:
+      - internal/rc/routes_test.go
+      - internal/local/route_fed_test.go
+      - internal/federation/address_test.go
+  rc-connection-record:
+    prefix: rc
+    doc: docs/modules/rc-connection-record.md
+    files:
+      - internal/service/phone_connections.go
+      - internal/task/phone_connections.go
+    tests:
+      - internal/rc/phone_connections_test.go
+      - internal/service/phone_connections_test.go
+      - internal/task/devices_test.go
+      - internal/cli/device_connections_test.go
+      - internal/local/server_test.go
+  rc-channel-logs:
+    prefix: rc
+    doc: docs/modules/rc-channel-logs.md
+    files:
+      - internal/rc/diagnostics.go
+      - internal/rc/seen.go
+    tests:
+      - internal/rc/channel_test.go
+      - internal/rc/seen_test.go
+      - internal/service/channelhealth_test.go
+      - internal/cli/service_test.go
+      - internal/rc/diagnostics_test.go
+      - internal/rc/latency_test.go
+      - internal/rc/relayloop_test.go
+  rc-devices:
+    prefix: rc
+    doc: docs/modules/rc-devices.md
+    files:
+      - internal/service/devices.go
+      - internal/task/devices.go
+      - internal/cli/device.go
+      - internal/cli/qr.go
+    tests:
+      - internal/task/schema_test.go
+      - internal/rc/channel_test.go
+      - internal/rc/rc_test.go
+      - internal/rc/writes_test.go
+      - internal/rc/relay_test.go
+      - internal/rc/relayloop_test.go
+      - internal/service/devices_test.go
+      - internal/service/inputs_test.go
+      - internal/task/devices_test.go
+      - internal/task/relaykeys_test.go
+      - internal/cli/qr_test.go
+      - internal/menubar/controller_test.go
+      - internal/local/server_test.go
+      - internal/menubar/model_test.go
+      - internal/cli/cli_test.go
+      - internal/rc/push_test.go
+      - internal/rc/channel_pair_test.go
+  relay:
+    doc: docs/modules/relay.md
+    files:
+      - internal/relay/noise.go
+      - internal/relay/handshake.go
+      - internal/relay/conn.go
+      - internal/relay/diagnostics.go
+      - internal/relay/channel.go
+      - internal/relay/key.go
+      - internal/relay/handler.go
+    tests:
+      - internal/rc/latency_test.go
+      - internal/relay/connector/channel_diagnostics_test.go
+      - internal/relay/connector/reservation_test.go
+      - internal/relay/relay_test.go
+      - internal/relay/channel_test.go
+      - internal/relay/diagnostics_test.go
+      - internal/relay/hostile_test.go
+      - internal/relay/key_test.go
+      - internal/relay/vectors_test.go
+      - internal/federation/dialer_test.go
+      - internal/service/credential_cleanup_test.go
+  table:
+    doc: docs/modules/tables.md
+    files:
+      - internal/table/table.go
+      - internal/table/code.go
+      - internal/table/wire.go
+      - internal/table/host.go
+      - internal/table/room.go
+      - internal/table/player.go
+      - internal/task/tables.go
+      - internal/service/tables.go
+    tests:
+      - internal/menubar/tables_test.go
+      - internal/ownerview/tables_test.go
+      - internal/table/table_test.go
+      - internal/local/tables_test.go
+      - internal/cli/table_test.go
+  tables-room:
+    prefix: table
+    doc: docs/modules/tables-room.md
+    files:
+      - internal/cli/table.go
+    tests:
+      - internal/cli/table_test.go
+      - internal/local/tables_test.go
+      - internal/table/table_test.go
+  table-messages:
+    prefix: table
+    doc: docs/modules/tables-messages.md
+    files:
+      - internal/table/a2a.go
+      - internal/table/seats.go
+      - internal/table/messages.go
+      - internal/task/table_messages.go
+      - internal/service/tablesends.go
+    tests:
+      - internal/table/messages_test.go
+      - internal/table/seats_test.go
+      - internal/table/places_test.go
+      - internal/task/table_messages_test.go
+      - internal/local/tables_test.go
+      - internal/ownerview/tables_test.go
+  local-tables:
+    prefix: local
+    doc: docs/modules/local-tables.md
+    files:
+      - internal/local/tables.go
+    tests:
+      - internal/local/tables_test.go
+      - internal/cli/table_test.go
+  relay-connector:
+    prefix: relay
+    doc: docs/modules/relay-connector.md
+    files:
+      - internal/relay/outer.go
+      - internal/relay/devrelay/devrelay.go
+      - internal/relay/devrelay/cmd/cuejack-devrelay/main.go
+      - internal/relay/connector/backoff.go
+    tests:
+      - internal/relay/connector/reservation_test.go
+      - internal/relay/connector/inbound_test.go
+      - internal/relay/connector/endqueue_test.go
+      - internal/rc/channel_pair_test.go
+      - internal/relay/devrelay/devrelay_test.go
+      - internal/relay/connector/connector_test.go
+      - internal/relay/connector/diagnostics_test.go
+      - internal/relay/connector/channel_diagnostics_test.go
+      - internal/relay/connector/backoff_test.go
+      - internal/relay/connector/bounds_test.go
+      - internal/relay/connector/channel_goroutines_test.go
+      - internal/task/relaykeys_test.go
+      - internal/cli/cli_test.go
+      - internal/rc/relayloop_test.go
+      - internal/rc/channel_test.go
+      - internal/local/ownerweb_test.go
+      - internal/service/pairing_test.go
+      - internal/table/table_test.go
+  relay-connector-channels:
+    prefix: relay
+    doc: docs/modules/relay-connector-channels.md
+    files:
+      - internal/relay/connector/connector.go
+      - internal/relay/connector/diagnostics.go
+    tests:
+      - internal/relay/connector/diagnostics_test.go
+      - internal/rc/channel_test.go
+      - internal/rc/channel_pair_test.go
+      - internal/relay/connector/bounds_test.go
+      - internal/relay/connector/channel_diagnostics_test.go
+      - internal/relay/connector/connector_test.go
+      - internal/relay/connector/endqueue_test.go
+      - internal/relay/connector/inbound_test.go
+      - internal/relay/connector/reservation_test.go
+      - internal/relay/connector/channel_goroutines_test.go
+  relay-cloudflare:
+    prefix: relay
+    doc: docs/modules/relay-cloudflare.md
+    tests:
+      - relay/test/rooms.test.ts
+      - internal/relay/connector/cloudflare_test.go
+  relay-liveness:
+    prefix: relay
+    doc: docs/modules/relay-liveness.md
+    files:
+      - internal/relay/connector/liveness.go
+      - internal/relay/connector/watch.go
+      - internal/relay/connector/watch_darwin.go
+      - internal/relay/connector/watch_other.go
+    tests:
+      - internal/relay/connector/liveness_test.go
+      - internal/relay/connector/watch_test.go
+      - internal/relay/connector/watch_darwin_test.go
+      - internal/relay/connector/connector_test.go
+      - internal/federation/dialer_test.go
+      - internal/service/channelhealth_test.go
+  relay-route:
+    prefix: relay
+    doc: docs/modules/relay-route.md
+    files:
+      - internal/relay/route/route.go
+      - internal/relay/route/routetest/fault.go
+    tests:
+      - internal/relay/route/race_test.go
+      - internal/relay/route/memory_test.go
+      - internal/relay/route/install_test.go
+      - internal/federation/dialer_test.go
+      - internal/federation/carrier_test.go
+      - internal/service/channelhealth_test.go
+      - internal/local/typed_fed_test.go
+      - internal/relay/route/late_claim_test.go
+  relay-route-memory:
+    prefix: relay
+    doc: docs/modules/relay-route-memory.md
+    files:
+      - internal/relay/route/memory.go
+    tests:
+      - internal/relay/route/memory_test.go
+      - internal/relay/route/race_test.go
+      - internal/relay/route/backoff_test.go
+      - internal/relay/route/late_claim_test.go
+      - internal/federation/dialer_test.go
+      - internal/federation/upgrade_race_test.go
+      - internal/local/route_restart_test.go
+      - internal/federation/carrier_test.go
+      - internal/federation/retire_test.go
+      - internal/service/channelhealth_test.go
+  relay-rooms:
+    prefix: relay
+    doc: docs/modules/relay-rooms.md
+    files:
+      - internal/relay/devrelay/rooms.go
+      - internal/relay/connector/rooms.go
+      - internal/relay/connector/pace.go
+      - internal/federation/carrier.go
+    tests:
+      - internal/relay/connector/backoff_test.go
+      - internal/relay/connector/cloudflare_test.go
+      - internal/relay/connector/pace_test.go
+      - internal/local/messages_fed_test.go
+      - internal/federation/carrier_test.go
+      - internal/local/tables_test.go
+      - internal/local/drops_fed_test.go
+      - internal/relay/connector/federation_cloudflare_test.go
+      - relay/test/rooms.test.ts
+      - internal/relay/devrelay/rooms_test.go
+      - internal/table/table_test.go
+      - internal/relay/connector/rooms_cloudflare_test.go
+  relay-hosted:
+    prefix: relay
+    doc: docs/modules/relay-hosted.md
+    files:
+      - internal/local/hosted.go
+    tests:
+      - internal/local/hosted_test.go
+      - internal/task/devices_test.go
+      - internal/service/pairing_test.go
+      - internal/local/phone_room_test.go
+      - internal/local/drops_fed_test.go
+  relay-ingress:
+    prefix: relay
+    doc: docs/modules/relay-ingress.md
+    files:
+      - internal/relay/ingress.go
+      - internal/relay/devrelay/ingress.go
+    tests:
+      - relay/test/ingress.test.ts
+      - internal/relay/ingress_test.go
+      - internal/relay/devrelay/ingress_test.go
+      - internal/relay/connector/ingress_test.go
+      - internal/mcp/ingress_test.go
+  relay-ingress-limits:
+    prefix: relay
+    doc: docs/modules/relay-ingress-limits.md
+    files:
+      - internal/relay/connector/ingress.go
+    tests:
+      - relay/test/ingress.test.ts
+      - internal/relay/connector/ingress_test.go
+      - internal/relay/devrelay/ingress_test.go
+  rc-relay:
+    prefix: rc
+    doc: docs/modules/rc-relay.md
+    files:
+      - internal/rc/relay.go
+      - internal/service/relaykeys.go
+      - internal/task/relaykeys.go
+      - internal/service/pairing.go
+      - internal/qr/qr.go
+    tests:
+      - internal/service/pairing_test.go
+      - internal/local/phone_room_test.go
+      - internal/rc/relay_identity_test.go
+      - internal/qr/qr_test.go
+      - internal/rc/relay_test.go
+      - internal/rc/relayloop_test.go
+      - internal/task/relaykeys_test.go
+      - internal/menubar/controller_test.go
+      - internal/menubar/web_test.go
+      - internal/local/server_test.go
+      - internal/cli/cli_test.go
+  rc-conversation:
+    prefix: rc
+    doc: docs/modules/rc-conversation.md
+    files:
+      - internal/service/conversation_sources.go
+    tests:
+      - internal/service/conversation_steered_test.go
+      - internal/rc/conversation_changes_test.go
+      - internal/service/conversation_changes_test.go
+      - internal/harness/codex/conversation_latency_test.go
+      - internal/service/conversation_sources_test.go
+      - internal/service/conversation_steps_test.go
+      - internal/service/conversation_test.go
+      - internal/service/conversation_events_test.go
+      - internal/rc/writes_test.go
+      - internal/rc/conversation_test.go
+      - internal/rc/rc_test.go
+      - internal/rc/channel_test.go
+      - internal/rc/images_test.go
+  rc-conversation-cards:
+    prefix: rc
+    doc: docs/modules/rc-conversation-cards.md
+    files:
+      - internal/service/conversation_events.go
+      - internal/service/conversation_cards.go
+      - internal/ownerview/conversation.go
+    tests:
+      - internal/service/conversation_events_test.go
+      - internal/service/digestview_test.go
+      - internal/ownerview/conversation_test.go
+  rc-conversation-images:
+    prefix: rc
+    doc: docs/modules/rc-conversation-images.md
+    tests:
+      - internal/rc/images_test.go
+  rc-agent-text:
+    prefix: rc
+    doc: docs/modules/rc-agent-text.md
+    files:
+    tests:
+  rc-diagrams:
+    prefix: rc
+    doc: docs/modules/rc-diagrams.md
+    files:
+    tests:
+  rc-conversation-quiet:
+    prefix: rc
+    doc: docs/modules/rc-conversation-quiet.md
+    files:
+    tests:
+      - internal/service/conversation_events_test.go
+  rc-conversation-turn:
+    prefix: rc
+    doc: docs/modules/rc-conversation-turn.md
+    files:
+    tests:
+  rc-conversation-freshness:
+    prefix: rc
+    doc: docs/modules/rc-conversation-freshness.md
+    files:
+    tests:
+  rc-reconnect:
+    prefix: rc
+    doc: docs/modules/rc-reconnect.md
+    files:
+    tests:
+  rc-conversation-controls:
+    prefix: rc
+    doc: docs/modules/rc-conversation-controls.md
+    files:
+      - internal/service/conversation_inputs.go
+    tests:
+      - internal/rc/connections_test.go
+      - internal/rc/writes_test.go
+      - internal/rc/rc_test.go
+      - internal/rc/settings_test.go
+      - internal/service/inputs_test.go
+      - internal/service/conversation_sources_test.go
+      - internal/service/conversation_inputs_test.go
+      - internal/rc/writes_test.go
+      - internal/service/promptfit_test.go
+  rc-conversation-pending:
+    prefix: rc
+    doc: docs/modules/rc-conversation-pending.md
+    tests:
+  task-turns:
+    prefix: task
+    doc: docs/modules/task-turns.md
+    files:
+      - internal/task/turns.go
+    tests:
+      - internal/task/delivery_test.go
+      - internal/service/turns_test.go
+      - internal/executor/workspace_test.go
+      - internal/task/turns_test.go
+      - internal/cli/watch_test.go
+      - internal/task/followup_accept_test.go
+  task-stops:
+    prefix: task
+    doc: docs/modules/task-stops.md
+    files:
+      - internal/task/stops.go
+    tests:
+      - internal/task/arrival_test.go
+  inputs:
+    doc: docs/modules/inputs.md
+    files:
+      - internal/cli/inputs.go
+      - internal/service/stops.go
+    tests:
+      - internal/service/inputs_test.go
+      - internal/task/arrival_test.go
+      - internal/task/inputs_test.go
+      - internal/service/conversation_inputs_test.go
+      - internal/rc/writes_test.go
+      - internal/service/stops_test.go
+      - internal/harness/codex/client_test.go
+      - internal/local/server_test.go
+      - internal/task/schema_test.go
+  inputs-files:
+    prefix: inputs
+    doc: docs/modules/inputs-files.md
+    files:
+      - internal/service/inputfiles.go
+    tests:
+      - internal/service/conversation_steered_test.go
+      - internal/service/inputfiles_test.go
+      - internal/task/inputs_test.go
+      - internal/rc/files_test.go
+      - internal/harness/codex/client_test.go
+  inputs-custody:
+    prefix: inputs
+    doc: docs/modules/inputs-custody.md
+    files:
+      - internal/task/inputs.go
+      - internal/service/inputs.go
+      - internal/harness/ownerinput.go
+    tests:
+      - internal/harness/codex/cuejack_test.go
+      - internal/rc/writes_test.go
+      - internal/service/conversation_inputs_test.go
+      - internal/service/inputs_test.go
+      - internal/task/inputs_test.go
+      - internal/harness/claude/cuejack_test.go
+  mcp-relay:
+    prefix: mcp
+    doc: docs/modules/mcp-relay.md
+    files:
+      - internal/mcp/relay.go
+      - internal/local/relayclient.go
+    tests:
+      - internal/mcp/relay_files_test.go
+      - cmd/cuejack/mcp_exit_test.go
+      - internal/mcp/executor_stop_test.go
+      - internal/mcp/load_test.go
+      - internal/cli/load_test.go
+      - internal/mcp/relay_test.go
+      - internal/mcp/relay_accept_test.go
+      - internal/mcp/relay_stop_test.go
+      - internal/mcp/subscribe_test.go
+      - internal/local/relay_test.go
+      - internal/local/relaylink_test.go
+      - internal/mcp/era_test.go
+  events-push:
+    prefix: events
+    doc: docs/modules/events-push.md
+    files:
+      - internal/events/stream.go
+      - internal/service/streams.go
+    tests:
+      - internal/service/files_test.go
+      - internal/mcp/channels_test.go
+      - internal/mcp/stream_test.go
+      - internal/mcp/stream_bounds_test.go
+      - internal/mcp/ingress_test.go
+      - internal/mcp/events_test.go
+      - internal/task/events_test.go
+      - internal/service/streams_test.go
+  mcp-relay-waits:
+    prefix: mcp
+    doc: docs/modules/mcp-relay-waits.md
+    tests:
+      - internal/mcp/stream_test.go
+      - internal/mcp/stream_bounds_test.go
+      - internal/mcp/relay_accept_test.go
+      - internal/mcp/relay_stop_test.go
+      - internal/mcp/subscribe_test.go
+  worktree:
+    doc: docs/modules/worktree.md
+    files:
+      - internal/worktree/worktree.go
+    tests:
+      - internal/worktree/worktree_test.go
+      - internal/worktree/branch_look_test.go
+      - internal/worktree/allowlist_test.go
+      - internal/worktree/include_test.go
+      - internal/worktree/main_test.go
+      - internal/service/branches_test.go
+      - internal/service/repobases_test.go
+      - internal/ownerview/workspace_tree_test.go
+      - internal/executor/workspace_test.go
+      - internal/executor/workspace_objects_test.go
+      - internal/procrun/group_test.go
+  worktree-checkout:
+    prefix: worktree
+    doc: docs/modules/worktree-checkout.md
+    files:
+      - internal/worktree/leftovers.go
+      - internal/worktree/unsaved.go
+      - internal/worktree/checkout.go
+      - internal/worktree/standing.go
+    tests:
+      - internal/executor/workspace_objects_test.go
+      - internal/service/closable_test.go
+      - internal/worktree/leftovers_test.go
+      - internal/worktree/unsaved_test.go
+      - internal/worktree/checkout_test.go
+      - internal/service/status_test.go
+      - internal/worktree/worktree_test.go
+      - internal/service/branches_test.go
+      - internal/ownerview/workspace_tree_test.go
+      - internal/executor/workspace_test.go
+      - internal/service/headmark_test.go
+  worktree-branches:
+    prefix: worktree
+    doc: docs/modules/worktree-branches.md
+    files:
+    tests:
+      - internal/worktree/worktree_test.go
+      - internal/worktree/branch_look_test.go
+      - internal/executor/workspace_test.go
+      - internal/service/repobases_test.go
+  worktree-branch-look:
+    prefix: worktree
+    doc: docs/modules/worktree-branch-look.md
+    files:
+    tests:
+      - internal/worktree/worktree_test.go
+      - internal/worktree/branch_look_test.go
+      - internal/worktree/allowlist_test.go
+      - internal/executor/branch_look_test.go
+  worktree-include:
+    prefix: worktree
+    doc: docs/modules/worktree-include.md
+    files:
+      - internal/worktree/include.go
+      - internal/worktree/clone_darwin.go
+      - internal/worktree/clone_linux.go
+      - internal/worktree/clone_other.go
+    tests:
+      - internal/worktree/include_test.go
+      - internal/executor/workspace_test.go
+      - internal/mcp/originator_test.go
+  worktree-setup:
+    prefix: worktree
+    doc: docs/modules/worktree-setup.md
+    files:
+      - internal/worktree/setup.go
+      - internal/worktree/supervisor.go
+    tests:
+      - internal/worktree/setup_test.go
+      - internal/worktree/include_test.go
+      - internal/executor/setup_test.go
+  roster:
+    doc: docs/modules/roster.md
+    files:
+      - internal/task/agents.go
+      - internal/service/agents.go
+      - internal/service/gaps.go
+      - internal/cli/agents.go
+    tests:
+      - internal/service/poll_wakes_test.go
+      - internal/task/arrival_test.go
+      - internal/task/schema_test.go
+      - internal/service/digestview_test.go
+      - internal/service/handoff_test.go
+      - internal/task/madein_test.go
+      - internal/service/madein_test.go
+      - internal/executor/sleep_test.go
+      - internal/harness/codex/address_test.go
+      - internal/task/agents_forget_test.go
+      - internal/service/agents_forget_test.go
+      - internal/local/server_test.go
+      - internal/cli/watch_test.go
+      - internal/display/display_test.go
+      - internal/harness/codex/roster_test.go
+      - internal/harness/claude/plugin_test.go
+      - internal/mcp/era_test.go
+      - internal/task/agent_names_test.go
+      - internal/task/agents_test.go
+      - internal/service/grantscope_test.go
+      - internal/service/agents_test.go
+      - internal/service/agents_native_test.go
+      - internal/service/agents_stopped_test.go
+      - internal/service/conversation_sources_test.go
+      - internal/service/reload_name_test.go
+      - internal/service/end_evidence_test.go
+      - internal/service/status_test.go
+      - internal/service/setup_test.go
+      - internal/worktree/worktree_test.go
+      - internal/mcp/originator_test.go
+      - internal/mcp/joined_test.go
+      - internal/service/joined_test.go
+      - internal/cli/cli_test.go
+      - internal/delivery/peers_test.go
+      - internal/executor/workspace_test.go
+      - internal/executor/driver_test.go
+  roster-names:
+    prefix: roster
+    doc: docs/modules/roster-names.md
+    tests:
+      - internal/service/agents_test.go
+      - internal/display/display_test.go
+      - internal/harness/codex/roster_test.go
+      - internal/harness/claude/plugin_test.go
+      - internal/mcp/joined_test.go
+      - internal/cli/watch_test.go
+      - internal/task/agents_test.go
+      - internal/service/reload_name_test.go
+      - internal/service/end_evidence_test.go
+      - internal/delivery/peers_test.go
+      - internal/task/agent_names_test.go
+      - internal/executor/driver_test.go
+      - internal/service/nicknames_test.go
+      - internal/service/titlecopies_test.go
+      - internal/task/nicknames_test.go
+  roster-status:
+    prefix: roster
+    doc: docs/modules/roster-status.md
+    tests:
+      - internal/service/status_test.go
+      - internal/executor/sleep_test.go
+      - internal/mcp/agents_line_test.go
+      - internal/harness/codex/roster_test.go
+      - internal/task/agents_test.go
+      - internal/service/grantscope_test.go
+      - internal/service/agents_test.go
+      - internal/service/agents_native_test.go
+      - internal/service/agents_stopped_test.go
+      - internal/service/conversation_sources_test.go
+      - internal/service/status_test.go
+      - internal/service/setup_test.go
+      - internal/service/end_evidence_test.go
+      - internal/service/peers_test.go
+  roster-forget:
+    prefix: roster
+    doc: docs/modules/roster-forget.md
+    tests:
+      - internal/task/handoff_test.go
+      - internal/service/hide_test.go
+      - internal/task/agents_forget_test.go
+      - internal/service/agents_forget_test.go
+      - internal/local/server_test.go
+      - internal/mcp/era_test.go
+  roster-hidden:
+    prefix: roster
+    doc: docs/modules/roster-hidden.md
+    files:
+      - internal/task/hidden.go
+    tests:
+      - internal/task/hidden_test.go
+      - internal/task/turned_test.go
+      - internal/service/hidden_test.go
+      - internal/service/agents_named_test.go
+      - internal/service/agents_untried_test.go
+      - internal/service/roster_untried_test.go
+      - internal/service/end_evidence_test.go
+      - internal/service/live_replacement_test.go
+      - internal/cli/capability_conformance_test.go
+      - internal/rc/connections_test.go
+      - internal/rc/channel_test.go
+      - internal/cli/cli_test.go
+      - internal/cli/schedules_test.go
+      - internal/harness/claude/plugin_test.go
+      - internal/harness/claude/sessions_test.go
+      - internal/local/agents_fed_test.go
+      - internal/rc/promptbound_test.go
+      - internal/task/agents_forget_test.go
+  roster-step:
+    prefix: roster
+    doc: docs/modules/roster-step.md
+    tests:
+      - internal/harness/codex/steps_budget_test.go
+      - internal/service/steps_test.go
+      - internal/harness/claude/plugin_test.go
+      - internal/harness/codex/roster_test.go
+      - internal/ownerview/presentation_test.go
+  roster-tables:
+    prefix: roster
+    doc: docs/modules/roster-tables.md
+    tests:
+      - internal/table/messages_test.go
+      - internal/local/tables_test.go
+  roster-launcher:
+    prefix: roster
+    doc: docs/modules/roster-launcher.md
+    files:
+      - internal/launcher/launcher.go
+      - internal/service/launcher.go
+    tests:
+      - internal/launcher/launcher_test.go
+      - internal/service/launcher_test.go
+      - internal/local/peer_test.go
+  roster-join:
+    prefix: roster
+    doc: docs/modules/roster-join.md
+    files:
+      - internal/service/joined.go
+    tests:
+      - internal/mcp/relay_accept_test.go
+      - internal/task/agent_names_test.go
+      - internal/task/agents_test.go
+      - internal/service/agents_test.go
+      - internal/worktree/worktree_test.go
+      - internal/mcp/originator_test.go
+      - internal/mcp/joined_test.go
+      - internal/service/joined_test.go
+      - internal/cli/cli_test.go
+      - internal/delivery/peers_test.go
+      - internal/service/schedules_test.go
+      - internal/task/schedules_test.go
+  limits:
+    doc: docs/modules/limits.md
+    files:
+      - internal/host/limit.go
+      - internal/harness/claude/limits.go
+      - internal/harness/codex/limits.go
+      - internal/task/limits.go
+      - internal/service/limits.go
+    tests:
+      - internal/limitsview/view_test.go
+      - internal/service/limit_readings_test.go
+      - internal/push/limit_test.go
+      - internal/host/limit_test.go
+      - internal/harness/codex/limits_test.go
+      - internal/host/host_test.go
+      - internal/task/limits_test.go
+      - internal/service/limits_test.go
+      - internal/executor/steer_test.go
+      - internal/harness/claude/usage_hook_test.go
+      - internal/harness/claude/models_test.go
+      - internal/cli/usagehook_test.go
+  limits-cards:
+    prefix: limits
+    doc: docs/modules/limits-cards.md
+    tests:
+      - internal/limitsview/view_test.go
+      - internal/limitsview/merge_test.go
+      - internal/service/limit_readings_test.go
+      - internal/service/limits_test.go
+      - internal/task/limits_test.go
+      - internal/push/limit_test.go
+      - internal/menubar/limits_test.go
+  harness-turn-usage:
+    prefix: harness
+    doc: docs/modules/harness-turn-usage.md
+    files:
+      - internal/harness/tier.go
+      - internal/harness/turn_usage.go
+      - internal/harness/usage_declared.go
+      - internal/harness/usagetest/conformance.go
+      - internal/harness/acp_usage.go
+    tests:
+      - internal/cli/capability_conformance_test.go
+      - internal/harness/acp_usage_test.go
+      - internal/executor/generic_test.go
+      - internal/executor/usage_internal_test.go
+      - internal/harness/turn_usage_test.go
+      - internal/harness/usage_declared_test.go
+      - internal/harness/usagetest/reporter_test.go
+      - internal/harness/claude/turn_usage_test.go
+      - internal/harness/codex/turn_usage_test.go
+      - internal/host/usage_internal_test.go
+      - internal/host/host_test.go
+      - internal/executor/usage_test.go
+  harness-usage-reports:
+    prefix: harness
+    doc: docs/modules/harness-usage-reports.md
+    files:
+      - internal/harness/usage_reports.go
+      - internal/harness/usagetest/reporter.go
+    tests:
+      - internal/harness/usagetest/reporter_test.go
+      - internal/harness/claude/usage_reports_test.go
+      - internal/harness/claude/usage_hook_test.go
+      - internal/harness/turn_usage_test.go
+      - internal/task/usage_items_test.go
+  task-usage-items:
+    prefix: task
+    doc: docs/modules/task-usage-items.md
+    files:
+      - internal/task/usage_items.go
+    tests:
+      - internal/task/schema_test.go
+      - internal/task/usage_items_test.go
+      - internal/task/arrival_test.go
+      - internal/task/usage_declared_test.go
+      - internal/task/usage_spool_counts_test.go
+      - internal/mcp/usage_executor_test.go
+      - internal/service/usage_tokens_test.go
+  usage-spool:
+    prefix: usage
+    doc: docs/modules/usage-spool.md
+    files:
+      - internal/usagespool/spool.go
+    tests:
+      - internal/usagespool/spool_test.go
+      - internal/service/usage_tokens_test.go
+      - internal/task/usage_items_test.go
+      - internal/cli/usagehook_test.go
+  service-usage-tokens:
+    prefix: service
+    doc: docs/modules/service-usage-tokens.md
+    files:
+      - internal/service/usage_tokens.go
+    tests:
+      - internal/service/usage_tokens_test.go
+      - internal/service/usage_joined_test.go
+      - internal/mcp/usage_executor_test.go
+      - internal/cli/usagehook_test.go
+  local-usage:
+    prefix: local
+    doc: docs/modules/local-usage.md
+    files:
+    tests:
+      - internal/local/usage_zone_fed_test.go
+      - internal/local/usage_view_fed_test.go
+      - internal/local/usage_price_test.go
+      - internal/cli/usage_test.go
+      - internal/cli/usage_price_test.go
+      - internal/local/usage_spool_test.go
+      - internal/local/usage_fed_test.go
+      - internal/local/usage_phone_fed_test.go
+  host-usage:
+    prefix: host
+    doc: docs/modules/host-usage.md
+    files:
+      - internal/host/usage.go
+      - internal/host/tier.go
+    tests:
+      - internal/host/usage_test.go
+      - internal/host/usage_internal_test.go
+      - internal/host/host_test.go
+  task-usage:
+    prefix: task
+    doc: docs/modules/task-usage.md
+    files:
+      - internal/task/usage.go
+      - internal/task/usage_reads.go
+      - internal/task/usage_declared.go
+      - internal/task/usage_delegation.go
+    tests:
+      - internal/task/schema_test.go
+      - internal/task/usage_delegation_test.go
+      - internal/task/usage_test.go
+      - internal/task/usage_reads_test.go
+      - internal/task/usage_declared_test.go
+      - internal/task/usage_range_test.go
+      - internal/executor/usage_internal_test.go
+      - internal/executor/usage_test.go
+      - internal/service/usage_reads_test.go
+  usage-reads:
+    prefix: usage
+    doc: docs/modules/usage-reads.md
+    files:
+      - internal/service/usage_reads.go
+    tests:
+      - internal/service/usage_reads_test.go
+      - internal/service/usage_joined_test.go
+      - internal/mcp/usage_test.go
+      - internal/executor/usage_test.go
+      - internal/executor/generic_test.go
+      - internal/mcp/usage_executor_test.go
+      - internal/service/usage_days_test.go
+      - internal/service/usage_machines_test.go
+      - internal/task/usage_spool_counts_test.go
+      - internal/usageview/view_test.go
+  usage-days:
+    prefix: usage
+    doc: docs/modules/usage-days.md
+    files:
+      - internal/service/usage_zone.go
+    tests:
+      - internal/service/usage_view_probe_test.go
+      - internal/service/usage_zone_test.go
+      - internal/service/usage_days_test.go
+      - internal/local/usage_zone_fed_test.go
+      - internal/menubar/tokens_fixture_test.go
+      - internal/service/usage_machines_test.go
+      - internal/usageview/view_test.go
+  usage-view:
+    prefix: usage
+    doc: docs/modules/usage-view.md
+    files:
+      - internal/usageview/view.go
+      - internal/usageview/shape.go
+      - internal/usageview/viewtest/viewtest.go
+    tests:
+      - internal/service/usage_view_probe_test.go
+      - internal/usageview/view_test.go
+      - internal/usageview/forms_test.go
+      - internal/local/usage_view_fed_test.go
+      - internal/rc/usage_fixture_test.go
+      - internal/rc/usage_test.go
+  limits-view:
+    prefix: usage
+    doc: docs/modules/limits-view.md
+    files:
+      - internal/limitsview/view.go
+      - internal/limitsview/merge.go
+      - internal/limitsview/limitstest/limitstest.go
+      - internal/service/limit_readings.go
+    tests:
+      - internal/limitsview/view_test.go
+      - internal/limitsview/merge_test.go
+      - internal/harness/claude/usage_test.go
+      - internal/limitsview/freshness_table_test.go
+      - internal/limitsview/invariant_test.go
+      - internal/service/limit_readings_test.go
+      - internal/service/usage_push_test.go
+      - internal/local/limits_view_fed_test.go
+      - internal/rc/limits_test.go
+      - internal/harness/antigravity/usage_test.go
+      - internal/menubar/limits_test.go
+  limits-projection:
+    prefix: usage
+    doc: docs/modules/limits-projection.md
+    files:
+      - internal/limitsview/project.go
+    tests:
+      - internal/limitsview/view_test.go
+      - internal/limitsview/invariant_test.go
+      - internal/limitsview/freshness_table_test.go
+      - internal/menubar/limits_test.go
+  usage-delegation:
+    prefix: usage
+    doc: docs/modules/usage-delegation.md
+    files:
+      - internal/service/usage_delegation.go
+    tests:
+      - internal/task/usage_delegation_test.go
+      - internal/service/usage_delegation_test.go
+      - internal/service/usage_delegation_bench_test.go
+      - internal/service/usage_delegation_peer_test.go
+      - internal/usageview/view_test.go
+      - internal/local/usage_view_fed_test.go
+      - internal/rc/usage_fixture_test.go
+      - internal/rc/usage_test.go
+      - internal/menubar/tokens_test.go
+  usage-delegation-view:
+    prefix: usage
+    doc: docs/modules/usage-delegation-view.md
+    files:
+      - internal/usageview/delegation.go
+    tests:
+      - internal/usageview/view_test.go
+      - internal/local/usage_view_fed_test.go
+      - internal/rc/usage_fixture_test.go
+  usage-machines:
+    prefix: usage
+    doc: docs/modules/usage-machines.md
+    files:
+      - internal/service/usage_machines.go
+    tests:
+      - internal/service/usage_machines_test.go
+      - internal/local/usage_fed_test.go
+      - internal/service/usage_machines_answers_test.go
+      - internal/service/usage_machines_marks_test.go
+      - internal/cli/usage_test.go
+  service-usage-machines:
+    prefix: service
+    doc: docs/modules/service-usage-machines.md
+    files:
+    tests:
+      - internal/service/usage_delegation_test.go
+      - internal/service/usage_delegation_peer_test.go
+      - internal/service/usage_view_probe_test.go
+      - internal/service/usage_zone_test.go
+      - internal/service/usage_days_test.go
+      - internal/local/usage_view_fed_test.go
+      - internal/local/usage_zone_fed_test.go
+      - internal/service/usage_price_test.go
+      - internal/local/usage_price_test.go
+      - internal/service/usage_machines_test.go
+      - internal/local/usage_fed_test.go
+      - internal/service/usage_machines_answers_test.go
+      - internal/service/usage_machines_marks_test.go
+      - internal/cli/usage_test.go
+  service-usage-delegation:
+    prefix: service
+    doc: docs/modules/service-usage-delegation.md
+    tests:
+      - internal/service/usage_delegation_test.go
+      - internal/service/usage_delegation_peer_test.go
+      - internal/local/usage_view_fed_test.go
+  federation-usage:
+    prefix: federation
+    doc: docs/modules/federation-usage.md
+    files:
+      - internal/wire/wire.go
+      - internal/wire/wiretest/wiretest.go
+    tests:
+      - internal/wire/wire_test.go
+      - internal/rc/wire_args_test.go
+      - internal/local/wire_fed_test.go
+      - internal/service/outbox_test.go
+      - internal/service/limit_readings_test.go
+      - internal/local/limits_view_fed_test.go
+      - internal/service/usage_view_probe_test.go
+      - internal/service/usage_zone_test.go
+      - internal/service/usage_days_test.go
+      - internal/local/usage_view_fed_test.go
+      - internal/local/usage_zone_fed_test.go
+      - internal/service/usage_price_test.go
+      - internal/local/usage_price_test.go
+      - internal/service/usage_machines_test.go
+      - internal/local/usage_fed_test.go
+      - internal/service/usage_machines_answers_test.go
+      - internal/service/usage_machines_marks_test.go
+      - internal/cli/usage_test.go
+  cli-usage:
+    prefix: cli
+    doc: docs/modules/cli-usage.md
+    files:
+      - internal/cli/usage.go
+      - internal/cli/usagehook.go
+      - internal/cli/price.go
+    tests:
+      - internal/cli/price_test.go
+      - internal/harness/claude/integrate_test.go
+      - internal/cli/usage_price_test.go
+      - internal/cli/cli_test.go
+      - internal/cli/usage_test.go
+      - internal/cli/usagehook_test.go
+  mcp-usage:
+    prefix: mcp
+    doc: docs/modules/mcp-usage.md
+    tests:
+      - internal/service/usage_price_test.go
+      - internal/mcp/usage_test.go
+      - internal/service/usage_machines_test.go
+      - internal/local/usage_fed_test.go
+  claude-code-models:
+    prefix: claude
+    doc: docs/modules/claude-code-models.md
+    files:
+      - internal/harness/claude/models.go
+    tests:
+      - internal/harness/claude/models_test.go
+  host-models:
+    prefix: host
+    doc: docs/modules/host-models.md
+    files:
+      - internal/host/models.go
+    tests:
+      - internal/host/models_internal_test.go
+      - internal/executor/generic_test.go
+      - internal/mcp/providers_test.go
+      - internal/host/settings_test.go
+      - internal/host/host_test.go
+      - internal/executor/adjust_test.go
+      - internal/executor/origins_test.go
+      - internal/harness/claude/models_test.go
+  claude-code-turn-usage:
+    prefix: claude
+    doc: docs/modules/claude-code-turn-usage.md
+    files:
+      - internal/harness/claude/turn_usage.go
+      - internal/harness/claude/tier.go
+    tests:
+      - internal/cli/capability_conformance_test.go
+      - internal/harness/claude/turn_usage_test.go
+      - internal/harness/claude/tier_test.go
+  claude-code-usage-reports:
+    prefix: claude
+    doc: docs/modules/claude-code-usage-reports.md
+    files:
+      - internal/harness/claude/usage_reports.go
+    tests:
+      - internal/cli/capability_conformance_test.go
+      - internal/harness/claude/integrate_test.go
+      - internal/harness/claude/usage_reports_test.go
+      - internal/harness/claude/usage_hook_test.go
+      - internal/harness/claude/install_test.go
+      - internal/cli/usagehook_test.go
+      - integrations/claude-code/plugin/tests/tokens.test.ts
+  claude-code-usage-handover:
+    prefix: claude
+    doc: docs/modules/claude-code-usage-handover.md
+    files:
+      - internal/harness/claude/usage_hook.go
+    tests:
+      - internal/harness/claude/usage_hook_test.go
+      - internal/cli/usagehook_test.go
+      - internal/harness/claude/install_test.go
+      - internal/harness/claude/integrate_test.go
+      - integrations/claude-code/plugin/tests/tokens.test.ts
+  claude-code-usage-steps:
+    prefix: claude
+    doc: docs/modules/claude-code-usage-steps.md
+    tests:
+      - internal/cli/capability_conformance_test.go
+      - internal/harness/claude/usage_reports_test.go
+      - internal/harness/claude/usage_hook_test.go
+      - internal/cli/usagehook_test.go
+      - integrations/claude-code/plugin/tests/tokens.test.ts
+  codex-turn-usage:
+    prefix: codex
+    doc: docs/modules/codex-turn-usage.md
+    files:
+      - internal/harness/codex/turn_usage.go
+    tests:
+      - internal/cli/capability_conformance_test.go
+      - internal/harness/codex/turn_usage_test.go
+  codex-usage-reports:
+    prefix: codex
+    doc: docs/modules/codex-usage-reports.md
+    files:
+      - internal/harness/codex/usage_reports.go
+    tests:
+      - internal/cli/capability_conformance_test.go
+      - internal/harness/codex/usage_reports_test.go
+      - internal/harness/codex/hooks_config_test.go
+      - internal/cli/usagehook_test.go
+      - internal/cli/roster_entry_test.go
+  usage:
+    doc: docs/modules/usage.md
+    files:
+      - internal/service/usage.go
+    tests:
+      - internal/executor/usage_test.go
+      - internal/service/usage_test.go
+      - internal/service/usage_codex_overlay_test.go
+      - internal/service/usage_push_test.go
+      - internal/service/limit_readings_test.go
+      - internal/harness/codex/usage_test.go
+      - internal/harness/claude/usage_test.go
+      - internal/host/host_test.go
+      - internal/executor/steer_test.go
+      - internal/cli/cli_test.go
+      - internal/local/server_test.go
+      - internal/limitsview/view_test.go
+  usage-read-gates:
+    prefix: usage
+    doc: docs/modules/usage-read-gates.md
+    files:
+      - internal/harness/usage.go
+    tests:
+      - internal/service/usage_test.go
+      - internal/service/usage_agy_test.go
+      - internal/service/usage_agy_backoff_test.go
+      - internal/cli/cli_test.go
+      - internal/harness/antigravity/usage_test.go
+  status:
+    doc: docs/modules/status.md
+    files:
+      - internal/cli/status.go
+      - internal/display/display.go
+      - internal/display/plain.go
+    tests:
+      - internal/task/plans_test.go
+      - internal/service/plans_test.go
+      - internal/service/conversation_sources_test.go
+      - internal/service/agents_native_test.go
+      - internal/service/steps_test.go
+      - internal/executor/background_test.go
+      - internal/executor/driver_test.go
+      - internal/task/workspace_seq_test.go
+      - internal/cli/watch_test.go
+      - internal/task/status_test.go
+      - internal/service/status_test.go
+      - internal/worktree/worktree_test.go
+      - internal/service/launcher_test.go
+      - internal/service/devices_test.go
+      - internal/service/limits_test.go
+      - internal/display/display_test.go
+      - internal/local/server_test.go
+      - internal/cli/cli_test.go
+      - internal/task/background_test.go
+  status-bounds:
+    prefix: status
+    doc: docs/modules/status-bounds.md
+    files:
+    tests:
+      - internal/service/status_holders_test.go
+      - internal/service/statusfit_test.go
+      - internal/service/promptfit_test.go
+      - internal/rc/statusfit_test.go
+      - internal/rc/motion_views_test.go
+      - internal/menubar/home_peer_cut_test.go
+  status-reads:
+    prefix: status
+    doc: docs/modules/status-reads.md
+    tests:
+      - internal/service/status_share_test.go
+      - internal/service/status_measure_test.go
+      - internal/service/reply_test.go
+      - internal/rc/reply_test.go
+      - internal/rc/reply_handoff_test.go
+      - internal/display/plain_test.go
+      - internal/service/status_revision_test.go
+      - internal/service/status_test.go
+      - internal/task/status_test.go
+      - internal/local/server_test.go
+  status-fields:
+    prefix: status
+    doc: docs/modules/status-fields.md
+    files:
+      - internal/service/status.go
+    tests:
+      - internal/service/gone_sessions_test.go
+      - internal/service/status_revision_test.go
+      - internal/service/gap_size_test.go
+      - internal/rc/promptbound_test.go
+      - internal/service/home_test.go
+      - internal/rc/home_stream_test.go
+      - internal/service/status_test.go
+      - internal/service/swarm_status_test.go
+      - internal/task/status_test.go
+      - internal/service/grantscope_test.go
+      - internal/rc/channel_test.go
+      - internal/menubar/machines_test.go
+      - internal/ownerview/workspace_tree_test.go
+      - internal/worktree/worktree_test.go
+      - internal/local/keepawake_test.go
+      - internal/cli/watch_test.go
+      - internal/menubar/web_test.go
+      - internal/executor/sleep_test.go
+      - internal/executor/prewake_test.go
+      - internal/task/routines_test.go
+      - internal/executor/watch_test.go
+      - internal/service/steps_test.go
+      - internal/service/launcher_test.go
+      - internal/service/devices_test.go
+      - internal/service/limits_test.go
+      - internal/ownerview/presentation_test.go
+  status-fields-home:
+    prefix: status
+    doc: docs/modules/status-fields-home.md
+    files:
+      - internal/task/status.go
+    tests:
+      - internal/service/closable_test.go
+      - internal/task/idle_plan_test.go
+      - internal/service/digestview_test.go
+      - internal/service/swarm_chain_test.go
+      - internal/task/approvals_ended_test.go
+      - internal/service/push_test.go
+      - internal/service/home_test.go
+      - internal/rc/channel_test.go
+      - internal/rc/home_stream_test.go
+      - internal/task/status_test.go
+      - internal/ownerview/home_rounds_test.go
+      - internal/ownerview/home_test.go
+      - internal/service/branches_test.go
+      - internal/service/swarm_status_test.go
+      - internal/service/swarm_waits_test.go
+      - internal/rc/swarm_fit_test.go
+      - internal/task/swarm_views_test.go
+      - internal/ownerview/swarm_data_test.go
+  setup:
+    doc: docs/modules/setup.md
+    files:
+      - internal/service/setup.go
+      - internal/permissions/permissions.go
+      - internal/permissions/volume_darwin.go
+      - internal/permissions/volume_other.go
+      - internal/cli/setup.go
+    tests:
+      - internal/cli/parts_test.go
+      - internal/menubar/appkit/grants_darwin_test.go
+      - internal/harness/claude/integrate_test.go
+      - internal/cli/firstrun_test.go
+      - internal/service/setup_test.go
+      - internal/permissions/permissions_test.go
+      - internal/local/server_test.go
+      - internal/cli/cli_test.go
+  messages:
+    doc: docs/modules/messages.md
+    files:
+      - internal/task/peers.go
+      - internal/service/peers.go
+    tests:
+      - internal/service/agents_named_test.go
+      - internal/service/asks_test.go
+      - internal/task/peers_test.go
+      - internal/task/sends_test.go
+      - internal/executor/watch_test.go
+      - internal/task/modes_test.go
+      - internal/host/host_test.go
+      - internal/host/unit_test.go
+      - internal/mcp/executor_test.go
+      - internal/task/schema_test.go
+      - internal/executor/driver_test.go
+      - internal/service/peers_test.go
+      - internal/delivery/peers_test.go
+      - internal/delivery/modes_test.go
+      - internal/harness/codex/client_test.go
+      - internal/mcp/originator_test.go
+      - internal/mcp/joined_test.go
+      - internal/cli/cli_test.go
+      - internal/local/tables_test.go
+      - internal/table/messages_test.go
+      - internal/task/deliver_now_test.go
+      - internal/service/deliver_now_test.go
+      - internal/task/asks_test.go
+      - internal/local/messages_fed_test.go
+      - internal/service/agents_test.go
+      - internal/task/nicknames_test.go
+  messages-executors:
+    prefix: messages
+    doc: docs/modules/messages-executors.md
+    files:
+      - internal/task/siblings.go
+      - internal/task/sends.go
+    tests:
+      - internal/executor/driver_test.go
+      - internal/executor/followup_test.go
+      - internal/executor/watch_test.go
+      - internal/host/host_test.go
+      - internal/host/unit_test.go
+      - internal/mcp/executor_test.go
+      - internal/service/asks_test.go
+      - internal/task/asks_test.go
+      - internal/task/modes_test.go
+      - internal/task/sends_test.go
+      - internal/mcp/originator_test.go
+  messages-delivery:
+    prefix: messages
+    doc: docs/modules/messages-delivery.md
+    files:
+      - internal/task/delivery.go
+    tests:
+      - internal/task/steer_test.go
+      - internal/task/delivery_test.go
+      - internal/executor/steer_test.go
+      - internal/service/steer_test.go
+      - internal/service/agents_test.go
+      - internal/task/peers_test.go
+      - internal/task/modes_test.go
+      - internal/host/host_test.go
+      - internal/host/unit_test.go
+      - internal/mcp/executor_test.go
+      - internal/task/schema_test.go
+      - internal/executor/driver_test.go
+      - internal/service/peers_test.go
+      - internal/delivery/peers_test.go
+      - internal/delivery/modes_test.go
+      - internal/harness/codex/client_test.go
+      - internal/mcp/originator_test.go
+      - internal/mcp/joined_test.go
+      - internal/cli/cli_test.go
+      - internal/delivery/schedule_test.go
+      - internal/task/schedules_test.go
+      - internal/service/schedules_test.go
+      - internal/table/messages_test.go
+      - internal/task/table_messages_test.go
+      - internal/delivery/reply_test.go
+      - internal/local/messages_fed_test.go
+      - internal/service/inputs_test.go
+      - internal/service/replies_test.go
+  messages-steer:
+    prefix: messages
+    doc: docs/modules/messages-steer.md
+    files:
+      - internal/task/steer.go
+      - internal/task/followup.go
+    tests:
+      - internal/local/messages_fed_test.go
+      - internal/task/steer_test.go
+      - internal/executor/steer_test.go
+      - internal/executor/followup_test.go
+      - internal/service/steer_test.go
+      - internal/service/agents_test.go
+      - internal/task/modes_test.go
+      - internal/executor/driver_test.go
+      - internal/service/peers_test.go
+      - internal/delivery/modes_test.go
+      - internal/harness/codex/client_test.go
+      - internal/mcp/joined_test.go
+  peer:
+    doc: docs/modules/peer.md
+    files:
+      - internal/task/peer.go
+      - internal/service/peer.go
+    tests:
+      - internal/task/peer_test.go
+      - internal/task/remotetasks_test.go
+      - internal/local/tasks_fed_test.go
+      - internal/task/schema_test.go
+      - internal/service/peer_test.go
+      - internal/delivery/peer_test.go
+      - internal/mcp/originator_test.go
+      - internal/cli/cli_test.go
+  discovery:
+    doc: docs/modules/discovery.md
+    files:
+      - internal/discovery/discovery.go
+      - internal/host/discover.go
+      - internal/task/catalogs.go
+      - internal/harness/claude/seed.go
+      - internal/harness/codex/seed.go
+      - internal/harness/seedtest/seedtest.go
+    tests:
+      - internal/task/arrival_test.go
+      - internal/procrun/group_test.go
+      - internal/cli/capability_conformance_test.go
+      - internal/mcp/agents_line_test.go
+      - internal/host/provider_test.go
+      - internal/cli/cli_test.go
+      - internal/discovery/discovery_test.go
+      - internal/host/discover_test.go
+      - internal/task/catalogs_test.go
+      - internal/service/service_test.go
+      - internal/executor/adjust_test.go
+      - internal/executor/ownadapter_test.go
+      - internal/mcp/originator_test.go
+  supervisor:
+    doc: docs/modules/supervisor.md
+    files:
+      - internal/supervisor/supervisor.go
+      - internal/supervisor/menubar.go
+      - internal/supervisor/launchd.go
+      - internal/supervisor/systemd.go
+      - internal/supervisor/rotate.go
+      - internal/supervisor/stamp.go
+      - internal/supervisor/dup_darwin.go
+      - internal/supervisor/dup_linux.go
+      - internal/cli/follow.go
+    tests:
+      - internal/supervisor/supervisor_test.go
+      - internal/supervisor/menubar_test.go
+      - internal/cli/service_test.go
+      - internal/cli/menubar_test.go
+  supervisor-start:
+    prefix: supervisor
+    doc: docs/modules/supervisor-start.md
+    files:
+      - internal/supervisor/shellenv.go
+      - internal/cli/uninstall.go
+    tests:
+      - internal/supervisor/supervisor_test.go
+      - internal/supervisor/shellenv_test.go
+      - internal/cli/follow_test.go
+      - internal/cli/uninstall_test.go
+      - internal/cli/service_test.go
+      - internal/local/server_test.go
+  adapters:
+    doc: docs/modules/adapters.md
+    files:
+      - internal/adapters/adapters.go
+      - internal/adapters/store.go
+      - internal/adapters/status.go
+      - internal/adapters/locate.go
+    tests:
+      - internal/cli/parts_test.go
+      - internal/cli/capability_conformance_test.go
+      - internal/adapters/adapters_test.go
+      - internal/cli/firstrun_test.go
+      - internal/cli/adapter_outside_test.go
+      - internal/discovery/discovery_test.go
+      - internal/cli/ownadapter_test.go
+      - internal/harness/antigravity/plugin_test.go
+  adapters-updates:
+    prefix: adapters
+    doc: docs/modules/adapters-updates.md
+    tests:
+      - internal/adapters/adapters_test.go
+      - internal/cli/adapter_outside_test.go
+  testenv:
+    doc: docs/modules/testenv.md
+    files:
+      - internal/testenv/testenv.go
+      - internal/testenv/owned.go
+      - internal/testenv/service.go
+      - internal/testenv/ready.go
+      - internal/testenv/refused.go
+      - internal/testenv/serve.go
+      - internal/testenv/scale.go
+      - internal/testenv/scale_race.go
+      - internal/testenv/eventually.go
+      - internal/testenv/await.go
+      - internal/testenv/connectproxy.go
+      - internal/testenv/deletehost.go
+      - internal/testenv/template.go
+      - internal/testenv/walmeter.go
+      - internal/testenv/ledger.go
+      - internal/testenv/inputs.go
+    tests:
+      - internal/executor/progress_test.go
+      - internal/testenv/testenv_test.go
+      - internal/testenv/connectproxy_test.go
+      - internal/testenv/inputs_test.go
+      - internal/testenv/template_test.go
+      - internal/testenv/ledger_test.go
+      - internal/table/table_test.go
+      - internal/local/owner_settings_test.go
+      - internal/task/schema_test.go
+      - internal/service/service_test.go
+      - internal/supervisor/supervisor_test.go
+      - internal/cli/cli_test.go
+      - internal/host/host_test.go
+      - internal/cli/service_test.go
+      - internal/cli/menubar_test.go
+      - internal/local/server_test.go
+      - internal/local/notices_test.go
+      - internal/service/viewworker_test.go
+      - internal/local/pairback_test.go
+      - internal/mcp/originator_test.go
+      - internal/executor/driver_test.go
+      - internal/executor/env_test.go
+      - internal/executor/stall_test.go
+      - internal/harness/antigravity/usage_test.go
+  testenv-load:
+    prefix: testenv
+    doc: docs/modules/testenv-load.md
+    tests:
+      - internal/testenv/testenv_test.go
+      - internal/local/server_test.go
+      - internal/local/notices_test.go
+      - internal/local/pairback_test.go
+      - internal/executor/driver_test.go
+      - internal/executor/progress_test.go
+      - internal/executor/stall_test.go
+      - internal/host/host_test.go
+      - internal/task/schema_test.go
+      - internal/service/viewworker_test.go
+      - internal/harness/antigravity/usage_test.go
+      - internal/harness/claude/integrate_test.go
+      - internal/harness/codex/doorbell_test.go
+      - internal/host/discover_test.go
+  testenv-lanes:
+    prefix: testenv
+    doc: docs/modules/testenv-lanes.md
+    tests:
+      - scripts/heavyslot/main_test.go
+      - scripts/heavyslot/lanes_test.go
+      - scripts/heavyslot/script_test.go
+  testenv-records:
+    prefix: testenv
+    doc: docs/modules/testenv-records.md
+    tests:
+      - scripts/heavyslot/main_test.go
+      - scripts/heavyslot/holds_test.go
+      - scripts/heavyslot/runs_test.go
+  testenv-lane-scripts:
+    prefix: testenv
+    doc: docs/modules/testenv-lane-scripts.md
+    tests:
+      - scripts/heavyslot/script_test.go
+  testenv-gate:
+    prefix: testenv
+    doc: docs/modules/testenv-gate.md
+  testenv-runner:
+    prefix: testenv
+    doc: docs/modules/testenv-runner.md
+  testenv-tooling:
+    prefix: testenv
+    doc: docs/modules/testenv-tooling.md
+    tests:
+      - scripts/archmap/main_test.go
+      - scripts/heavyslot/report_test.go
+      - scripts/heavyslot/cache_test.go
+      - internal/testenv/inputs_test.go
+      - internal/executor/env_test.go
+      - internal/supervisor/shellenv_test.go
+      - internal/host/discover_test.go
+      - internal/harness/claude/integrate_test.go
+  testenv-cache:
+    prefix: testenv
+    doc: docs/modules/testenv-cache.md
+    tests:
+      - scripts/heavyslot/cache_test.go
+  testenv-maps:
+    prefix: testenv
+    doc: docs/modules/testenv-maps.md
+    tests:
+      - scripts/archmap/archmap_test.go
+      - scripts/archmap/main_test.go
+  testenv-export:
+    prefix: testenv
+    doc: docs/modules/testenv-export.md
+    files:
+      - internal/service/phoneapp.go
+    tests:
+      - internal/menubar/controller_poll_test.go
+      - internal/oauth/approve_test.go
+      - scripts/notices-test.py
+  testenv-public-release:
+    prefix: testenv
+    doc: docs/modules/testenv-public-release.md
+    tests:
+      - internal/cli/follow_test.go
+  menubar:
+    doc: docs/modules/menubar.md
+    files:
+      - internal/menubar/model.go
+      - internal/ownerview/shape.go
+      - internal/menubar/bridge.go
+      - internal/menubar/controller.go
+      - internal/menubar/notifications.go
+      - internal/menubar/review.go
+      - internal/menubar/liveness.go
+      - internal/menubar/worker.go
+    tests:
+      - internal/menubar/model_test.go
+      - internal/ownerview/shape_test.go
+      - internal/ownerview/presentation_test.go
+      - internal/menubar/machines_test.go
+      - internal/menubar/controller_test.go
+      - internal/menubar/appkit/icons_test.go
+      - internal/menubar/appkit/abi_darwin_test.go
+      - internal/menubar/appkit/startup_darwin_test.go
+      - internal/menubar/appkit/quit_darwin_test.go
+      - internal/menubar/controller_poll_test.go
+      - internal/menubar/instance_unix_test.go
+      - internal/menubar/web_test.go
+      - internal/menubar/keep_activity_test.go
+  menubar-finished:
+    prefix: menubar
+    doc: docs/modules/menubar-finished.md
+    files:
+      - internal/menubar/finished.go
+    tests:
+      - internal/menubar/finished_test.go
+      - internal/menubar/sheet_test.go
+      - internal/ownerview/home_rounds_test.go
+      - internal/menubar/web/finished-render.cjs
+      - internal/menubar/web/offline-actions.test.cjs
+  menubar-quiet:
+    prefix: menubar
+    doc: docs/modules/menubar-quiet.md
+    files:
+    tests:
+      - internal/ownerview/unheard_test.go
+      - internal/menubar/quiet_test.go
+      - internal/menubar/controller_test.go
+      - internal/menubar/sheet_test.go
+      - internal/menubar/machines_test.go
+      - internal/menubar/uncertain_work_test.go
+      - internal/menubar/web/quiet-render.cjs
+      - internal/menubar/web/workspace-tree.test.cjs
+      - internal/menubar/web/offline-actions.test.cjs
+  menubar-sheet:
+    prefix: menubar
+    doc: docs/modules/menubar-sheet.md
+    files:
+      - internal/menubar/sheet.go
+      - internal/menubar/approval.go
+    tests:
+      - internal/menubar/sheet_test.go
+      - internal/menubar/controller_test.go
+      - internal/menubar/appkit/sheet_darwin_test.go
+      - internal/menubar/appkit/question_proof_darwin_test.go
+      - internal/menubar/web/sheet-render.cjs
+      - internal/menubar/web/offline-actions.test.cjs
+  menubar-native:
+    prefix: menubar
+    doc: docs/modules/menubar-native.md
+    files:
+      - internal/menubar/instance_unix.go
+      - internal/menubar/instance_other.go
+      - internal/menubar/appkit/run_darwin.go
+      - internal/menubar/appkit/run_other.go
+      - internal/menubar/appkit/icons.go
+      - internal/menubar/appkit/abi_darwin.go
+      - internal/menubar/appkit/startup_darwin.go
+    tests:
+      - internal/menubar/appkit/rest_darwin_test.go
+      - internal/menubar/controller_test.go
+      - internal/menubar/model_test.go
+      - internal/cli/follow_test.go
+      - internal/menubar/appkit/label_darwin_test.go
+      - internal/menubar/appkit/icons_test.go
+      - internal/menubar/machines_test.go
+      - internal/menubar/appkit/abi_darwin_test.go
+      - internal/menubar/appkit/startup_darwin_test.go
+      - internal/menubar/appkit/quit_darwin_test.go
+      - internal/menubar/controller_poll_test.go
+      - internal/menubar/instance_unix_test.go
+      - internal/harness/claude/install_test.go
+  menubar-motion:
+    prefix: menubar
+    doc: docs/modules/menubar-motion.md
+    files:
+      - internal/menubar/motion.go
+      - internal/menubar/appkit/motion.go
+      - internal/menubar/appkit/motion_darwin.go
+      - internal/menubar/appkit/burn.go
+    tests:
+      - internal/menubar/appkit/new_harness_darwin_test.go
+      - internal/menubar/motion_test.go
+      - internal/menubar/motion_unify_test.go
+      - internal/menubar/motion_island_test.go
+      - internal/ownerview/presentation_test.go
+      - internal/menubar/appkit/motion_unify_test.go
+      - internal/menubar/machines_test.go
+      - internal/menubar/appkit/motion_test.go
+      - internal/menubar/appkit/motion_geometry_darwin_test.go
+      - internal/menubar/appkit/motion_more_darwin_test.go
+      - internal/service/status_holders_test.go
+      - internal/menubar/settings_test.go
+      - internal/menubar/web_test.go
+      - internal/task/owner_settings_test.go
+  menubar-island:
+    prefix: menubar
+    doc: docs/modules/menubar-island.md
+    files:
+      - internal/menubar/appkit/island.go
+      - internal/menubar/appkit/island_darwin.go
+      - internal/menubar/appkit/geometry.go
+    tests:
+      - internal/menubar/appkit/island_level_darwin_test.go
+      - internal/menubar/appkit/island_test.go
+      - internal/menubar/appkit/island_stage_darwin_test.go
+      - internal/menubar/appkit/island_plan_darwin_test.go
+      - internal/menubar/appkit/island_darwin_test.go
+      - internal/menubar/appkit/motion_more_darwin_test.go
+      - internal/menubar/motion_island_test.go
+      - internal/menubar/motion_unify_test.go
+      - internal/menubar/swarm_home_test.go
+  menubar-island-buffer:
+    prefix: menubar
+    doc: docs/modules/menubar-island-buffer.md
+    files:
+      - internal/menubar/appkit/island_stage_darwin.go
+    tests:
+      - internal/menubar/appkit/island_truth_darwin_test.go
+      - internal/menubar/appkit/island_stage_darwin_test.go
+      - internal/menubar/appkit/island_plan_darwin_test.go
+      - internal/menubar/appkit/island_test.go
+      - internal/menubar/appkit/island_darwin_test.go
+      - internal/menubar/appkit/island_frames_darwin_test.go
+  menubar-island-ear:
+    prefix: menubar
+    doc: docs/modules/menubar-island-ear.md
+    files:
+      - internal/menubar/motion_need.go
+      - internal/menubar/appkit/island_ear.go
+      - internal/menubar/appkit/island_ear_darwin.go
+      - internal/menubar/appkit/ear_click_darwin.go
+    tests:
+      - internal/menubar/appkit/ear_click_darwin_test.go
+      - internal/menubar/web/questions-render.cjs
+      - internal/menubar/counted_test.go
+      - internal/menubar/motion_need_test.go
+      - internal/menubar/appkit/island_level_darwin_test.go
+      - internal/menubar/appkit/island_ear_darwin_test.go
+      - internal/menubar/appkit/island_ear_frames_darwin_test.go
+      - internal/menubar/appkit/motion_test.go
+      - internal/menubar/appkit/island_truth_darwin_test.go
+      - internal/menubar/appkit/card_svg_darwin_test.go
+  menubar-island-one:
+    prefix: menubar
+    doc: docs/modules/menubar-island-one.md
+    files:
+      - internal/menubar/appkit/island_one_darwin.go
+    tests:
+      - internal/menubar/appkit/island_test.go
+      - internal/menubar/appkit/island_darwin_test.go
+      - internal/menubar/appkit/island_frames_darwin_test.go
+  menubar-island-bond:
+    prefix: menubar
+    doc: docs/modules/menubar-island-bond.md
+    files:
+      - internal/menubar/motion_approval.go
+      - internal/menubar/appkit/bond.go
+      - internal/menubar/appkit/bond_table.go
+      - internal/menubar/appkit/bond_darwin.go
+    tests:
+      - internal/menubar/motion_approval_test.go
+      - internal/menubar/appkit/bond_test.go
+      - internal/menubar/appkit/bond_darwin_test.go
+      - internal/menubar/appkit/island_truth_darwin_test.go
+      - internal/menubar/appkit/island_frames_darwin_test.go
+  menubar-island-card:
+    prefix: menubar
+    doc: docs/modules/menubar-island-card.md
+    files:
+      - internal/menubar/appkit/card_table.go
+      - internal/menubar/appkit/island_card_darwin.go
+    tests:
+      - internal/menubar/appkit/star_darwin_test.go
+      - internal/menubar/appkit/card_svg_test.go
+      - internal/menubar/appkit/card_svg_darwin_test.go
+      - internal/menubar/appkit/island_test.go
+      - internal/menubar/appkit/island_darwin_test.go
+      - internal/menubar/appkit/terminal_cards_darwin_test.go
+      - internal/menubar/motion_unify_test.go
+      - internal/ownerview/swarm_data_test.go
+  menubar-playlog:
+    prefix: menubar
+    doc: docs/modules/menubar-playlog.md
+    files:
+      - internal/menubar/appkit/playlog.go
+      - internal/menubar/linelog.go
+    tests:
+      - internal/menubar/linelog_test.go
+      - internal/menubar/appkit/playlog_darwin_test.go
+      - internal/menubar/motion_test.go
+      - internal/supervisor/supervisor_test.go
+  menubar-tree:
+    prefix: menubar
+    doc: docs/modules/menubar-tree.md
+    files:
+    tests:
+      - internal/ownerview/presentation_test.go
+      - internal/menubar/web_test.go
+      - internal/menubar/presentation_fixture_test.go
+      - internal/ownerview/workspace_tree_test.go
+      - internal/menubar/uncertain_work_test.go
+      - internal/menubar/machines_test.go
+  menubar-tree-machines:
+    prefix: menubar
+    doc: docs/modules/menubar-tree-machines.md
+    tests:
+      - internal/menubar/machines_test.go
+      - internal/menubar/presentation_fixture_test.go
+  menubar-presentation:
+    prefix: menubar
+    doc: docs/modules/menubar-presentation.md
+    files:
+      - internal/ownerview/presentation.go
+      - internal/menubar/web.go
+    tests:
+      - internal/local/watch_test.go
+      - internal/menubar/controller_test.go
+      - internal/ownerview/presentation_test.go
+      - internal/menubar/limits_test.go
+      - internal/menubar/presentation_fixture_test.go
+      - internal/ownerview/workspace_tree_test.go
+      - internal/menubar/uncertain_work_test.go
+      - internal/menubar/web/workspace-tree.test.cjs
+      - internal/menubar/web_test.go
+      - internal/menubar/web/review-regressions.cjs
+      - internal/menubar/web/mcp-config.test.cjs
+      - internal/menubar/web/aurora-check.cjs
+      - internal/menubar/model_test.go
+      - internal/ownerview/shape_test.go
+      - internal/menubar/machines_test.go
+      - internal/menubar/settings_test.go
+  menubar-presentation-pairing:
+    prefix: menubar
+    doc: docs/modules/menubar-presentation-pairing.md
+    tests:
+      - internal/menubar/appkit/ear_click_darwin_test.go
+      - internal/menubar/controller_test.go
+      - internal/menubar/appkit/island_level_darwin_test.go
+      - internal/menubar/model_test.go
+      - internal/menubar/machines_test.go
+      - internal/menubar/web_test.go
+  menubar-tables:
+    prefix: menubar
+    doc: docs/modules/menubar-tables.md
+    files:
+      - internal/ownerview/tables.go
+      - internal/menubar/tables.go
+    tests:
+      - internal/menubar/tables_test.go
+      - internal/ownerview/tables_test.go
+      - internal/menubar/web_test.go
+      - internal/menubar/web/review-regressions.cjs
+  menubar-settings:
+    prefix: menubar
+    doc: docs/modules/menubar-settings.md
+    files:
+      - internal/menubar/kept.go
+    tests:
+      - internal/menubar/controller_poll_test.go
+      - internal/menubar/settings_test.go
+      - internal/menubar/web/settings-render.cjs
+      - internal/menubar/web/offline-actions.test.cjs
+      - internal/menubar/controller_test.go
+      - internal/menubar/machines_test.go
+      - internal/menubar/web_test.go
+      - internal/menubar/ownersync_test.go
+  menubar-first-start:
+    prefix: menubar
+    doc: docs/modules/menubar-first-start.md
+    files:
+      - internal/menubar/firststart.go
+      - internal/cli/firststart.go
+      - internal/menubar/appkit/grants_darwin.go
+    tests:
+      - internal/menubar/firststart_test.go
+      - internal/cli/firststart_test.go
+      - internal/cli/firstrun_test.go
+      - internal/menubar/instance_unix_test.go
+      - internal/menubar/appkit/island_level_darwin_test.go
+      - internal/menubar/appkit/grants_darwin_test.go
+      - internal/menubar/web/first-start-render.cjs
+  menubar-connections:
+    prefix: menubar
+    doc: docs/modules/menubar-connections.md
+    files:
+      - internal/menubar/connections.go
+    tests:
+      - internal/menubar/connections_test.go
+      - internal/menubar/web/review-regressions.cjs
+      - internal/menubar/controller_test.go
+      - internal/ownerview/presentation_test.go
+      - internal/menubar/presentation_fixture_test.go
+      - internal/menubar/web/workspace-tree.test.cjs
+  menubar-usage:
+    prefix: menubar
+    doc: docs/modules/menubar-usage.md
+    files:
+    tests:
+      - internal/menubar/tokens_test.go
+      - internal/menubar/tokens_fixture_test.go
+      - internal/usageview/view_test.go
+      - internal/menubar/web/tokens.test.cjs
+      - internal/menubar/web/offline-actions.test.cjs
+      - internal/menubar/settings_test.go
+  menubar-usage-refresh:
+    prefix: menubar
+    doc: docs/modules/menubar-usage-refresh.md
+    files:
+      - internal/menubar/tokens.go
+    tests:
+      - internal/menubar/tokens_test.go
+      - internal/menubar/settings_test.go
+      - internal/menubar/web/tokens.test.cjs
+  menubar-limits:
+    prefix: menubar
+    doc: docs/modules/menubar-limits.md
+    files:
+      - internal/menubar/limits.go
+    tests:
+      - internal/menubar/limits_test.go
+      - internal/menubar/presentation_fixture_test.go
+      - internal/menubar/web_test.go
+  menubar-delegated:
+    prefix: menubar
+    doc: docs/modules/menubar-delegated.md
+    files:
+    tests:
+      - internal/menubar/tokens_test.go
+      - internal/menubar/tokens_fixture_test.go
+      - internal/menubar/web/tokens.test.cjs
+  menubar-questions:
+    prefix: menubar
+    doc: docs/modules/menubar-questions.md
+    files:
+      - internal/menubar/questions.go
+    tests:
+      - internal/menubar/questions_test.go
+      - internal/cli/questions_test.go
+      - internal/menubar/web_test.go
+      - internal/menubar/settings_test.go
+      - internal/menubar/appkit/question_proof_darwin_test.go
+      - internal/menubar/web/questions-render.cjs
+      - internal/menubar/web/offline-actions.test.cjs
+  menubar-card:
+    prefix: menubar
+    doc: docs/modules/menubar-card.md
+    files:
+      - internal/ownerview/card.go
+    tests:
+      - internal/menubar/owner_waits_test.go
+      - internal/ownerview/card_test.go
+      - internal/menubar/motion_test.go
+      - internal/menubar/machines_test.go
+      - internal/menubar/taskpage_test.go
+      - internal/menubar/value_table_test.go
+      - internal/ownerview/home_test.go
+      - internal/menubar/swarm_fixture_test.go
+      - internal/menubar/appkit/card_svg_test.go
+      - internal/menubar/appkit/card_swift_test.go
+      - internal/menubar/appkit/card_svg_darwin_test.go
+      - internal/menubar/appkit/motion_more_darwin_test.go
+      - internal/menubar/web/swarm.test.cjs
+      - internal/menubar/web/home-render.cjs
+  menubar-themes:
+    prefix: menubar
+    doc: docs/modules/menubar-themes.md
+    files:
+      - internal/menubar/theme.go
+      - internal/menubar/theme_table.go
+    tests:
+      - internal/menubar/theme_test.go
+      - internal/menubar/theme_gen_test.go
+      - internal/menubar/appkit/card_svg_test.go
+      - internal/menubar/web_test.go
+      - internal/menubar/settings_test.go
+      - internal/menubar/web/themes-render.cjs
+      - internal/menubar/web/offline-actions.test.cjs
+  rc-themes:
+    prefix: rc
+    doc: docs/modules/rc-themes.md
+    files:
+    tests:
+      - internal/menubar/theme_test.go
+      - internal/menubar/theme_gen_test.go
+  menubar-look:
+    prefix: menubar
+    doc: docs/modules/menubar-look.md
+    files:
+    tests:
+      - internal/menubar/letters_test.go
+      - internal/menubar/appkit/sheet_darwin_test.go
+      - internal/menubar/web_test.go
+      - internal/menubar/web_approval_review_test.go
+      - internal/menubar/swarm_fixture_test.go
+      - internal/ownerview/home_test.go
+      - internal/menubar/machines_test.go
+      - internal/menubar/tokens_test.go
+      - internal/menubar/settings_test.go
+      - internal/menubar/ownersync_test.go
+      - internal/task/owner_settings_test.go
+      - internal/menubar/web/workspace-tree.test.cjs
+      - internal/menubar/web/review-regressions.cjs
+      - internal/menubar/web/tokens.test.cjs
+      - internal/menubar/web/my-macs.test.cjs
+  rc-motion:
+    prefix: rc
+    doc: docs/modules/rc-motion.md
+    files:
+    tests:
+      - internal/rc/motion_views_test.go
+  menubar-home-motion:
+    prefix: menubar
+    doc: docs/modules/menubar-home-motion.md
+    files:
+    tests:
+      - internal/ownerview/home_test.go
+      - internal/menubar/home_peer_cut_test.go
+      - internal/ownerview/presentation_test.go
+      - internal/menubar/tokens_test.go
+      - internal/menubar/web/render.cjs
+      - internal/menubar/web/home-render.cjs
+      - internal/menubar/web/workspace-tree.test.cjs
+  menubar-swarm:
+    prefix: menubar
+    doc: docs/modules/menubar-swarm.md
+    files:
+    tests:
+      - internal/menubar/swarm_home_test.go
+      - internal/ownerview/swarm_data_test.go
+      - internal/menubar/swarm_fixture_test.go
+      - internal/menubar/web/swarm.test.cjs
+      - internal/service/swarm_owner_fixture_test.go
+      - internal/menubar/web/offline-actions.test.cjs
+      - internal/menubar/settings_test.go
+      - internal/menubar/web_test.go
+      - internal/menubar/web/home-render.cjs
+  menubar-sync:
+    prefix: menubar
+    doc: docs/modules/menubar-sync.md
+    files:
+      - internal/menubar/ownersync.go
+    tests:
+      - internal/menubar/ownersync_test.go
+      - internal/menubar/web/my-macs.test.cjs
+      - internal/menubar/presentation_fixture_test.go
+      - internal/task/owner_settings_test.go
+  skills:
+    doc: docs/modules/skills.md
+    files:
+      - internal/harness/skills/install.go
+      - internal/harness/skills/lock.go
+      - integrations/skill/embed.go
+    tests:
+      - internal/cli/parts_test.go
+      - internal/harness/skills/install_test.go
+      - integrations/skill/embed_test.go
+  schedule:
+    doc: docs/modules/schedule.md
+    files:
+      - internal/schedule/schedule.go
+      - internal/schedule/cron.go
+      - internal/task/schedules.go
+      - internal/task/schedule_fires.go
+      - internal/task/schedule_controls.go
+    tests:
+      - internal/schedule/schedule_test.go
+      - internal/task/schedules_test.go
+      - internal/task/schema_test.go
+      - internal/service/schedules_test.go
+  schedule-runs:
+    prefix: schedule
+    doc: docs/modules/schedule-runs.md
+    tests:
+      - internal/task/table_messages_test.go
+      - internal/task/schedules_test.go
+      - internal/task/routines_test.go
+      - internal/task/schema_test.go
+      - internal/service/schedules_test.go
+      - internal/delivery/schedule_test.go
+  schedule-routines:
+    prefix: schedule
+    doc: docs/modules/schedule-routines.md
+    files:
+      - internal/task/routines.go
+    tests:
+      - internal/task/routines_test.go
+      - internal/task/schema_test.go
+      - internal/service/routines_test.go
+  service-schedules:
+    prefix: service
+    doc: docs/modules/service-schedules.md
+    files:
+      - internal/service/schedules.go
+      - internal/service/routines.go
+    tests:
+      - internal/service/schedules_test.go
+      - internal/service/routines_test.go
+      - internal/cli/schedules_test.go
+  cli-schedules:
+    prefix: cli
+    doc: docs/modules/cli-schedules.md
+    files:
+      - internal/cli/schedules.go
+    tests:
+      - internal/cli/schedules_test.go
+      - internal/cli/help_test.go
+  service-settings:
+    prefix: service
+    doc: docs/modules/service-settings.md
+    files:
+      - internal/service/settings.go
+      - internal/service/machineaddress.go
+      - internal/service/leaveout.go
+      - internal/task/leaveout.go
+    tests:
+      - internal/service/leaveout_test.go
+      - internal/executor/leaveout_test.go
+      - internal/rc/settings_test.go
+      - internal/local/typed_fed_test.go
+      - internal/local/hints_fed_test.go
+      - internal/cli/machine_test.go
+      - internal/service/machineaddress_test.go
+      - internal/service/settings_test.go
+      - internal/service/deliver_now_test.go
+      - internal/task/owner_settings_test.go
+      - internal/cli/cli_test.go
+      - internal/cli/leaveout_test.go
+      - internal/task/typed_test.go
+
+
+  task-plans:
+    prefix: task
+    doc: docs/modules/task-plans.md
+    files:
+      - internal/task/plans.go
+      - internal/plan/plan.go
+    tests:
+      - internal/task/plans_test.go
+      - internal/service/plans_test.go
+      - internal/host/plan_test.go
+      - internal/executor/plans_test.go
+  host-plans:
+    prefix: host
+    doc: docs/modules/host-plans.md
+    files:
+      - internal/host/plan.go
+    tests:
+      - internal/host/plan_test.go
+      - internal/executor/plans_test.go
+
+  menubar-forms:
+    prefix: menubar
+    doc: docs/modules/menubar-forms.md
+    files:
+    tests:
+      - internal/menubar/ownersync_test.go
+      - internal/menubar/controller_test.go
+      - internal/menubar/limits_test.go
+      - internal/ownerview/presentation_test.go
+      - internal/menubar/web_test.go
+      - internal/ownerview/tables_test.go
+      - internal/menubar/connections_test.go
+  rc-forms:
+    prefix: rc
+    doc: docs/modules/rc-forms.md
+    files:
+    tests:
+      - internal/service/plans_test.go
+      - internal/rc/rc_test.go
+      - internal/rc/tables_test.go
+
+  rc-usage:
+    prefix: rc
+    doc: docs/modules/rc-usage.md
+    files:
+    tests:
+      - internal/rc/usage_test.go
+      - internal/rc/usage_fixture_test.go
+      - internal/local/usage_phone_fed_test.go
+
+  rc-usage-route:
+    prefix: rc
+    doc: docs/modules/rc-usage-route.md
+    files:
+      - internal/rc/usage.go
+    tests:
+      - internal/rc/usage_test.go
+      - internal/rc/usage_fixture_test.go
+      - internal/local/usage_phone_fed_test.go
+  rc-limits:
+    prefix: rc
+    doc: docs/modules/rc-limits.md
+    files:
+      - internal/rc/limits.go
+    tests:
+      - internal/rc/limits_test.go
+
+  rc-usage-delegated:
+    prefix: rc
+    doc: docs/modules/rc-usage-delegated.md
+    files:
+    tests:
+      - internal/rc/usage_fixture_test.go
+
+  rc-activity:
+    prefix: rc
+    doc: docs/modules/rc-activity.md
+    files:
+    tests:
+      - internal/push/activity_test.go
+      - internal/rc/push_activity_test.go
+      - internal/menubar/appkit/bond_swift_test.go
+
+  rc-activity-start:
+    prefix: rc
+    doc: docs/modules/rc-activity-start.md
+    tests:
+  rc-push:
+    prefix: rc
+    doc: docs/modules/rc-push.md
+    files:
+    tests:
+      - internal/rc/view_test.go
+      - internal/push/fixture_test.go
+      - internal/rc/push_test.go
+
+  rc-push-registration:
+    prefix: rc
+    doc: docs/modules/rc-push-registration.md
+    tests:
+  rc-push-tap:
+    prefix: rc
+    doc: docs/modules/rc-push-tap.md
+    files:
+    tests:
+
+  rc-composer:
+    prefix: rc
+    doc: docs/modules/rc-composer.md
+    files:
+    tests:
+      - internal/service/inputs_test.go
+      - internal/harness/codex/client_test.go
+      - internal/harness/claude/plugin_test.go
+
+  rc-files:
+    prefix: rc
+    doc: docs/modules/rc-files.md
+    tests:
+      - internal/rc/files_test.go
+
+  rc-conversation-scroll:
+    prefix: rc
+    doc: docs/modules/rc-conversation-scroll.md
+    files:
+    tests:
+  roster-nicknames:
+    prefix: roster
+    doc: docs/modules/roster-nicknames.md
+    files:
+      - internal/task/nicknames.go
+    tests:
+      - internal/task/nicknames_test.go
+      - internal/service/nicknames_test.go
+      - internal/delivery/peers_test.go
+      - internal/delivery/schedule_test.go
+      - internal/ownerview/presentation_test.go
+      - internal/service/sessions_test.go
+      - internal/table/seats_test.go
+      - internal/service/agents_test.go
+      - internal/service/status_test.go
+      - internal/cli/watch_test.go
+      - internal/mcp/originator_test.go
+      - internal/executor/driver_test.go
+      - internal/local/messages_fed_test.go
+      - internal/mcp/executor_name_test.go
+  roster-placement:
+    prefix: roster
+    doc: docs/modules/roster-placement.md
+    files:
+    tests:
+      - internal/service/status_test.go
+      - internal/menubar/web_test.go
+  menubar-home:
+    prefix: menubar
+    doc: docs/modules/menubar-home.md
+    files:
+      - internal/ownerview/home.go
+      - internal/ownerview/ownerviewtest/ownerviewtest.go
+    tests:
+      - internal/menubar/counted_test.go
+      - internal/ownerview/home_test.go
+      - internal/menubar/web_test.go
+      - internal/ownerview/home_rounds_test.go
+      - internal/menubar/home_fixture_test.go
+      - internal/menubar/web_approval_review_test.go
+      - internal/menubar/owner_waits_test.go
+      - internal/ownerview/presentation_test.go
+      - internal/menubar/controller_test.go
+      - internal/menubar/controller_poll_test.go
+      - internal/menubar/machines_test.go
+      - internal/ownerview/workspace_tree_test.go
+      - internal/menubar/web/home-render.cjs
+      - internal/menubar/web/workspace-tree.test.cjs
+      - internal/menubar/web/review-regressions.cjs
+  rc-home:
+    prefix: rc
+    doc: docs/modules/rc-home.md
+    files:
+    tests:
+      - internal/rc/channel_test.go
+      - internal/rc/home_stream_test.go
+  rc-home-rows:
+    prefix: rc
+    doc: docs/modules/rc-home-rows.md
+    files:
+    tests:
+      - internal/rc/reply_test.go
+      - internal/rc/connections_test.go
+      - internal/service/reply_test.go
+  rc-task-page:
+    prefix: rc
+    doc: docs/modules/rc-task-page.md
+    files:
+    tests:
+      - internal/rc/channel_test.go
+  menubar-lists:
+    prefix: menubar
+    doc: docs/modules/menubar-lists.md
+    files:
+    tests:
+      - internal/ownerview/presentation_test.go
+      - internal/menubar/web_test.go
+      - internal/menubar/controller_test.go
+      - internal/menubar/web/render.cjs
+      - internal/menubar/web/quiet-render.cjs
+      - internal/menubar/web/workspace-tree.test.cjs
+      - internal/menubar/web/review-regressions.cjs
+      - internal/service/plans_test.go
+      - internal/menubar/machines_test.go
+      - internal/service/linkretry_test.go
+  push:
+    doc: docs/modules/push.md
+    files:
+      - internal/attention/attention.go
+      - internal/push/payload.go
+      - internal/push/worker.go
+    tests:
+      - internal/service/push_test.go
+      - internal/push/key_test.go
+      - internal/push/sender_test.go
+      - internal/push/payload_test.go
+      - internal/push/worker_test.go
+      - internal/push/fixture_test.go
+      - internal/rc/push_test.go
+      - internal/task/pushes_test.go
+      - internal/task/push_seq_test.go
+      - internal/push/activity_test.go
+  push-apns:
+    prefix: push
+    doc: docs/modules/push-apns.md
+    files:
+      - internal/push/key.go
+      - internal/push/sender.go
+      - internal/redact/secret.go
+    tests:
+      - internal/push/key_test.go
+      - internal/push/sender_test.go
+      - internal/push/worker_test.go
+  push-activity:
+    prefix: push
+    doc: docs/modules/push-activity.md
+    files:
+      - internal/push/activity.go
+      - internal/push/activity_worker.go
+      - internal/service/push_activity.go
+    tests:
+      - internal/push/activity_test.go
+      - internal/rc/push_activity_test.go
+      - internal/task/push_activity_test.go
+      - internal/service/push_activity_test.go
+  push-limits:
+    prefix: push
+    doc: docs/modules/push-limits.md
+    files:
+    tests:
+      - internal/push/limit_test.go
+      - internal/push/worker_test.go
+      - internal/push/fixture_test.go
+  push-calls:
+    prefix: push
+    doc: docs/modules/push-calls.md
+    files:
+      - internal/service/push.go
+    tests:
+      - internal/rc/push_test.go
+      - internal/rc/push_seq_test.go
+      - internal/task/push_seq_test.go
+      - internal/service/push_test.go
+      - internal/service/push_activity_test.go
+  task-push:
+    prefix: task
+    doc: docs/modules/task-push.md
+    files:
+      - internal/task/pushes.go
+      - internal/task/push_activity.go
+    tests:
+      - internal/task/schema_test.go
+      - internal/task/pushes_test.go
+      - internal/task/push_seq_test.go
+      - internal/task/push_activity_test.go
+      - internal/service/push_activity_test.go
+      - internal/push/activity_test.go
+      - internal/task/usage_delegation_test.go
+  cli-push:
+    prefix: cli
+    doc: docs/modules/cli-push.md
+    files:
+    tests:
+      - internal/cli/push_test.go
+      - internal/push/worker_test.go
+
+  price:
+    doc: docs/modules/price.md
+    files:
+      - internal/price/table.go
+      - internal/price/amount.go
+      - internal/price/refresh.go
+    tests:
+      - internal/price/price_test.go
+      - internal/price/cache_freshness_test.go
+      - internal/price/refresh_now_test.go
+      - internal/price/refresh_early_test.go
+      - internal/cli/price_test.go
+      - internal/service/usage_price_test.go
+      - internal/local/usage_price_test.go
+      - internal/cli/usage_price_test.go
+      - internal/harness/antigravity/plugin_test.go
+  usage-price:
+    prefix: usage
+    doc: docs/modules/usage-price.md
+    files:
+      - internal/service/usage_price.go
+    tests:
+      - internal/service/usage_price_test.go
+      - internal/mcp/usage_test.go
+      - internal/usageview/view_test.go
+  swarm:
+    doc: docs/modules/swarm.md
+    files:
+      - internal/task/swarm.go
+      - internal/service/swarm.go
+    tests:
+      - internal/task/swarm_test.go
+      - internal/service/swarm_test.go
+      - internal/cli/swarm_test.go
+      - internal/local/swarm_test.go
+  swarm-members:
+    prefix: swarm
+    doc: docs/modules/swarm-members.md
+    files:
+      - internal/task/swarm_members.go
+    tests:
+      - internal/task/swarm_members_test.go
+      - internal/executor/swarm_framing_test.go
+      - internal/service/swarm_test.go
+      - internal/host/swarm_test.go
+  swarm-views:
+    prefix: swarm
+    doc: docs/modules/swarm-views.md
+    files:
+      - internal/task/swarm_views.go
+      - internal/task/swarm_requests.go
+      - internal/service/swarm_status.go
+    tests:
+      - internal/menubar/owner_waits_test.go
+      - internal/service/swarm_status_test.go
+      - internal/service/swarm_waits_test.go
+      - internal/rc/swarm_fit_test.go
+      - internal/task/swarm_views_test.go
+      - internal/ownerview/swarm_data_test.go
+  swarm-end:
+    prefix: swarm
+    doc: docs/modules/swarm-end.md
+    files:
+      - internal/task/swarm_end.go
+    tests:
+      - internal/task/swarm_end_test.go
+      - internal/service/swarm_test.go
+      - internal/local/swarm_test.go
+      - internal/mcp/swarm_test.go
+      - internal/executor/swarm_framing_test.go
+      - internal/cli/cli_test.go

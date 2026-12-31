@@ -1,0 +1,24 @@
+{
+  "adapter": "@agentclientprotocol/codex-acp@2.2.2 (seed)",
+  "harness": "codex-cli 0.160.1 (seed)",
+  "defaultModel": "gpt-6.1-sol",
+  "models": [
+    {"id": "gpt-6.1-sol", "name": "6.1 Sol", "description": "The latest general model, for coding and everyday work.", "efforts": ["low", "medium", "high", "xhigh", "max", "ultra"]},
+    {"id": "gpt-6-astra", "name": "6 Astra", "description": "The most capable model, for the most demanding work.", "efforts": ["low", "medium", "high", "xhigh", "max", "ultra"]},
+    {"id": "gpt-6-sol", "name": "6 Sol", "description": "The previous general model.", "efforts": ["low", "medium", "high", "xhigh", "max", "ultra"]},
+    {"id": "gpt-6-luna", "name": "6 Luna", "description": "A fast, low-cost model for easier tasks.", "efforts": ["low", "medium", "high", "xhigh", "max"]},
+    {"id": "gpt-5.6-sol", "name": "5.6 Sol", "description": "An older general model.", "efforts": ["low", "medium", "high", "xhigh", "max", "ultra"]},
+    {"id": "gpt-5.6-terra", "name": "5.6 Terra", "description": "An older balanced model, for simple work.", "efforts": ["low", "medium", "high", "xhigh", "max", "ultra"]},
+    {"id": "gpt-5.6-luna", "name": "5.6 Luna", "description": "An older fast model.", "efforts": ["low", "medium", "high", "xhigh", "max"]},
+    {"id": "gpt-5.5", "name": "5.5", "description": "A legacy coding model.", "efforts": ["low", "medium", "high", "xhigh"]}
+  ],
+  "defaultMode": "agent",
+  "cuejackDefaultMode": "agent-full-access",
+  "limitedDefaultMode": "agent",
+  "modes": [
+    {"id": "read-only", "name": "Read-only", "description": "Asks before it edits files or uses the network."},
+    {"id": "workspace-write", "name": "Workspace access", "description": "Edits files in the workspace. Asks before it writes outside the workspace or uses the network."},
+    {"id": "agent", "name": "Auto review", "description": "Asks only for actions that it finds possibly unsafe."},
+    {"id": "agent-full-access", "name": "Full access", "description": "Uses the network and every file on the computer. No approval request comes to you.", "highPermission": true}
+  ]
+}

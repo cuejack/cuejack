@@ -1,0 +1,4 @@
+{
+  "description": "Cuejack originator driver: session registration, notice digests and tool-call binding",
+  "modules": ["./register.js"]
+}

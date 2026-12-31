@@ -1,0 +1,27 @@
+{
+  "conversation_id": "",
+  "status": "SUCCESS",
+  "response": "synthetic text, not read",
+  "duration_seconds": 1,
+  "num_turns": 0,
+  "usage": {"input_tokens": 0, "output_tokens": 0, "thinking_tokens": 0, "cache_read_tokens": 0, "total_tokens": 0},
+  "command": {
+    "name": "usage",
+    "data": {
+      "description": "Group, bucket ids, bucket names and windows as agy 1.5.12 gave them on 2026-11-19; fractions and resets synthetic",
+      "groups": [
+        {"name": "Gemini Models", "description": "synthetic", "buckets": [
+          {"id": "gemini-weekly", "name": "Weekly Limit Remaining", "description": "synthetic", "window": "weekly", "remaining_fraction": 0.99, "reset_time": "2099-01-07T00:00:00Z"},
+          {"id": "gemini-5h", "name": "Five Hour Limit Remaining", "description": "synthetic", "window": "5h", "remaining_fraction": 1, "reset_time": "2099-01-01T05:00:00Z"}
+        ]},
+        {"name": "Claude and GPT models", "description": "synthetic", "buckets": [
+          {"id": "3p-weekly", "name": "Weekly Limit Remaining", "description": "synthetic", "window": "weekly", "remaining_fraction": 1, "reset_time": "2099-01-07T00:00:00Z"},
+          {"id": "3p-5h", "name": "Five Hour Limit Remaining", "description": "synthetic", "window": "5h", "remaining_fraction": 1, "reset_time": "2099-01-01T05:00:00Z"}
+        ]},
+        {"name": "Gemini 4 Argon", "description": "synthetic", "buckets": [
+          {"id": "gemini-argon-wtu-weekly", "name": "Gemini 4 Argon Weekly Limit", "description": "synthetic", "window": "weekly", "remaining_fraction": 1, "reset_time": "2099-01-07T00:00:00Z"}
+        ]}
+      ]
+    }
+  }
+}

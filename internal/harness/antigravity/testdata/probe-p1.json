@@ -1,0 +1,131 @@
+{
+  "about": "A probe of agy 1.5.12 (2026-11-19), in the form of seedtest's probe record: the mode list of a new session and each model's efforts after session/set_config_option. Ids only; no names or descriptions were recorded.",
+  "ranAt": "2026-11-19",
+  "adapters": [
+    {
+      "adapter": "antigravity",
+      "bare": false,
+      "session": {
+        "options": {
+          "mode": {
+            "values": [
+              {
+                "value": "default"
+              },
+              {
+                "value": "accept-edits"
+              },
+              {
+                "value": "auto"
+              },
+              {
+                "value": "plan"
+              }
+            ]
+          }
+        }
+      },
+      "perModel": {
+        "gemini-4-neon": {
+          "effort": {
+            "values": [
+              {
+                "value": "low"
+              },
+              {
+                "value": "medium"
+              },
+              {
+                "value": "high"
+              },
+              {
+                "value": "xhigh"
+              }
+            ]
+          }
+        },
+        "gemini-4-argon": {
+          "effort": {
+            "values": [
+              {
+                "value": "low"
+              },
+              {
+                "value": "medium"
+              },
+              {
+                "value": "high"
+              }
+            ]
+          }
+        },
+        "gemini-4-hydrogen": {
+          "effort": {
+            "values": [
+              {
+                "value": "low"
+              },
+              {
+                "value": "medium"
+              },
+              {
+                "value": "high"
+              },
+              {
+                "value": "xhigh"
+              }
+            ]
+          }
+        },
+        "gemini-pro-orchestrator-neon": {},
+        "gemini-pro-orchestrator-g1-pro": {},
+        "gemini-3.8-flash": {
+          "effort": {
+            "values": [
+              {
+                "value": "low"
+              },
+              {
+                "value": "medium"
+              },
+              {
+                "value": "high"
+              }
+            ]
+          }
+        },
+        "claude-opus-5-5": {
+          "effort": {
+            "values": [
+              {
+                "value": "low"
+              },
+              {
+                "value": "medium"
+              },
+              {
+                "value": "high"
+              }
+            ]
+          }
+        },
+        "claude-sonnet-5-5": {
+          "effort": {
+            "values": [
+              {
+                "value": "low"
+              },
+              {
+                "value": "medium"
+              },
+              {
+                "value": "high"
+              }
+            ]
+          }
+        },
+        "gpt-oss-120b-medium": {}
+      }
+    }
+  ]
+}

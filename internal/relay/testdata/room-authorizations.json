@@ -1,0 +1,5 @@
+{
+  "comment": "Authorization headers of a host's room request (relay.R61) that devrelay (Go) and the Cloudflare relay must both refuse with 401. {secret} is the room's secret, {other} another secret; null is no header.",
+  "refused": [null, "{secret}", "bearer {secret}", "Basic {secret}", "Bearer", "Bearer {other}", "Bearer {secret}=", "Bearer x{secret}", "BearerBearer {secret}"],
+  "admitted": "Bearer {secret}"
+}

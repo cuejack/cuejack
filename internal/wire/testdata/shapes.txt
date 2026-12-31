@@ -1,0 +1,1259 @@
+version 14
+root federation.Ack
+federation.Ack through: int64
+root federation.Acked
+federation.Acked acked: int64
+root federation.Code
+federation.Code m: string
+federation.Code n: string
+federation.Code u: string
+federation.Code o: string
+federation.Code k: string
+federation.Code s: string
+federation.Code r: []string
+federation.Code v: bool
+root federation.Control
+federation.Control key: string
+federation.Control kind: string
+federation.Control taskId: string
+federation.Control attemptId: string
+federation.Control generation: int64
+federation.Control close: bool omitempty
+federation.Control reason: string omitempty
+federation.Control text: string omitempty
+federation.Control whenBusy: string omitempty
+federation.Control origin: *federation.Origin omitempty
+federation.Control.origin risky: string
+federation.Control.origin allMacs: bool
+federation.Control.origin revision: int64 omitempty
+federation.Control files: []federation.FileRef omitempty
+federation.Control.files name: string
+federation.Control.files sha256: string
+federation.Control.files size: int64
+root federation.Delegate
+federation.Delegate key: string
+federation.Delegate to: string omitempty
+federation.Delegate from: string omitempty
+federation.Delegate fromName: string omitempty
+federation.Delegate profile: string omitempty
+federation.Delegate provider: string omitempty
+federation.Delegate model: string omitempty
+federation.Delegate effort: string omitempty
+federation.Delegate mode: string omitempty
+federation.Delegate speed: string omitempty
+federation.Delegate cwd: string
+federation.Delegate brief: string
+federation.Delegate title: string omitempty
+federation.Delegate name: string omitempty
+federation.Delegate worktree: *bool omitempty
+federation.Delegate base: string omitempty
+federation.Delegate origin: *federation.Origin omitempty
+federation.Delegate files: []federation.FileRef omitempty
+root federation.FileHeld
+federation.FileHeld sha256: string
+federation.FileHeld offset: int64
+federation.FileHeld complete: bool
+root federation.FileRef
+root federation.FilesHave
+federation.FilesHave files: []federation.FileRef
+root federation.FilesHeld
+federation.FilesHeld files: []federation.FileHeld
+root federation.Health
+federation.Health api: string
+federation.Health machineId: string
+federation.Health epoch: string
+federation.Health runtimeId: string
+federation.Health restored: bool
+federation.Health ownerRevision: int64 omitempty
+federation.Health routes: []string omitempty
+federation.Health hints: map[string][]string omitempty
+root federation.Notice
+federation.Notice sequence: int64
+federation.Notice id: string
+federation.Notice kind: string
+federation.Notice taskId: string
+federation.Notice messageId: string omitempty
+federation.Notice key: string
+federation.Notice attemptId: string omitempty
+federation.Notice approvalId: string omitempty
+federation.Notice questionId: string omitempty
+federation.Notice detail: string omitempty
+federation.Notice createdAt: string
+federation.Notice report: jsontext.Value omitempty
+federation.Notice files: []federation.NoticeFile omitempty
+federation.Notice.files name: string
+federation.Notice.files sha256: string
+federation.Notice.files size: int64
+federation.Notice.files media: string
+federation.Notice.files ended: string omitempty
+root federation.NoticeFile
+root federation.NoticePage
+federation.NoticePage epoch: string
+federation.NoticePage notices: []federation.Notice
+federation.NoticePage tasks: []federation.Task
+federation.NoticePage.tasks taskId: string
+federation.NoticePage.tasks contextId: string
+federation.NoticePage.tasks version: int64
+federation.NoticePage.tasks detail: jsontext.Value
+federation.NoticePage acked: int64
+federation.NoticePage last: int64
+root federation.Origin
+root federation.OwnerDocument
+federation.OwnerDocument revision: int64
+federation.OwnerDocument unchanged: bool omitempty
+federation.OwnerDocument entries: []federation.OwnerEntry omitempty
+federation.OwnerDocument.entries key: string
+federation.OwnerDocument.entries value: jsontext.Value omitempty
+federation.OwnerDocument.entries wall: int64
+federation.OwnerDocument.entries count: int64
+federation.OwnerDocument.entries machine: string
+root federation.OwnerEntry
+root federation.PairAnswer
+federation.PairAnswer grantId: string omitempty
+federation.PairAnswer machineId: string omitempty
+federation.PairAnswer epoch: string omitempty
+federation.PairAnswer scopes: federation.Scopes
+federation.PairAnswer.scopes projects: []string
+federation.PairAnswer.scopes view: bool
+federation.PairAnswer reason: string omitempty
+root federation.PairBack
+federation.PairBack code: string
+root federation.PairRequest
+federation.PairRequest secret: string
+federation.PairRequest pairingId: string
+federation.PairRequest machineId: string
+federation.PairRequest fingerprint: string
+root federation.Providers
+federation.Providers list: jsontext.Value
+federation.Providers projects: []string
+federation.Providers origins: bool omitempty
+root federation.Pull
+federation.Pull after: int64
+federation.Pull waitSeconds: int
+root federation.Readings
+federation.Readings shape: int
+federation.Readings answer: jsontext.Value
+root federation.Receipt
+federation.Receipt key: string
+federation.Receipt epoch: string
+federation.Receipt outcome: string
+federation.Receipt reason: string omitempty
+federation.Receipt task: *federation.Task omitempty
+federation.Receipt note: string omitempty
+federation.Receipt message: jsontext.Value omitempty
+federation.Receipt closed: bool omitempty
+federation.Receipt sent: *federation.Sent omitempty
+federation.Receipt.sent messageId: string
+federation.Receipt.sent thread: string
+federation.Receipt.sent to: string
+federation.Receipt.sent toName: string omitempty
+federation.Receipt.sent hop: int64
+federation.Receipt.sent state: string
+federation.Receipt.sent delivery: string
+federation.Receipt.sent mode: string
+root federation.Refusal
+federation.Refusal code: string
+federation.Refusal message: string omitempty
+root federation.Scopes
+root federation.Send
+federation.Send key: string
+federation.Send messageId: string
+federation.Send thread: string
+federation.Send to: string
+federation.Send replyTo: string omitempty
+federation.Send text: string
+federation.Send delivery: string
+federation.Send from: string
+federation.Send fromName: string omitempty
+federation.Send queuedAt: string omitempty
+federation.Send files: []federation.FileRef omitempty
+root federation.Sent
+root federation.Task
+root federation.Tasks
+federation.Tasks epoch: string
+federation.Tasks tasks: []federation.Task
+federation.Tasks missing: []string
+federation.Tasks later: []string omitempty
+root federation.Usage
+federation.Usage shape: int
+federation.Usage answer: jsontext.Value
+root federation.UsageQuery
+federation.UsageQuery Prices: bool
+federation.UsageQuery Since: string
+federation.UsageQuery Until: string
+federation.UsageQuery By: string
+federation.UsageQuery Limit: int
+federation.UsageQuery Zone: string
+federation.UsageQuery Days: *federation.UsageSpan
+federation.UsageQuery.Days Since: string
+federation.UsageQuery.Days Until: string
+federation.UsageQuery Delegation: bool
+root federation.UsageSpan
+root federation.View
+federation.View runtimeId: string
+federation.View revision: string
+federation.View status: jsontext.Value
+root limitsview.View
+limitsview.View seq: int64
+limitsview.View asOf: string
+limitsview.View soon: *limitsview.Soon omitempty
+limitsview.View.soon kind: string
+limitsview.View.soon provider: string
+limitsview.View.soon account: string
+limitsview.View.soon machine: string
+limitsview.View.soon window: string omitempty
+limitsview.View.soon at: string omitempty
+limitsview.View.soon seenAt: string omitempty
+limitsview.View.soon until: string omitempty
+limitsview.View.soon observedAt: string omitempty
+limitsview.View accounts: []limitsview.Account
+limitsview.View.accounts provider: string
+limitsview.View.accounts name: string
+limitsview.View.accounts account: string
+limitsview.View.accounts machine: limitsview.Machine
+limitsview.View.accounts.machine id: string
+limitsview.View.accounts.machine name: string
+limitsview.View.accounts source: string omitempty
+limitsview.View.accounts plan: string omitempty
+limitsview.View.accounts observedAt: string omitempty
+limitsview.View.accounts staleAt: string omitempty
+limitsview.View.accounts freshness: limitsview.Freshness omitempty
+limitsview.View.accounts aged: limitsview.Freshness omitempty
+limitsview.View.accounts windows: []limitsview.Window
+limitsview.View.accounts.windows id: string
+limitsview.View.accounts.windows label: string
+limitsview.View.accounts.windows group: string omitempty
+limitsview.View.accounts.windows name: string
+limitsview.View.accounts.windows minutes: int omitempty
+limitsview.View.accounts.windows percent: int
+limitsview.View.accounts.windows text: string
+limitsview.View.accounts.windows fill: int
+limitsview.View.accounts.windows hot: bool
+limitsview.View.accounts.windows reset: bool
+limitsview.View.accounts.windows notStarted: bool omitempty
+limitsview.View.accounts.windows resetsAt: string omitempty
+limitsview.View.accounts.windows startsAt: string omitempty
+limitsview.View.accounts.windows project: *limitsview.Projection omitempty
+limitsview.View.accounts.windows.project to: int
+limitsview.View.accounts.windows.project full: bool
+limitsview.View.accounts.windows.project fullAt: string omitempty
+limitsview.View.accounts windowsCut: int omitempty
+limitsview.View.accounts windowsUnread: int omitempty
+limitsview.View.accounts reached: []limitsview.Reached
+limitsview.View.accounts.reached model: string omitempty
+limitsview.View.accounts.reached name: string omitempty
+limitsview.View.accounts.reached window: string omitempty
+limitsview.View.accounts.reached resetsAt: string omitempty
+limitsview.View.accounts.reached seenAt: string
+limitsview.View.accounts.reached until: string omitempty
+limitsview.View.accounts.reached machine: limitsview.Machine
+limitsview.View.accounts reachedCut: int omitempty
+limitsview.View cut: int
+limitsview.View cutLine: string omitempty
+limitsview.View machines: []usageview.Machine
+limitsview.View.machines id: string
+limitsview.View.machines name: string omitempty
+limitsview.View.machines state: string
+limitsview.View.machines reason: string omitempty
+limitsview.View away: []usageview.Absent omitempty
+limitsview.View.away name: string
+limitsview.View.away line: string
+limitsview.View.away reason: string omitempty
+root rc.View
+rc.View epoch: string
+rc.View revision: string
+rc.View generatedAt: string
+rc.View device: string
+rc.View deviceId: string
+rc.View agentCount: string
+rc.View attention: service.StatusAttention
+rc.View.attention approvals: int
+rc.View.attention questions: int
+rc.View.attention noReport: int
+rc.View.attention uncertain: int
+rc.View.attention delivered: int
+rc.View.attention prompts: int
+rc.View approvals: []service.StatusApproval
+rc.View.approvals approvalId: string
+rc.View.approvals taskId: string
+rc.View.approvals agent: string omitempty
+rc.View.approvals tool: string omitempty
+rc.View.approvals summary: string
+rc.View.approvals detail: string omitempty
+rc.View.approvals escalated: bool omitempty
+rc.View.approvals ownerOnly: bool omitempty
+rc.View.approvals agentAnswers: bool omitempty
+rc.View.approvals caller: string omitempty
+rc.View.approvals options: []service.StatusOption
+rc.View.approvals.options optionId: string
+rc.View.approvals.options name: string omitempty
+rc.View.approvals.options kind: string omitempty
+rc.View.approvals createdAt: string
+rc.View questions: []service.StatusQuestion
+rc.View.questions questionId: string
+rc.View.questions taskId: string
+rc.View.questions agent: string omitempty
+rc.View.questions mode: string
+rc.View.questions summary: string
+rc.View.questions url: string omitempty
+rc.View.questions escalated: bool omitempty
+rc.View.questions createdAt: string
+rc.View needs: []rc.ViewNeed
+rc.View.needs kind: string
+rc.View.needs id: string
+rc.View.needs handle: string omitempty
+rc.View.needs face: string
+rc.View devices: []service.StatusDevice
+rc.View.devices id: string
+rc.View.devices name: string
+rc.View.devices pairedAt: string
+rc.View notCovered: []string
+rc.View notShown: *service.StatusNotShown omitempty
+rc.View.notShown tasks: map[string]int omitempty
+rc.View.notShown agents: int omitempty
+rc.View.notShown workspaces: int omitempty
+rc.View.notShown swarms: int omitempty
+rc.View complete: bool omitempty
+rc.View repositories: []ownerview.RepositoryPresentation
+rc.View.repositories name: string
+rc.View.repositories path: string
+rc.View.repositories workspaces: []ownerview.WorkspacePresentation
+rc.View.repositories.workspaces kind: string
+rc.View.repositories.workspaces lobby: bool omitempty
+rc.View.repositories.workspaces workspaceId: string omitempty
+rc.View.repositories.workspaces name: string omitempty
+rc.View.repositories.workspaces title: string omitempty
+rc.View.repositories.workspaces seq: int64 omitempty
+rc.View.repositories.workspaces path: string
+rc.View.repositories.workspaces branch: string omitempty
+rc.View.repositories.workspaces state: string omitempty
+rc.View.repositories.workspaces detail: string omitempty
+rc.View.repositories.workspaces usedBy: []string omitempty
+rc.View.repositories.workspaces missing: bool omitempty
+rc.View.repositories.workspaces inMain: string omitempty
+rc.View.repositories.workspaces agents: []service.StatusAgent
+rc.View.repositories.workspaces.agents inputTimings: []string omitempty
+rc.View.repositories.workspaces.agents inputFiles: bool omitempty
+rc.View.repositories.workspaces.agents handle: string
+rc.View.repositories.workspaces.agents name: string
+rc.View.repositories.workspaces.agents nameSource: string omitempty
+rc.View.repositories.workspaces.agents taskTitled: bool omitempty
+rc.View.repositories.workspaces.agents autoName: string omitempty
+rc.View.repositories.workspaces.agents kind: string
+rc.View.repositories.workspaces.agents harness: string omitempty
+rc.View.repositories.workspaces.agents surface: string omitempty
+rc.View.repositories.workspaces.agents cwd: string omitempty
+rc.View.repositories.workspaces.agents directoryLabel: string omitempty
+rc.View.repositories.workspaces.agents launcher: string omitempty
+rc.View.repositories.workspaces.agents status: string
+rc.View.repositories.workspaces.agents holding: bool omitempty
+rc.View.repositories.workspaces.agents dormant: bool omitempty
+rc.View.repositories.workspaces.agents background: bool omitempty
+rc.View.repositories.workspaces.agents asleep: bool omitempty
+rc.View.repositories.workspaces.agents awake: *host.AwakeReason omitempty
+rc.View.repositories.workspaces.agents.awake kind: string
+rc.View.repositories.workspaces.agents.awake count: int omitempty
+rc.View.repositories.workspaces.agents unbound: bool omitempty
+rc.View.repositories.workspaces.agents why: string omitempty
+rc.View.repositories.workspaces.agents lastActive: string omitempty
+rc.View.repositories.workspaces.agents lastSeen: string omitempty
+rc.View.repositories.workspaces.agents step: string omitempty
+rc.View.repositories.workspaces.agents contextId: string omitempty
+rc.View.repositories.workspaces.agents profile: string omitempty
+rc.View.repositories.workspaces.agents provider: string omitempty
+rc.View.repositories.workspaces.agents model: string omitempty
+rc.View.repositories.workspaces.agents effort: string omitempty
+rc.View.repositories.workspaces.agents mode: string omitempty
+rc.View.repositories.workspaces.agents highPermission: bool omitempty
+rc.View.repositories.workspaces.agents closed: bool omitempty
+rc.View.repositories.workspaces.agents originator: string omitempty
+rc.View.repositories.workspaces.agents mcp: *service.StatusMCP omitempty
+rc.View.repositories.workspaces.agents.mcp era: string
+rc.View.repositories.workspaces.agents.mcp protocol: string omitempty
+rc.View.repositories.workspaces.agents.mcp client: string omitempty
+rc.View.repositories.workspaces.agents tasks: []service.StatusTask
+rc.View.repositories.workspaces.agents.tasks plan: *plan.Summary omitempty
+rc.View.repositories.workspaces.agents.tasks.plan current: string omitempty
+rc.View.repositories.workspaces.agents.tasks.plan total: int
+rc.View.repositories.workspaces.agents.tasks.plan completed: int
+rc.View.repositories.workspaces.agents.tasks.plan inProgress: int
+rc.View.repositories.workspaces.agents.tasks.plan omitted: int
+rc.View.repositories.workspaces.agents.tasks.plan textCut: int
+rc.View.repositories.workspaces.agents.tasks.plan revision: int64
+rc.View.repositories.workspaces.agents.tasks.plan statuses: []string
+rc.View.repositories.workspaces.agents.tasks.plan unavailable: bool omitempty
+rc.View.repositories.workspaces.agents.tasks taskId: string
+rc.View.repositories.workspaces.agents.tasks state: string
+rc.View.repositories.workspaces.agents.tasks reason: string omitempty
+rc.View.repositories.workspaces.agents.tasks accepted: bool omitempty
+rc.View.repositories.workspaces.agents.tasks title: string
+rc.View.repositories.workspaces.agents.tasks createdAt: string
+rc.View.repositories.workspaces.agents.tasks updatedAt: string
+rc.View.repositories.workspaces.agents.tasks activity: *service.StatusLine omitempty
+rc.View.repositories.workspaces.agents.tasks.activity at: string omitempty
+rc.View.repositories.workspaces.agents.tasks.activity text: string
+rc.View.repositories.workspaces.agents.tasks waiting: string omitempty
+rc.View.repositories.workspaces.agents.tasks background: *service.Background omitempty
+rc.View.repositories.workspaces.agents.tasks.background since: string
+rc.View.repositories.workspaces.agents.tasks.background runningSince: string omitempty
+rc.View.repositories.workspaces.agents.tasks.background wakes: []service.Wake
+rc.View.repositories.workspaces.agents.tasks.background.wakes kind: string
+rc.View.repositories.workspaces.agents.tasks.background.wakes label: string omitempty
+rc.View.repositories.workspaces.agents.tasks.background.wakes since: string
+rc.View.repositories.workspaces.agents.tasks.background.wakes due: string omitempty
+rc.View.repositories.workspaces.agents.tasks.background.wakes ended: bool omitempty
+rc.View.repositories.workspaces.agents.tasks.background omitted: int omitempty
+rc.View.repositories.workspaces.agents.tasks askedAt: string omitempty
+rc.View.repositories.workspaces.agents.tasks turn: string omitempty
+rc.View.repositories.workspaces.agents.tasks sends: int omitempty
+rc.View.repositories.workspaces.agents.tasks verdict: string omitempty
+rc.View.repositories.workspaces.agents.tasks wait: string omitempty
+rc.View.repositories.workspaces.agents.tasks waitKind: string omitempty
+rc.View.repositories.workspaces.agents.tasks waitOn: string omitempty
+rc.View.repositories.workspaces.agents.tasks queued: int omitempty
+rc.View.repositories.workspaces.agents.tasks unresolved: bool omitempty
+rc.View.repositories.workspaces.agents.tasks close: string omitempty
+rc.View.repositories.workspaces.agents.tasks now: *service.StatusLine omitempty
+rc.View.repositories.workspaces.agents.tasks swarm: string omitempty
+rc.View.repositories.workspaces.agents.tasks swarmTitle: string omitempty
+rc.View.repositories.workspaces.agents.tasks member: string omitempty
+rc.View.repositories.workspaces.agents prompts: []harness.Prompt omitempty
+rc.View.repositories.workspaces.agents.prompts promptId: string
+rc.View.repositories.workspaces.agents.prompts kind: string
+rc.View.repositories.workspaces.agents.prompts title: string
+rc.View.repositories.workspaces.agents.prompts detail: string omitempty
+rc.View.repositories.workspaces.agents.prompts options: []harness.PromptOption omitempty
+rc.View.repositories.workspaces.agents.prompts.options optionId: string
+rc.View.repositories.workspaces.agents.prompts.options label: string
+rc.View.repositories.workspaces.agents.prompts.options kind: string
+rc.View.repositories.workspaces.agents.prompts questions: []harness.PromptQuestion omitempty
+rc.View.repositories.workspaces.agents.prompts.questions text: string
+rc.View.repositories.workspaces.agents.prompts.questions header: string omitempty
+rc.View.repositories.workspaces.agents.prompts.questions options: []harness.PromptLabel
+rc.View.repositories.workspaces.agents.prompts.questions.options label: string
+rc.View.repositories.workspaces.agents.prompts.questions.options description: string omitempty
+rc.View.repositories.workspaces.agents.prompts.questions multiSelect: bool omitempty
+rc.View.repositories.workspaces.agents.prompts.questions other: bool omitempty
+rc.View.repositories.workspaces.agents.prompts.questions optional: bool omitempty
+rc.View.repositories.workspaces.agents.prompts.questions secret: bool omitempty
+rc.View.repositories.workspaces.agents.prompts actions: []harness.PromptOption omitempty
+rc.View.repositories.workspaces.agents.prompts note: string omitempty
+rc.View.repositories.workspaces.agents.prompts createdAt: time.Time
+rc.View.repositories.workspaces.agents promptsRevision: int64 omitempty
+rc.View.repositories.workspaces.agents promptsNotShown: int omitempty
+rc.View.repositories.workspaces.agents openTasks: int omitempty
+rc.View.repositories.workspaces.agents hidden: bool omitempty
+rc.View.repositories.workspaces.agents processGone: bool omitempty
+rc.View.repositories.workspaces.agents daySilent: bool omitempty
+rc.View.repositories.workspaces.agents waitingMessages: int omitempty
+rc.View.repositories.workspaces.agents workUnknown: bool omitempty
+rc.View.repositories.workspaces chain: []service.StatusLink omitempty
+rc.View.repositories.workspaces.chain taskId: string
+rc.View.repositories.workspaces.chain contextId: string
+rc.View.repositories.workspaces.chain profile: string omitempty
+rc.View.repositories.workspaces.chain title: string
+rc.View.repositories.workspaces.chain state: string
+rc.View.repositories.workspaces.chain reason: string omitempty
+rc.View.repositories.workspaces.chain accepted: bool omitempty
+rc.View.repositories.workspaces.chain reported: bool omitempty
+rc.View.repositories.workspaces.chain verdict: string omitempty
+rc.View.repositories.workspaces.chain createdAt: string
+rc.View.repositories.workspaces.chain updatedAt: string
+rc.View.repositories.workspaces chainMore: int omitempty
+rc.View.repositories.workspaces chainVerdicts: int omitempty
+rc.View.repositories.workspaces rounds: int omitempty
+rc.View.repositories.workspaces atRest: bool omitempty
+rc.View.repositories.workspaces finished: string omitempty
+rc.View.repositories.workspaces swarms: []service.StatusSwarm omitempty
+rc.View.repositories.workspaces.swarms taskId: string
+rc.View.repositories.workspaces.swarms contextId: string
+rc.View.repositories.workspaces.swarms title: string
+rc.View.repositories.workspaces.swarms state: string
+rc.View.repositories.workspaces.swarms reason: string omitempty
+rc.View.repositories.workspaces.swarms accepted: bool omitempty
+rc.View.repositories.workspaces.swarms verdict: string omitempty
+rc.View.repositories.workspaces.swarms caller: string omitempty
+rc.View.repositories.workspaces.swarms createdAt: string
+rc.View.repositories.workspaces.swarms updatedAt: string
+rc.View.repositories.workspaces.swarms finalizer: string
+rc.View.repositories.workspaces.swarms ending: bool omitempty
+rc.View.repositories.workspaces.swarms report: bool omitempty
+rc.View.repositories.workspaces.swarms working: int
+rc.View.repositories.workspaces.swarms needs: int
+rc.View.repositories.workspaces.swarms members: []service.SwarmMember
+rc.View.repositories.workspaces.swarms.members name: string
+rc.View.repositories.workspaces.swarms.members role: string omitempty
+rc.View.repositories.workspaces.swarms.members finalizer: bool omitempty
+rc.View.repositories.workspaces.swarms.members handle: string
+rc.View.repositories.workspaces.swarms.members provider: string omitempty
+rc.View.repositories.workspaces.swarms.members profile: string omitempty
+rc.View.repositories.workspaces.swarms.members contextId: string omitempty
+rc.View.repositories.workspaces.swarms.members taskId: string omitempty
+rc.View.repositories.workspaces.swarms.members state: string omitempty
+rc.View.repositories.workspaces.swarms.members reason: string omitempty
+rc.View.repositories.workspaces.swarms.members updatedAt: string omitempty
+rc.View.repositories.workspaces.swarms.members harness: string omitempty
+rc.View.repositories.workspaces.swarms.members status: string omitempty
+rc.View.repositories.workspaces.swarms.members wait: string omitempty
+rc.View.repositories.workspaces.swarms.members step: string omitempty
+rc.View.repositories.workspaces identity: string
+rc.View.repositories.workspaces label: string
+rc.View.repositories.workspaces mainCheckout: bool
+rc.View.repositories.workspaces child: bool
+rc.View.repositories.workspaces count: string
+rc.View.repositories.workspaces needsYou: bool
+rc.View.repositories.workspaces agents: []ownerview.AgentPresentation
+rc.View.repositories.workspaces.agents name: task.ShownName
+rc.View.repositories.workspaces.agents nameSource: string omitempty
+rc.View.repositories.workspaces.agents label: string
+rc.View.repositories.workspaces.agents needsYou: bool
+rc.View.repositories.workspaces.agents currentActivity: string omitempty
+rc.View.repositories.workspaces.agents displayState: string
+rc.View.repositories.workspaces.agents glow: string
+rc.View.repositories.workspaces.agents dim: bool omitempty
+rc.View.repositories.workspaces.agents folded: bool omitempty
+rc.View.repositories.workspaces.agents hide: bool omitempty
+rc.View.repositories.workspaces.agents unheard: *ownerview.Unheard omitempty
+rc.View.repositories.workspaces.agents.unheard sign: bool omitempty
+rc.View.repositories.workspaces.agents.unheard line: string omitempty
+rc.View.repositories.workspaces.agents.unheard since: string omitempty
+rc.View.repositories.workspaces.agents.unheard day: bool omitempty
+rc.View.repositories.workspaces.agents other: string omitempty
+rc.View.repositories.workspaces.agents tag: string omitempty
+rc.View.repositories.workspaces.agents inert: bool omitempty
+rc.View.repositories.workspaces.agents reply: *service.StatusReply omitempty
+rc.View.repositories.workspaces.agents.reply id: string omitempty
+rc.View.repositories.workspaces.agents.reply at: string omitempty
+rc.View.repositories.workspaces.agents.reply line: string omitempty
+rc.View.repositories.workspaces card: *ownerview.BranchCard omitempty
+rc.View.repositories.workspaces.card chain: []ownerview.ChainLink
+rc.View.repositories.workspaces.card.chain taskId: string
+rc.View.repositories.workspaces.card.chain round: string omitempty
+rc.View.repositories.workspaces.card.chain title: string
+rc.View.repositories.workspaces.card.chain role: string omitempty
+rc.View.repositories.workspaces.card.chain verdict: string omitempty
+rc.View.repositories.workspaces.card.chain at: string omitempty
+rc.View.repositories.workspaces.card.chain canceled: bool omitempty
+rc.View.repositories.workspaces.card.chain card: ownerview.TaskCard
+rc.View.repositories.workspaces.card.chain.card face: string
+rc.View.repositories.workspaces.card.chain.card state: string
+rc.View.repositories.workspaces.card.chain.card harness: string omitempty
+rc.View.repositories.workspaces.card.chain.card name: string omitempty
+rc.View.repositories.workspaces.card.chain.card finalizer: bool omitempty
+rc.View.repositories.workspaces.card.chain.card urgency: int
+rc.View.repositories.workspaces.card.chain.card label: string
+rc.View.repositories.workspaces.card.chain.card result: string omitempty
+rc.View.repositories.workspaces.card.chain.card open: bool omitempty
+rc.View.repositories.workspaces.card.chain.card silent: *ownerview.CardLater omitempty
+rc.View.repositories.workspaces.card.chain.card.silent at: string
+rc.View.repositories.workspaces.card.chain.card.silent face: string
+rc.View.repositories.workspaces.card.chain.card.silent urgency: int
+rc.View.repositories.workspaces.card.chain.card.silent label: string
+rc.View.repositories.workspaces.card chainMore: int omitempty
+rc.View.repositories.workspaces.card round: string omitempty
+rc.View.repositories.workspaces.card title: string
+rc.View.repositories.workspaces.card tasks: int
+rc.View.repositories.workspaces.card dim: bool omitempty
+rc.View.repositories.workspaces.card finished: string omitempty
+rc.View.repositories.workspaces.card needs: int omitempty
+rc.View.repositories.workspaces.card rows: []ownerview.TaskRow
+rc.View.repositories.workspaces.card.rows taskId: string
+rc.View.repositories.workspaces.card.rows handle: string
+rc.View.repositories.workspaces.card.rows harness: string omitempty
+rc.View.repositories.workspaces.card.rows role: string
+rc.View.repositories.workspaces.card.rows nickname: string omitempty
+rc.View.repositories.workspaces.card.rows model: string omitempty
+rc.View.repositories.workspaces.card.rows kind: string
+rc.View.repositories.workspaces.card.rows line: string
+rc.View.repositories.workspaces.card.rows lineAt: string omitempty
+rc.View.repositories.workspaces.card.rows clock: string omitempty
+rc.View.repositories.workspaces.card.rows clockAt: string omitempty
+rc.View.repositories.workspaces.card.rows startedAt: string omitempty
+rc.View.repositories.workspaces.card.rows verdict: string omitempty
+rc.View.repositories.workspaces.card.rows need: *ownerview.TaskNeed omitempty
+rc.View.repositories.workspaces.card.rows.need card: ownerview.TaskCard
+rc.View.repositories.workspaces.card.rows.need for: string
+rc.View.repositories.workspaces.card.rows.need kind: string
+rc.View.repositories.workspaces.card.rows.need id: string omitempty
+rc.View.repositories.workspaces.card.rows.need word: string
+rc.View.repositories.workspaces.card.rows.need asks: string
+rc.View.repositories.workspaces.card.rows.need line: string omitempty
+rc.View.repositories.workspaces.card.rows.need action: string omitempty
+rc.View.repositories.workspaces.card.rows.need command: string omitempty
+rc.View.repositories.workspaces.card.rows swarm: string omitempty
+rc.View.repositories.workspaces.card.rows queued: bool omitempty
+rc.View.repositories.workspaces.card.rows card: *ownerview.TaskCard omitempty
+rc.View.repositories.workspaces swarmRows: []ownerview.TaskRow omitempty
+rc.View.repositories.workspaces swarms: []ownerview.SwarmPresentation omitempty
+rc.View.repositories.workspaces.swarms members: []ownerview.MemberPresentation
+rc.View.repositories.workspaces.swarms.members card: ownerview.TaskCard
+rc.View.repositories.workspaces.swarms.members need: *ownerview.TaskNeed omitempty
+rc.View.repositories noDirectory: bool omitempty
+rc.View other: []ownerview.OtherPresentation
+rc.View.other tag: string
+rc.View.other handle: string omitempty
+rc.View.other label: string
+rc.View.other place: string omitempty
+rc.View.other detail: string omitempty
+rc.View.other text: string omitempty
+rc.View connected: []ownerview.ConnectedPresentation
+rc.View.connected line: string
+rc.View connectedHidden: int
+rc.View routes: []string omitempty
+rc.View tables: []table.View
+rc.View.tables id: string
+rc.View.tables name: string
+rc.View.tables role: string
+rc.View.tables expiresAt: string omitempty
+rc.View.tables host: table.Person
+rc.View.tables.host name: string
+rc.View.tables.host key: string
+rc.View.tables.host fingerprint: string
+rc.View.tables.host connected: bool
+rc.View.tables.host you: bool omitempty
+rc.View.tables players: []table.Person
+rc.View.tables invitations: []table.InvitationView omitempty
+rc.View.tables.invitations id: string
+rc.View.tables.invitations reusable: bool
+rc.View.tables.invitations uses: int
+rc.View.tables.invitations expiresAt: string
+rc.View.tables link: *table.LinkView omitempty
+rc.View.tables.link connected: bool
+rc.View.tables.link since: string omitempty
+rc.View.tables.link error: string omitempty
+rc.View.tables seats: []table.SeatView omitempty
+rc.View.tables.seats handle: string
+rc.View.tables.seats name: task.ShownName
+rc.View.tables.seats harness: string omitempty
+rc.View.tables.seats presence: string
+rc.View.tables.seats person: string
+rc.View.tables.seats you: bool omitempty
+rc.View.tables messages: []table.MessageLine omitempty
+rc.View.tables.messages id: string
+rc.View.tables.messages at: string
+rc.View.tables.messages direction: string
+rc.View.tables.messages from: string
+rc.View.tables.messages to: string
+rc.View.tables.messages fromName: string omitempty
+rc.View.tables.messages toName: string omitempty
+rc.View.tables.messages person: string
+rc.View.tables.messages state: string
+rc.View.tables.messages thread: string
+rc.View.tables.messages text: string
+rc.View tablePerson: string omitempty
+rc.View connections: []service.Connection
+rc.View.connections code: string
+rc.View.connections client: string
+rc.View.connections clientHost: string omitempty
+rc.View.connections state: string
+rc.View.connections createdAt: string
+rc.View.connections expiresAt: string
+rc.View.connections allMacs: bool
+rc.View.connections risky: string omitempty
+rc.View cloudURL: string omitempty
+rc.View tableFingerprint: string omitempty
+rc.View doneToday: int omitempty
+root service.DigestView
+service.DigestView digestId: string
+service.DigestView phase: string
+service.DigestView handedAt: string omitempty
+service.DigestView detail: string omitempty
+service.DigestView createdAt: string
+service.DigestView originator: string
+service.DigestView originatorHandle: string omitempty
+service.DigestView items: []service.DigestItem
+service.DigestView.items evidence: string
+service.DigestView.items notice: service.Notice
+service.DigestView.items.notice files: *service.FileList omitempty
+service.DigestView.items.notice.files note: string omitempty
+service.DigestView.items.notice.files items: []service.File
+service.DigestView.items.notice.files.items name: string
+service.DigestView.items.notice.files.items type: string
+service.DigestView.items.notice.files.items size: int64
+service.DigestView.items.notice.files.items path: string omitempty
+service.DigestView.items.notice.files.items removed: string omitempty
+service.DigestView.items.notice id: string
+service.DigestView.items.notice kind: string
+service.DigestView.items.notice payload: string
+service.DigestView.items.notice taskId: string omitempty
+service.DigestView.items.notice contextId: string
+service.DigestView.items.notice message: *service.PeerMessage omitempty
+service.DigestView.items.notice.message kind: string
+service.DigestView.items.notice.message messageId: string
+service.DigestView.items.notice.message contextId: string
+service.DigestView.items.notice.message role: string
+service.DigestView.items.notice.message parts: []service.TextPart
+service.DigestView.items.notice.message.parts kind: string
+service.DigestView.items.notice.message.parts text: string
+service.DigestView.items.notice.message.parts file: *service.FilePart omitempty
+service.DigestView.items.notice.message.parts.file name: string
+service.DigestView.items.notice.message.parts.file mimeType: string
+service.DigestView.items.notice.message.parts.file size: int64
+service.DigestView.items.notice.message.parts.file uri: string omitempty
+service.DigestView.items.notice.message.parts.file removed: string omitempty
+service.DigestView.items.notice.message metadata: service.PeerMetadata
+service.DigestView.items.notice.message.metadata filesNote: string omitempty
+service.DigestView.items.notice.message.metadata askTask: string omitempty
+service.DigestView.items.notice.message.metadata from: string
+service.DigestView.items.notice.message.metadata fromName: task.ShownName omitempty
+service.DigestView.items.notice.message.metadata fromTask: string omitempty
+service.DigestView.items.notice.message.metadata fromContext: string omitempty
+service.DigestView.items.notice.message.metadata reply: *delivery.Action omitempty
+service.DigestView.items.notice.message.metadata.reply tool: string
+service.DigestView.items.notice.message.metadata.reply arguments: delivery.ActionArgs
+service.DigestView.items.notice.message.metadata.reply.arguments to: string omitempty
+service.DigestView.items.notice.message.metadata.reply.arguments replyTo: string omitempty
+service.DigestView.items.notice.message.metadata.reply.arguments contextId: string omitempty
+service.DigestView.items.notice.message.metadata.reply.arguments referenceTaskIds: []string omitempty
+service.DigestView.items.notice.message.metadata to: string
+service.DigestView.items.notice.message.metadata toName: task.ShownName omitempty
+service.DigestView.items.notice.message.metadata replyTo: string omitempty
+service.DigestView.items.notice.message.metadata delivery: string
+service.DigestView.items.notice.message.metadata mode: string
+service.DigestView.items.notice.message.metadata turnId: string omitempty
+service.DigestView.items.notice.message.metadata control: string omitempty
+service.DigestView.items.notice.message.metadata hop: int64
+service.DigestView.items.notice.message.metadata state: string
+service.DigestView.items.notice.message.metadata note: string omitempty
+service.DigestView.items.notice.message.metadata held: string omitempty
+service.DigestView.items.notice.message.metadata schedule: *service.PeerSchedule omitempty
+service.DigestView.items.notice.message.metadata.schedule id: string
+service.DigestView.items.notice.message.metadata.schedule name: string
+service.DigestView.items.notice.message.metadata.schedule setBy: string
+service.DigestView.items.notice.message.metadata.schedule replyTo: string omitempty
+service.DigestView.items.notice.message.metadata table: *service.PeerTable omitempty
+service.DigestView.items.notice.message.metadata.table id: string
+service.DigestView.items.notice.message.metadata.table name: string
+service.DigestView.items.notice.message.metadata.table person: string
+service.DigestView.items.notice.message.metadata.table direction: string
+service.DigestView.items.notice attemptId: string omitempty
+service.DigestView.items.notice approvalId: string omitempty
+service.DigestView.items.notice questionId: string omitempty
+service.DigestView.items.notice state: string omitempty
+service.DigestView.items.notice reason: string omitempty
+service.DigestView.items.notice outcome: string omitempty
+service.DigestView.items.notice messageEnd: string omitempty
+service.DigestView.items.notice carriesReport: bool omitempty
+service.DigestView.items.notice verdict: string omitempty
+service.DigestView.items.notice head: string omitempty
+service.DigestView.items.notice headUnverified: string omitempty
+service.DigestView.items.notice summary: string omitempty
+service.DigestView.items.notice findings: []string omitempty
+service.DigestView.items.notice inTask: string omitempty
+service.DigestView.items.notice options: string omitempty
+service.DigestView.items.notice form: string omitempty
+service.DigestView.items.notice detail: string omitempty
+service.DigestView.items.notice machine: string omitempty
+service.DigestView.items.notice text: string omitempty
+service.DigestView.items.notice from: string omitempty
+service.DigestView.items.notice fromName: task.ShownName omitempty
+service.DigestView.items.notice executor: string omitempty
+service.DigestView.items.notice profile: string omitempty
+service.DigestView.items.notice scheduleId: string omitempty
+service.DigestView.items.notice scheduleName: string omitempty
+service.DigestView.items.notice routeVersion: int64
+service.DigestView.items.notice createdAt: string
+service.DigestView.items task: *service.DigestTask omitempty
+service.DigestView.items.task title: string omitempty
+service.DigestView.items.task state: string
+service.DigestView.items.task profile: string omitempty
+service.DigestView.items.task executor: string omitempty
+service.DigestView.items.task createdAt: string
+service.DigestView.items.task settings: *service.WorkerSettings omitempty
+service.DigestView.items.task.settings basis: string
+service.DigestView.items.task.settings provider: string omitempty
+service.DigestView.items.task.settings profile: string omitempty
+service.DigestView.items.task.settings model: string omitempty
+service.DigestView.items.task.settings modelName: string omitempty
+service.DigestView.items.task.settings effort: string omitempty
+service.DigestView.items.task report: *service.DigestReport omitempty
+service.DigestView.items.task.report branch: string omitempty
+service.DigestView.items.task.report commitCount: int
+service.DigestView.items.task.report findings: []service.DigestFinding omitempty
+service.DigestView.items.task.report.findings id: string
+service.DigestView.items.task.report.findings severity: string
+service.DigestView.items.task.report.findings location: string omitempty
+service.DigestView.items.task.report.findings scenario: string
+service.DigestView.items.task.report findingsOmitted: int omitempty
+service.DigestView.items.task.report createdAt: string
+service.DigestView.items.task.report acceptedAt: string omitempty
+service.DigestView.items harness: string omitempty
+service.DigestView.items finalizer: bool omitempty
+service.DigestView.items request: *service.DigestRequest omitempty
+service.DigestView.items.request wait: string omitempty
+service.DigestView.items.request choice: string omitempty
+service.DigestView.items.request by: string omitempty
+service.DigestView.items.request end: string omitempty
+service.DigestView.items cut: []string omitempty
+service.DigestView omitted: int omitempty
+service.DigestView itemsDeleted: int omitempty
+root service.Readings
+service.Readings readings: []service.Reading
+service.Readings.readings provider: string
+service.Readings.readings account: string
+service.Readings.readings source: string
+service.Readings.readings arrival: harness.UsageArrival
+service.Readings.readings plan: string
+service.Readings.readings observedAt: string
+service.Readings.readings windows: []harness.UsageWindow
+service.Readings.readings.windows id: string
+service.Readings.readings.windows label: string
+service.Readings.readings.windows group: string omitempty
+service.Readings.readings.windows windowMinutes: int omitempty
+service.Readings.readings.windows usedPercent: int
+service.Readings.readings.windows resetsAt: string omitempty
+service.Readings.readings.windows unused: bool omitempty
+service.Readings.readings windowsCut: int
+service.Readings.readings windowsUnread: int omitempty
+service.Readings reached: []service.Reached
+service.Readings.reached provider: string
+service.Readings.reached account: string
+service.Readings.reached model: string
+service.Readings.reached name: string
+service.Readings.reached resetsAt: string
+service.Readings.reached seenAt: string
+service.Readings cut: int
+root service.RuntimeHealth
+service.RuntimeHealth started: time.Time
+service.RuntimeHealth uptimeSeconds: int64
+service.RuntimeHealth goroutines: int
+service.RuntimeHealth heapInUse: uint64
+service.RuntimeHealth heapFromOS: uint64
+service.RuntimeHealth totalFromOS: uint64
+service.RuntimeHealth gcCycles: uint32
+service.RuntimeHealth openFiles: int
+service.RuntimeHealth hosts: *service.HostsHealth omitempty
+service.RuntimeHealth.hosts linked: int
+service.RuntimeHealth.hosts openSessions: int
+service.RuntimeHealth.hosts directories: int
+service.RuntimeHealth.hosts closed: int
+service.RuntimeHealth.hosts unknown: int
+service.RuntimeHealth.hosts servingClosed: int
+service.RuntimeHealth machines: []service.ChannelHealth
+service.RuntimeHealth.machines name: string
+service.RuntimeHealth.machines route: string
+service.RuntimeHealth.machines host: string omitempty
+service.RuntimeHealth.machines connected: time.Time omitzero
+service.RuntimeHealth.machines ended: time.Time omitzero
+service.RuntimeHealth.machines connects: int omitempty
+service.RuntimeHealth.machines calls: int omitempty
+service.RuntimeHealth.machines lastMs: int64 omitempty
+service.RuntimeHealth.machines p50Ms: int64 omitempty
+service.RuntimeHealth.machines p95Ms: int64 omitempty
+service.RuntimeHealth.machines other: *service.RouteWindow omitempty
+service.RuntimeHealth.machines.other route: string
+service.RuntimeHealth.machines.other calls: int
+service.RuntimeHealth.machines.other lastMs: int64
+service.RuntimeHealth.machines.other p50Ms: int64
+service.RuntimeHealth.machines.other p95Ms: int64
+service.RuntimeHealth.machines known: []string omitempty
+service.RuntimeHealth devices: []service.ChannelHealth
+service.RuntimeHealth window: int
+service.RuntimeHealth push: service.PushHealth
+service.RuntimeHealth.push state: string
+service.RuntimeHealth.push keyId: string omitempty
+service.RuntimeHealth.push reason: string omitempty
+service.RuntimeHealth.push devices: int
+service.RuntimeHealth.push lastSentAt: string omitempty
+service.RuntimeHealth.push lastError: string omitempty
+service.RuntimeHealth.push lastErrorAt: string omitempty
+service.RuntimeHealth.push activities: int omitempty
+service.RuntimeHealth ledger: service.LedgerHealth
+service.RuntimeHealth.ledger fileBytes: int64
+service.RuntimeHealth.ledger freeBytes: int64
+service.RuntimeHealth.ledger retentionDays: int
+service.RuntimeHealth.ledger budgetBytes: int64
+service.RuntimeHealth.ledger keptLines: int64
+service.RuntimeHealth.ledger keptBytes: int64
+service.RuntimeHealth.ledger measured: time.Time omitzero
+service.RuntimeHealth.ledger overBudget: bool omitempty
+service.RuntimeHealth.ledger lastCut: time.Time omitzero
+service.RuntimeHealth portsTaken: []service.PortTaken omitempty
+service.RuntimeHealth.portsTaken setting: string
+service.RuntimeHealth.portsTaken port: int
+service.RuntimeHealth mismatches: []string omitempty
+service.RuntimeHealth updates: *service.PartUpdates omitempty
+service.RuntimeHealth.updates done: bool
+service.RuntimeHealth.updates parts: map[string]service.PartUpdate
+service.RuntimeHealth.updates.parts state: string
+service.RuntimeHealth.updates.parts reason: string omitempty
+root service.SessionView
+service.SessionView sessions: []service.SessionEntry
+service.SessionView.sessions sessionId: string omitempty
+service.SessionView.sessions unknown: bool omitempty
+service.SessionView.sessions harness: string omitempty
+service.SessionView.sessions kind: string omitempty
+service.SessionView.sessions handle: string omitempty
+service.SessionView.sessions name: string omitempty
+service.SessionView.sessions state: string omitempty
+service.SessionView.sessions stopped: bool omitempty
+service.SessionView.sessions binding: string omitempty
+service.SessionView.sessions successor: string omitempty
+service.SessionView.sessions servedBy: string omitempty
+service.SessionView.sessions role: string omitempty
+service.SessionView.sessions tasks: []service.SessionTask
+service.SessionView.sessions.tasks taskId: string
+service.SessionView.sessions.tasks title: string omitempty
+service.SessionView.sessions.tasks executor: string omitempty
+service.SessionView.sessions.tasks state: string
+service.SessionView.sessions.tasks reason: string omitempty
+service.SessionView.sessions.tasks wait: string omitempty
+service.SessionView.sessions.tasks waitFor: string omitempty
+service.SessionView.sessions.tasks waiting: string omitempty
+service.SessionView.sessions.tasks askedAt: string omitempty
+service.SessionView.sessions.tasks step: string omitempty
+service.SessionView.sessions.tasks createdAt: string
+service.SessionView.sessions.tasks settings: *service.WorkerSettings omitempty
+service.SessionView.sessions.tasks swarm: *service.SwarmRoster omitempty
+service.SessionView.sessions tasksOmitted: int omitempty
+service.SessionView.sessions notices: []service.SessionNotice
+service.SessionView.sessions.notices digestId: string
+service.SessionView.sessions.notices phase: string
+service.SessionView.sessions.notices handoff: string
+service.SessionView.sessions.notices handedAt: string omitempty
+service.SessionView.sessions.notices acknowledgedAt: string omitempty
+service.SessionView.sessions.notices createdAt: string
+service.SessionView.sessions noticesOmitted: int omitempty
+service.SessionView.sessions noticesOmittedAtLeast: bool omitempty
+service.SessionView.sessions noticesDeleted: int omitempty
+service.SessionView.sessions noticesUnreadable: bool omitempty
+service.SessionView omitted: int omitempty
+service.SessionView rosterCut: bool omitempty
+service.SessionView tasksCut: bool omitempty
+service.SessionView notCovered: []string
+root service.Status
+service.Status revision: string
+service.Status run: string omitempty
+service.Status commits: int64 omitempty
+service.Status repositories: []service.StatusRepository
+service.Status.repositories repository: string
+service.Status.repositories kind: string omitempty
+service.Status.repositories workspaces: []service.StatusWorkspace
+service.Status approvals: []service.StatusApproval
+service.Status endedApprovals: []service.StatusEndedApproval omitempty
+service.Status.endedApprovals approvalId: string
+service.Status.endedApprovals taskId: string
+service.Status.endedApprovals tool: string omitempty
+service.Status.endedApprovals caller: string omitempty
+service.Status.endedApprovals decider: string omitempty
+service.Status questions: []service.StatusQuestion
+service.Status attention: service.StatusAttention
+service.Status limits: []service.LimitView
+service.Status.limits provider: string omitempty
+service.Status.limits account: string omitempty
+service.Status.limits model: string omitempty
+service.Status.limits kind: string
+service.Status.limits scope: string
+service.Status.limits name: string omitempty
+service.Status.limits state: string
+service.Status.limits resetsAt: string omitempty
+service.Status.limits seenAt: string
+service.Status.limits source: string
+service.Status.limits detail: string omitempty
+service.Status.limits attemptId: string omitempty
+service.Status.limits clearedAt: string omitempty
+service.Status.limits clearedBy: string omitempty
+service.Status.limits clearedBySession: string omitempty
+service.Status devices: []service.StatusDevice omitempty
+service.Status relayKeys: []service.RelayKeyRequest omitempty
+service.Status.relayKeys id: string
+service.Status.relayKeys deviceId: string omitempty
+service.Status.relayKeys name: string
+service.Status.relayKeys key: string
+service.Status.relayKeys fingerprint: string
+service.Status.relayKeys createdAt: string
+service.Status.relayKeys expiresAt: string
+service.Status.relayKeys confirmedAt: string omitempty
+service.Status connections: []service.Connection omitempty
+service.Status connectedHidden: int omitempty
+service.Status cloudURL: string omitempty
+service.Status usage: []service.UsageView omitempty
+service.Status.usage provider: string
+service.Status.usage account: string
+service.Status.usage supported: bool
+service.Status.usage source: string omitempty
+service.Status.usage arrival: harness.UsageArrival omitempty
+service.Status.usage observedAt: string omitempty
+service.Status.usage plan: string omitempty
+service.Status.usage windows: []service.UsageWindowView
+service.Status.usage.windows reset: bool omitempty
+service.Status.usage credits: *harness.UsageCredits omitempty
+service.Status.usage.credits hasCredits: bool
+service.Status.usage.credits unlimited: bool
+service.Status.usage.credits balance: string omitempty
+service.Status.usage stale: bool
+service.Status.usage reading: bool omitempty
+service.Status.usage error: string
+service.Status.usage retryAt: string omitempty
+service.Status.usage reached: string omitempty
+service.Status.usage windowsUnread: int omitempty
+service.Status doneToday: int omitempty
+service.Status notCovered: []string omitempty
+service.Status tasksLeftOut: int omitempty
+service.Status notShown: *service.StatusNotShown omitempty
+service.Status complete: bool omitempty
+service.Status unlisted: []service.StatusUnlisted omitempty
+service.Status.unlisted line: int
+service.Status.unlisted harness: string
+service.Status.unlisted places: []string
+service.Status.unlisted morePlaces: int omitempty
+service.Status.unlisted reason: string omitempty
+service.Status.unlisted handles: []string
+service.Status machines: []service.MachineView omitempty
+service.Status.machines name: string
+service.Status.machines machineId: string
+service.Status.machines pairingId: string
+service.Status.machines runtimeId: string omitempty
+service.Status.machines reachable: bool
+service.Status.machines reconnecting: bool omitempty
+service.Status.machines revision: string omitempty
+service.Status.machines reads: int64 omitempty
+service.Status.machines observedAt: string omitempty
+service.Status.machines updatedSecondsAgo: *int64 omitempty
+service.Status.machines unreachableSince: string omitempty
+service.Status.machines retryMillis: int64 omitempty
+service.Status.machines error: string omitempty
+service.Status.machines view: *service.Status omitempty
+service.Status keepAwake: *awake.View omitempty
+service.Status.keepAwake setting: string
+service.Status.keepAwake state: string
+service.Status portsTaken: []service.PortTaken omitempty
+service.Status prewakes: map[string]host.PrewakeCount omitempty
+service.Status.prewakes count: int
+service.Status.prewakes used: int
+service.Status tables: *service.StatusTables omitempty
+service.Status.tables fingerprint: string
+service.Status.tables tables: []table.View
+root service.UsageAnswer
+service.UsageAnswer since: string omitempty
+service.UsageAnswer until: string omitempty
+service.UsageAnswer by: string omitempty
+service.UsageAnswer zone: string omitempty
+service.UsageAnswer machine: string omitempty
+service.UsageAnswer coverage: string omitempty
+service.UsageAnswer total: service.UsageSum
+service.UsageAnswer.total amount: *price.Amount omitempty
+service.UsageAnswer.total.amount picoUSD: *price.Units
+service.UsageAnswer.total.amount usd: *string
+service.UsageAnswer.total.amount partial: bool
+service.UsageAnswer.total.amount unpricedRecords: int
+service.UsageAnswer.total.amount unpriced: map[string]int omitempty
+service.UsageAnswer.total.amount overflow: bool
+service.UsageAnswer.total input: service.KindSum
+service.UsageAnswer.total.input tokens: *int64
+service.UsageAnswer.total.input partial: bool
+service.UsageAnswer.total.input incomplete: int
+service.UsageAnswer.total.input notGiven: int
+service.UsageAnswer.total.input overflow: bool omitempty
+service.UsageAnswer.total output: service.KindSum
+service.UsageAnswer.total cacheRead: service.KindSum
+service.UsageAnswer.total cacheWrite: service.KindSum
+service.UsageAnswer.total reasoning: service.KindSum
+service.UsageAnswer.total records: int
+service.UsageAnswer.total unknownRecords: map[string]int omitempty
+service.UsageAnswer.total partialRecords: map[string]int omitempty
+service.UsageAnswer.total caveats: map[string]int omitempty
+service.UsageAnswer.total fallbackModelRecords: int
+service.UsageAnswer groups: []service.UsageGroup omitempty
+service.UsageAnswer.groups key: string
+service.UsageAnswer.groups machine: string omitempty
+service.UsageAnswer.groups allOfMachine: bool omitempty
+service.UsageAnswer.groups lacking: bool omitempty
+service.UsageAnswer rest: *service.UsageSum omitempty
+service.UsageAnswer groupsCut: *service.UsageCut omitempty
+service.UsageAnswer.groupsCut shown: int
+service.UsageAnswer.groupsCut of: int
+service.UsageAnswer.groupsCut reason: string
+service.UsageAnswer.groupsCut kept: string
+service.UsageAnswer.groupsCut from: string omitempty
+service.UsageAnswer days: *service.UsageDays omitempty
+service.UsageAnswer.days since: string
+service.UsageAnswer.days until: string
+service.UsageAnswer.days groups: []service.UsageGroup
+service.UsageAnswer.days rest: *service.UsageSum omitempty
+service.UsageAnswer.days groupsCut: *service.UsageCut omitempty
+service.UsageAnswer delegation: *service.UsageDelegation omitempty
+service.UsageAnswer.delegation tasks: int
+service.UsageAnswer.delegation outcomes: service.DelegationOutcomes
+service.UsageAnswer.delegation.outcomes succeeded: int
+service.UsageAnswer.delegation.outcomes failed: int
+service.UsageAnswer.delegation.outcomes canceled: int
+service.UsageAnswer.delegation.outcomes open: int
+service.UsageAnswer.delegation connected: int
+service.UsageAnswer.delegation profiles: []service.DelegationGroup
+service.UsageAnswer.delegation.profiles key: string
+service.UsageAnswer.delegation.profiles session: bool omitempty
+service.UsageAnswer.delegation.profiles tasks: int
+service.UsageAnswer.delegation profilesRest: *service.DelegationRest omitempty
+service.UsageAnswer.delegation.profilesRest groups: int
+service.UsageAnswer.delegation.profilesRest tasks: int
+service.UsageAnswer.delegation machines: []service.DelegationGroup omitempty
+service.UsageAnswer.delegation days: []service.DelegationDay
+service.UsageAnswer.delegation.days date: string
+service.UsageAnswer.delegation.days tasks: int
+service.UsageAnswer.delegation hours: service.DelegationHours
+service.UsageAnswer.delegation.hours unit: string
+service.UsageAnswer.delegation.hours days: []service.DelegationHourDay
+service.UsageAnswer.delegation.hours.days date: string
+service.UsageAnswer.delegation.hours.days seconds: []*int64
+service.UsageAnswer.delegation.hours leftOut: int
+service.UsageAnswer.delegation.hours sessions: int
+service.UsageAnswer notCounted: []service.NotCounted
+service.UsageAnswer.notCounted source: string
+service.UsageAnswer.notCounted harness: string omitempty
+service.UsageAnswer.notCounted machine: string omitempty
+service.UsageAnswer.notCounted history: string omitempty
+service.UsageAnswer.notCounted newest: string omitempty
+service.UsageAnswer.notCounted untimed: int omitempty
+service.UsageAnswer.notCounted records: *int omitempty
+service.UsageAnswer.notCounted count: *int omitempty
+service.UsageAnswer declared: service.UsageDeclared
+service.UsageAnswer.declared records: int
+service.UsageAnswer.declared notRecorded: int
+service.UsageAnswer.declared asObserved: int
+service.UsageAnswer.declared includes: map[string]int omitempty
+service.UsageAnswer.declared modelUnknown: map[string]int omitempty
+service.UsageAnswer machines: []service.UsageMachine
+service.UsageAnswer.machines prices: *price.Info omitempty
+service.UsageAnswer.machines.prices table: string
+service.UsageAnswer.machines.prices checkedAt: string omitempty
+service.UsageAnswer.machines.prices state: string
+service.UsageAnswer.machines id: string
+service.UsageAnswer.machines name: string omitempty
+service.UsageAnswer.machines state: string
+service.UsageAnswer.machines reason: string omitempty
+service.UsageAnswer.machines history: string omitempty
+service.UsageAnswer.machines historyChanged: bool omitempty
+service.UsageAnswer.machines groupsCut: bool omitempty
+service.UsageAnswer.machines daysCut: bool omitempty
+service.UsageAnswer.machines daysFrom: string omitempty
+service.UsageAnswer.machines asOf: string omitempty
+service.UsageAnswer.machines capturedSince: string omitempty
+service.UsageAnswer.machines tasksSince: string omitempty
+service.UsageAnswer.machines itemsSince: string omitempty
+service.UsageAnswer.machines coverage: string omitempty
+service.UsageAnswer.machines ranges: []service.UsageRange omitempty
+service.UsageAnswer.machines.ranges source: string
+service.UsageAnswer.machines.ranges since: string
+service.UsageAnswer.machines.ranges until: string
+service.UsageAnswer.machines loss: []service.UsageLoss omitempty
+service.UsageAnswer.machines.loss evidence: string
+service.UsageAnswer.machines.loss scope: string
+service.UsageAnswer.machines.loss reason: string omitempty
+service.UsageAnswer.machines.loss harness: string omitempty
+service.UsageAnswer.machines.loss count: int omitempty
+service.UsageAnswer.machines.loss series: int omitempty
+service.UsageAnswer.machines.loss since: string omitempty
+root usageview.View
+usageview.View selection: usageview.Selection
+usageview.View.selection period: string
+usageview.View.selection from: string omitempty
+usageview.View.selection to: string omitempty
+usageview.View.selection by: string
+usageview.View.selection machine: string omitempty
+usageview.View.selection zone: string omitempty
+usageview.View seq: int64
+usageview.View zone: string
+usageview.View asOf: string
+usageview.View today: usageview.Figure
+usageview.View.today compact: string
+usageview.View.today exact: string
+usageview.View.today amount: string
+usageview.View.today partial: bool omitempty
+usageview.View.today reasons: []string omitempty
+usageview.View.today note: string omitempty
+usageview.View.today noteModels: string omitempty
+usageview.View spark: []usageview.Day
+usageview.View.spark date: string
+usageview.View.spark label: string
+usageview.View.spark tip: string
+usageview.View.spark tokens: *int64
+usageview.View.spark compact: string
+usageview.View.spark amount: string
+usageview.View.spark counted: bool omitempty
+usageview.View.spark average: *float64
+usageview.View sparkTop: float64
+usageview.View label: string
+usageview.View when: string
+usageview.View min: string
+usageview.View max: string
+usageview.View empty: bool omitempty
+usageview.View figure: usageview.Figure
+usageview.View days: []usageview.Day
+usageview.View since: *usageview.Since omitempty
+usageview.View.since date: string
+usageview.View.since label: string
+usageview.View average: string omitempty
+usageview.View top: float64
+usageview.View ticks: []usageview.Tick
+usageview.View.ticks value: float64
+usageview.View.ticks label: string
+usageview.View kinds: []usageview.Kind
+usageview.View.kinds key: string
+usageview.View.kinds name: string
+usageview.View.kinds exact: string
+usageview.View.kinds percent: string
+usageview.View.kinds share: float64
+usageview.View groups: []usageview.Group
+usageview.View.groups key: string
+usageview.View.groups name: string
+usageview.View.groups mono: bool omitempty
+usageview.View.groups unnamed: bool omitempty
+usageview.View.groups compact: string
+usageview.View.groups amount: string
+usageview.View.groups noPrice: bool omitempty
+usageview.View.groups priceGap: bool omitempty
+usageview.View.groups share: float64
+usageview.View.groups kinds: []usageview.Kind
+usageview.View rest: *usageview.Group omitempty
+usageview.View machines: []usageview.Machine
+usageview.View away: []usageview.Absent omitempty
+usageview.View delegation: *usageview.Delegation omitempty
+usageview.View.delegation figure: usageview.Count
+usageview.View.delegation.figure tasks: *int
+usageview.View.delegation.figure exact: string
+usageview.View.delegation today: *int
+usageview.View.delegation todayExact: string omitempty
+usageview.View.delegation spark: []usageview.TaskDay
+usageview.View.delegation.spark date: string
+usageview.View.delegation.spark label: string
+usageview.View.delegation.spark tip: string
+usageview.View.delegation.spark tasks: *int
+usageview.View.delegation.spark counted: bool omitempty
+usageview.View.delegation sparkTop: float64
+usageview.View.delegation days: []usageview.TaskDay
+usageview.View.delegation since: *usageview.Since omitempty
+usageview.View.delegation top: float64
+usageview.View.delegation ticks: []usageview.Tick
+usageview.View.delegation outcomes: []usageview.Outcome
+usageview.View.delegation.outcomes key: string
+usageview.View.delegation.outcomes name: string
+usageview.View.delegation.outcomes tasks: int
+usageview.View.delegation.outcomes exact: string
+usageview.View.delegation.outcomes percent: string
+usageview.View.delegation.outcomes share: float64
+usageview.View.delegation hours: usageview.Hours
+usageview.View.delegation.hours unit: string
+usageview.View.delegation.hours rows: []usageview.HourRow
+usageview.View.delegation.hours.rows date: string
+usageview.View.delegation.hours.rows label: string
+usageview.View.delegation.hours.rows tip: string
+usageview.View.delegation.hours.rows seconds: []*int64
+usageview.View.delegation.hours top: float64
+usageview.View.delegation.hours leftOut: int
+usageview.View.delegation.hours now: *float64 omitempty
+usageview.View.delegation.hours notes: []string
+usageview.View.delegation profiles: []usageview.TaskGroup
+usageview.View.delegation.profiles key: string
+usageview.View.delegation.profiles name: string
+usageview.View.delegation.profiles session: bool omitempty
+usageview.View.delegation.profiles tasks: int
+usageview.View.delegation.profiles exact: string
+usageview.View.delegation.profiles share: float64
+usageview.View.delegation profilesRest: *usageview.TaskGroup omitempty
+usageview.View.delegation machines: []usageview.TaskGroup
+usageview.View.delegation notes: []string
+usageview.View.delegation empty: bool omitempty
+not covered: owner socket requests
+not covered: owner socket answers but Status, RuntimeHealth, UsageAnswer, DigestView, SessionView, views
+not covered: owner channel answers but rc.View

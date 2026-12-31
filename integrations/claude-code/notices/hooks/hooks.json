@@ -1,0 +1,4 @@
+{
+  "description": "Cuejack notice rows: the transcript row of a digest the cuejack plugin submitted",
+  "modules": ["./register.js"]
+}

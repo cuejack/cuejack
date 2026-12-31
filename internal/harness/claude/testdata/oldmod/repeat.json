@@ -1,0 +1,1 @@
+{"waiter":"w","session":"s1","harnessVersion":"2.1.322","item":{"event":"turn.complete","turnId":"t1","at":"2026-11-12T00:00:00Z","usage":{"input_tokens":100,"output_tokens":10,"cache_read_input_tokens":20,"cache_creation_input_tokens":5,"model":"A"},"models":[{"model":"A","input_tokens":200,"output_tokens":20,"cache_read_input_tokens":40,"cache_creation_input_tokens":10}]}}

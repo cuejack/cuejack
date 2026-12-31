@@ -1,0 +1,11 @@
+{
+  "comment": "The limits of the ingress (relay.R71 to relay.R78) that devrelay (Go) and the Cloudflare relay (relay/src/protocol.ts) must both use. Both test suites read this file.",
+  "maxBody": 1048576,
+  "maxHead": 16384,
+  "maxInFlight": 32,
+  "requestsPerMinutePerID": 600,
+  "requestsPerMinutePerAddress": 300,
+  "headTimeoutSeconds": 120,
+  "maxRequestSeconds": 600,
+  "maxBacklog": 1048576
+}

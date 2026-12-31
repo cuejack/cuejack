@@ -1,0 +1,168 @@
+{
+  "about": "The plugin's conformance oracle (harness.R86): what TestCapabilityConformance (internal/cli) expects of this plugin's fixtures. catalog: the modes that skip approvals; turnUsage: the rows of testdata/usage/normal.json; reports: what each Mod item of testdata/reports decodes to; roles: a continuation the plugin links (files laid out under a temporary root, {root} replaced), and reports that show a turn or only a start (A15). steps: tools by the harness's own names (with acp, the kind of a hosted line; without, an attached call) and their step kind (harness.R115).",
+  "catalog": {
+    "highPermission": [
+      "auto",
+      "bypassPermissions"
+    ]
+  },
+  "turnUsage": {
+    "dir": "usage",
+    "normal": [
+      {
+        "model": "claude-haiku-5-5",
+        "from": "adapter",
+        "use": "turn",
+        "counts": {
+          "input": 1173,
+          "output": 20,
+          "cache_read": 13490,
+          "cache_write": 3603
+        },
+        "notGiven": [
+          "reasoning"
+        ]
+      }
+    ]
+  },
+  "reports": {
+    "depends": {
+      "usage.cache_creation_input_tokens": [
+        "cache_write"
+      ],
+      "usage.cache_read_input_tokens": [
+        "cache_read"
+      ],
+      "usage.input_tokens": [
+        "input"
+      ],
+      "usage.output_tokens": [
+        "output"
+      ]
+    },
+    "dir": "reports",
+    "items": {
+      "compaction.json": {
+        "key": "c:00000000-0000-4000-8000-000000000020:1",
+        "at": "2026-11-11T14:06:02.881Z",
+        "row": {
+          "from": "unknown",
+          "use": "compaction",
+          "counts": {
+            "input": 2388,
+            "output": 1215,
+            "cache_read": 36611,
+            "cache_write": 0
+          },
+          "notGiven": [
+            "reasoning"
+          ]
+        }
+      },
+      "subagent.json": {
+        "key": "t:turn-9c21@agent-a41f",
+        "agent": "agent-a41f",
+        "turn": "turn-9c21",
+        "at": "2026-11-11T14:03:40.004Z",
+        "row": {
+          "from": "unknown",
+          "use": "subagent",
+          "counts": {
+            "input": 6,
+            "output": 135,
+            "cache_read": 19297,
+            "cache_write": 26456
+          },
+          "notGiven": [
+            "reasoning"
+          ]
+        }
+      },
+      "turn-checked.json": {
+        "key": "t:turn-5e10",
+        "turn": "turn-5e10",
+        "at": "2026-11-12T10:00:00Z",
+        "row": {
+          "from": "unknown",
+          "use": "turn",
+          "counts": {
+            "input": 2,
+            "output": 139,
+            "cache_read": 28184,
+            "cache_write": 7457
+          },
+          "notGiven": [
+            "reasoning"
+          ]
+        }
+      },
+      "turn.json": {
+        "key": "t:turn-7f3a",
+        "turn": "turn-7f3a",
+        "at": "2026-11-11T14:02:11.25Z",
+        "row": {
+          "from": "unknown",
+          "use": "turn",
+          "counts": {
+            "input": 4,
+            "output": 71,
+            "cache_read": 46939,
+            "cache_write": 3221
+          },
+          "notGiven": [
+            "reasoning"
+          ]
+        }
+      }
+    },
+    "dependsWhy": "Written from Claude Code's field meanings, not from the decoder. Each count is one kind and no kind is computed from another: input_tokens is the uncached input (neither read from nor written to the prompt cache), so input depends on it alone; output_tokens is what the call generated, thinking inside it without a count (reasoning is not given); cache_read_input_tokens is the input the prompt cache served; cache_creation_input_tokens is the input written to the cache."
+  },
+  "roles": {
+    "stateDir": "state",
+    "files": {
+      "state/integrations/claude/plugin/hooks/config.js": "export const configDir = \"{root}/config\"\n",
+      "config/projects/-work/parent-1.jsonl": "{\"type\":\"user\",\"sessionId\":\"parent-1\",\"message\":{\"content\":\"work\"}}\n{\"type\":\"continued-in\",\"sessionId\":\"parent-1\",\"continuedInSessionId\":\"child-1\"}\n"
+    },
+    "child": {
+      "native": "child-1",
+      "cwd": "/work"
+    },
+    "parent": "parent-1",
+    "turnReport": {
+      "state": "working",
+      "turnId": "t1",
+      "running": true,
+      "prompt": "work"
+    },
+    "startReport": {
+      "state": "idle"
+    }
+  },
+  "steps": [
+    {"tool": "Edit", "kind": "edit"},
+    {"tool": "Write", "kind": "edit"},
+    {"tool": "NotebookEdit", "kind": "edit"},
+    {"tool": "Read", "kind": "read"},
+    {"tool": "Bash", "kind": "run"},
+    {"tool": "Glob", "kind": "search"},
+    {"tool": "Grep", "kind": "search"},
+    {"tool": "LS", "kind": "look"},
+    {"tool": "WebSearch", "kind": "web"},
+    {"tool": "WebFetch", "kind": "page"},
+    {"tool": "Agent", "kind": "delegate"},
+    {"tool": "Task", "kind": "delegate"},
+    {"tool": "mcp__chrome-devtools__take_screenshot", "kind": "screenshot"},
+    {"tool": "mcp__demo__delete_screenshot", "kind": "other"},
+    {"tool": "mcp__screenshot__list", "kind": "other"},
+    {"tool": "mcp__files__edit", "kind": "other"},
+    {"tool": "TaskStop", "kind": "other"},
+    {"tool": "Edit", "acp": "edit", "kind": "edit"},
+    {"tool": "Read", "acp": "read", "kind": "read"},
+    {"tool": "Bash", "acp": "execute", "kind": "run"},
+    {"tool": "WebSearch", "acp": "fetch", "kind": "web"},
+    {"tool": "WebFetch", "acp": "fetch", "kind": "page"},
+    {"tool": "Agent", "acp": "think", "kind": "delegate"},
+    {"tool": "mcp__playwright__browser_take_screenshot", "acp": "other", "kind": "screenshot"},
+    {"tool": "Skill", "acp": "other", "kind": "other"}
+  ]
+}

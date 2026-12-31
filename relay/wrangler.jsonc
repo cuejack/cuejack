@@ -1,0 +1,26 @@
+// The Cloudflare relay (README.md). It has no secret and no configuration.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cuejack-relay",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "durable_objects": {
+    "bindings": [
+      { "name": "ROOM", "class_name": "Room" },
+      { "name": "ADDRESS", "class_name": "Address" },
+      { "name": "INGRESS", "class_name": "Ingress" }
+    ]
+  },
+  // Workers Free needs SQLite-backed classes. Room and Ingress store
+  // nothing; Address keeps a few rows per client address.
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Route"] },
+    { "tag": "v2", "new_sqlite_classes": ["Room", "Address"] },
+    { "tag": "v3", "new_sqlite_classes": ["Ingress"] },
+    // Route paired a registered Mac with its phones; they use a room now.
+    { "tag": "v4", "deleted_classes": ["Route"] }
+  ]
+}

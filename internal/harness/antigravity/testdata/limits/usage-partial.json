@@ -1,0 +1,12 @@
+{"conversation_id": "", "status": "SUCCESS", "response": "synthetic", "duration_seconds": 1, "num_turns": 0,
+ "command": {"name": "usage", "data": {"description": "synthetic", "groups": [
+  {"name": "Group A", "buckets": [
+    {"id": "a-5h", "name": "Model A", "window": "5h", "remaining_fraction": 0.5, "reset_time": "9999-99-99T99:99:99Z"},
+    {"id": "a-week", "name": "Model A", "window": "weekly", "reset_time": "2099-01-07T00:00:00Z"}
+  ]},
+  {"name": "", "buckets": [
+    {"id": "x-day", "name": "", "window": "daily", "remaining_fraction": 0.9, "reset_time": "2099-01-02T00:00:00Z"},
+    {"id": "", "name": "Model Y", "window": "5h", "remaining_fraction": 0.9},
+    {"id": "z", "name": "Model Z", "window": "weekly", "remaining_fraction": 1.5}
+  ]}
+ ]}}}

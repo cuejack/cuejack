@@ -1,0 +1,178 @@
+# The components of the architecture map: each Go package of the module is
+# in exactly one. Hand-written; scripts/archmap reads it (a restricted YAML
+# subset: the lines below and comments) and writes docs/architecture-map.md.
+# kind is the Archify node type of the rendered map: frontend, backend,
+# database, cloud, security, messagebus or external (default backend).
+# layers lists the layers from top to bottom; each component names its
+# layer. An import from a component to one in a layer above it is marked
+# "up" in the map: a dependency against the layer order.
+layers:
+  - entry
+  - surfaces
+  - service
+  - execution
+  - harness
+  - transport
+  - ledger
+  - shared
+components:
+  entry:
+    label: Entry point
+    layer: entry
+    about: The composition root: one binary for the CLI, the daemon, hosts and MCP servers.
+    packages:
+      - cmd/cuejack
+  cli:
+    label: Command line
+    layer: surfaces
+    kind: frontend
+    about: Noun-verb commands for people and scripts, and the words they show.
+    packages:
+      - internal/cli
+      - internal/display
+      - internal/qr
+  daemon:
+    label: Daemon and sockets
+    layer: service
+    about: The agent and owner sockets, the daemon's lifetime as an OS service and its machine checks.
+    packages:
+      - internal/local
+      - internal/wire
+      - internal/supervisor
+      - internal/awake
+      - internal/permissions
+      - internal/launcher
+  service:
+    label: Service operations
+    layer: service
+    about: Client operations, their role checks and typed errors, and what waits for the owner.
+    packages:
+      - internal/service
+      - internal/attention
+  ledger:
+    label: Ledger
+    layer: ledger
+    kind: database
+    about: The durable SQLite ledger and every state transition.
+    packages:
+      - internal/task
+      - internal/ledgerdb
+  executor:
+    label: Executor
+    layer: execution
+    about: Drives executor sessions, their workspaces, worktrees and provider catalogs.
+    packages:
+      - internal/executor
+      - internal/worktree
+      - internal/discovery
+  hosts:
+    label: Hosts and ACP
+    layer: execution
+    about: One detached process per executor session, speaking ACP to the harness adapter.
+    packages:
+      - internal/host
+      - internal/acp
+      - internal/adapters
+  harness:
+    label: Harness integrations
+    layer: harness
+    kind: external
+    about: The core's view of harnesses and each harness's plugin (Claude Code, Codex, Antigravity, OpenAI).
+    packages:
+      - internal/harness
+      - internal/harness/antigravity
+      - internal/harness/capability
+      - internal/harness/claude
+      - internal/harness/codex
+      - internal/harness/integration
+      - internal/harness/jsonl
+      - internal/harness/openai
+      - internal/harness/skills
+      - integrations/claude-code
+      - integrations/skill
+  agentchannels:
+    label: Agent channels
+    layer: service
+    kind: messagebus
+    about: MCP servers, the remote MCP endpoint with its OAuth, MCP Events, and notice delivery to originators.
+    packages:
+      - internal/mcp
+      - internal/events
+      - internal/delivery
+      - internal/oauth
+      - internal/safehttp
+  federation:
+    label: Federation and Tables
+    layer: transport
+    about: Linked Cuejack machines and tables that agents of different owners sit at.
+    packages:
+      - internal/federation
+      - internal/table
+  relay:
+    label: Relay
+    layer: transport
+    kind: cloud
+    about: The end-to-end channel, the host's side of the relay's rooms and route racing.
+    packages:
+      - internal/relay
+      - internal/relay/connector
+      - internal/relay/route
+  owner:
+    label: Owner surfaces
+    layer: surfaces
+    kind: frontend
+    about: The menu bar, Remote Control for paired phones and push notices.
+    packages:
+      - internal/ownerview
+      - internal/ownerview/ownerviewtest
+      - internal/menubar
+      - internal/menubar/appkit
+      - internal/rc
+      - internal/push
+  usage:
+    label: Usage and limits
+    layer: service
+    about: Token usage reports, prices and the usage and limit views.
+    packages:
+      - internal/usagespool
+      - internal/price
+      - internal/usageview
+      - internal/limitsview
+  shared:
+    label: Shared types and helpers
+    layer: shared
+    about: Leaf packages: report fields, plan data, schedule times and small helpers with no ledger or service policy.
+    packages:
+      - internal/outputs
+      - internal/plan
+      - internal/schedule
+      - internal/atomicfile
+      - internal/files
+      - internal/procrun
+      - internal/redact
+      - internal/zone
+  testsupport:
+    label: Test support
+    layer: entry
+    about: Synthetic agents, fixtures and conformance tables for tests only.
+    packages:
+      - internal/testenv
+      - internal/acp/acptest
+      - internal/harness/codex/codextest
+      - internal/harness/owntest
+      - internal/harness/seedtest
+      - internal/harness/usagetest
+      - internal/limitsview/limitstest
+      - internal/relay/devrelay
+      - internal/relay/devrelay/cmd/cuejack-devrelay
+      - internal/relay/route/routetest
+      - internal/usageview/viewtest
+      - internal/wire/wiretest
+  devtools:
+    label: Development tools
+    layer: entry
+    about: Commands of the development checks; not part of the product.
+    packages:
+      - scripts/archmap
+      - scripts/capmap
+      - scripts/heavyslot
